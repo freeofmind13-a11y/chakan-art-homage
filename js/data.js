@@ -228,5 +228,13 @@ const HOMAGE_ITEMS = [
     mood: "Ethereal starlit shore, midnight serenade",
     youtubeUrl: "https://www.youtube.com/watch?v=REPLACE_WITH_MUNCH_54_ID",
     note: "Ethereal starlit shore and quiet midnight serenade inspired by Edvard Munch."
+  },
+{
+    id: "VANGOGH-STARRY-NOCTURNE",
+    title: "Cinematic Ambient Starry Nocturne",
+    artist: "Vincent van Gogh",
+    mood: "Impasto skies, starlit rivers",
+    youtubeUrl: "https://www.youtube.com/watch?v=REPLACE_WITH_VANGOGH_59_ID",
+    note: "Swirling impasto night sky and tranquil river reflections inspired by Vincent van Gogh."
   }
 ];

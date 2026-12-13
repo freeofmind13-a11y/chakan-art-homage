@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // ------------------------------------------------------------------------
   const galleryGrid = document.getElementById("galleryGrid");
   const filterBar = document.getElementById("filterBar");
-  const filterButtons = Array.from(filterBar.querySelectorAll(".filter-btn"));
+  let filterButtons = Array.from(filterBar.querySelectorAll(".filter-btn"));
   const galleryStatus = document.getElementById("galleryStatus");
 
   // Modal elements
@@ -30,6 +30,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalMood = document.getElementById("modalMood");
   const modalNote = document.getElementById("modalNote");
   const modalYoutubeLink = document.getElementById("modalYoutubeLink");
+  const modalYoutubeLabel = modalYoutubeLink.querySelector("span");
+  const modalLinkNotice = document.getElementById("modalLinkNotice");
 
   // ------------------------------------------------------------------------
   // 2. APPLICATION STATE
@@ -38,8 +40,109 @@ document.addEventListener("DOMContentLoaded", () => {
   let activeArtist = "All";
   let lastFocusedElement = null;
 
-  // Fallback palette used if a newly added item omits a custom `palette` array.
+  // Fallback palette used if an item does not match a predefined painter theme.
   const DEFAULT_PALETTE = ["#20232b", "#4e4138", "#b38756", "#e4cca0"];
+
+  // Map known study IDs and artist names to bespoke gallery palettes & SVG compositions
+  function resolveArtworkVisuals(item) {
+    const idKey = String(item.id || "").toLowerCase();
+    const artistKey = String(item.artist || "").toLowerCase();
+
+    if (Array.isArray(item.palette) && item.palette.length >= 4 && item.artworkType) {
+      return { palette: item.palette, artworkType: item.artworkType };
+    }
+
+    if (idKey.includes("turner") || artistKey.includes("turner")) {
+      return {
+        palette: ["#2c231c", "#7c5737", "#d39c58", "#f6e1ae"],
+        artworkType: "turner-light"
+      };
+    }
+
+    if (idKey.includes("chagall") || artistKey.includes("chagall")) {
+      return {
+        palette: ["#101d42", "#233c7b", "#5c77b8", "#eed28c"],
+        artworkType: "chagall-dream"
+      };
+    }
+
+    if (idKey.includes("rodin") || artistKey.includes("rodin")) {
+      return {
+        palette: ["#191613", "#493a2d", "#8c6d4d", "#d8be96"],
+        artworkType: "rodin-atelier"
+      };
+    }
+
+    if (idKey.includes("kimhongdo") || artistKey.includes("kim hong")) {
+      return {
+        palette: ["#24231e", "#6c695b", "#c5b99b", "#e6dcc3"],
+        artworkType: "kimhongdo-orioles"
+      };
+    }
+
+    if (idKey.includes("fankuan") || artistKey.includes("fan kuan")) {
+      return {
+        palette: ["#191d1e", "#4b5253", "#989e98", "#dcd9cc"],
+        artworkType: "fankuan-mountains"
+      };
+    }
+
+    if (idKey.includes("caravaggio") || artistKey.includes("caravaggio")) {
+      return {
+        palette: ["#0c0908", "#3d1d17", "#9d6235", "#ecd2a2"],
+        artworkType: "caravaggio-shadow"
+      };
+    }
+
+    if (idKey.includes("corot") || artistKey.includes("corot")) {
+      return {
+        palette: ["#2a3531", "#65776c", "#a8b7a8", "#e8dfd0"],
+        artworkType: "corot-mist"
+      };
+    }
+
+    if (idKey.includes("munch-19")) {
+      return {
+        palette: ["#242b44", "#5c3b4c", "#c87455", "#e8c48d"],
+        artworkType: "munch-19"
+      };
+    }
+
+    if (idKey.includes("munch") || artistKey.includes("munch")) {
+      return {
+        palette: ["#182428", "#2d4547", "#b8894c", "#efd39c"],
+        artworkType: "munch-20"
+      };
+    }
+
+    if (idKey.includes("gogh") || artistKey.includes("gogh")) {
+      return {
+        palette: ["#152445", "#2c4e82", "#7ca1bd", "#ebd07a"],
+        artworkType: "vangogh-night"
+      };
+    }
+
+    if (artistKey.includes("klimt")) {
+      return {
+        palette: ["#262118", "#6d5830", "#c9a452", "#ead79a"],
+        artworkType: "abstract"
+      };
+    }
+
+    if (artistKey.includes("monet")) {
+      return {
+        palette: ["#1f2e3b", "#45687a", "#88a6a4", "#e3d6b8"],
+        artworkType: "abstract"
+      };
+    }
+
+    return {
+      palette: Array.isArray(item.palette) && item.palette.length >= 4
+        ? item.palette
+        : DEFAULT_PALETTE,
+      artworkType: item.artworkType || "abstract"
+    };
+  }
 
   // ------------------------------------------------------------------------
   // 3. PAINTERLY SVG ARTWORK GENERATOR
@@ -47,11 +150,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // so the gallery looks complete right away without external image files.
   // ------------------------------------------------------------------------
   function createArtworkSVG(item, instancePrefix) {
-    const colors =
-      Array.isArray(item.palette) && item.palette.length >= 4
-        ? item.palette
-        : DEFAULT_PALETTE;
-    const [c1, c2, c3, c4] = colors;
+    const { palette, artworkType } = resolveArtworkVisuals(item);
+    const [c1, c2, c3, c4] = palette;
 
     // Prefix SVG IDs so the card preview and modal preview never clash.
     const uid = `${instancePrefix}-${item.id}`.replace(/[^a-zA-Z0-9_-]/g, "");
@@ -68,8 +168,286 @@ document.addEventListener("DOMContentLoaded", () => {
       </filter>
     `;
 
+    // Composition: J. M. W. Turner — Radiant golden mist over luminous sea horizon
+    if (artworkType === "turner-light") {
+      return `
+        <svg viewBox="0 0 400 300" role="img" aria-label="${escapeAttribute(item.title)} artwork preview">
+          <defs>
+            ${textureDefs}
+            <linearGradient id="tsunsky-${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="${c2}" />
+              <stop offset="46%" stop-color="${c3}" />
+              <stop offset="82%" stop-color="${c4}" />
+              <stop offset="100%" stop-color="${c3}" />
+            </linearGradient>
+            <radialGradient id="tsunglow-${uid}" cx="54%" cy="54%" r="48%">
+              <stop offset="0%" stop-color="#fff6dc" stop-opacity="0.95" />
+              <stop offset="35%" stop-color="${c4}" stop-opacity="0.75" />
+              <stop offset="72%" stop-color="${c3}" stop-opacity="0.25" />
+              <stop offset="100%" stop-color="${c2}" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="tsea-${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="${c4}" stop-opacity="0.75" />
+              <stop offset="48%" stop-color="${c2}" stop-opacity="0.88" />
+              <stop offset="100%" stop-color="${c1}" />
+            </linearGradient>
+          </defs>
+          <g filter="url(#grain-${uid})">
+            <rect width="400" height="300" fill="url(#tsunsky-${uid})" />
+            <!-- Atmospheric mist veils -->
+            <ellipse cx="218" cy="156" rx="190" ry="118" fill="url(#tsunglow-${uid})" />
+            <path d="M-20 82 C90 42, 185 110, 305 64 C350 48, 385 60, 420 74 L420 124 C320 96, 220 144, 108 112 C48 95, 10 112, -20 124 Z" fill="${c4}" opacity="0.34" />
+            <path d="M-20 128 C78 106, 172 146, 290 118 C342 106, 382 114, 420 122 L420 162 L-20 162 Z" fill="${c2}" opacity="0.24" />
+            <!-- Radiant veiled sun -->
+            <circle cx="218" cy="144" r="30" fill="#fff7e2" opacity="0.88" />
+            <!-- Hazy luminous ocean -->
+            <rect y="176" width="400" height="124" fill="url(#tsea-${uid})" />
+            <!-- Soft drifting sea spray & golden water sheen -->
+            <ellipse cx="218" cy="204" rx="88" ry="18" fill="${c4}" opacity="0.46" />
+            <ellipse cx="218" cy="236" rx="58" ry="10" fill="${c4}" opacity="0.3" />
+            <path d="M0 190 Q112 178 214 192 T400 184 L400 206 L0 206 Z" fill="${c4}" opacity="0.28" />
+            <!-- Faint distant vessel silhouette dissolved in mist -->
+            <path d="M138 178 L156 178 L152 183 L141 183 Z" fill="${c1}" opacity="0.52" />
+            <path d="M147 156 L147 178 M147 159 L155 174 L147 174 Z" stroke="${c1}" stroke-width="1.4" fill="${c1}" opacity="0.4" />
+          </g>
+        </svg>
+      `;
+    }
+
+    // Composition: Marc Chagall — Sapphire starlit sky, glowing moon, poetic silhouettes
+    if (artworkType === "chagall-dream") {
+      return `
+        <svg viewBox="0 0 400 300" role="img" aria-label="${escapeAttribute(item.title)} artwork preview">
+          <defs>
+            ${textureDefs}
+            <linearGradient id="csky-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${c1}" />
+              <stop offset="52%" stop-color="${c2}" />
+              <stop offset="100%" stop-color="#172756" />
+            </linearGradient>
+            <radialGradient id="cmoon-${uid}" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="${c4}" stop-opacity="0.95" />
+              <stop offset="45%" stop-color="${c4}" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="${c4}" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="cdream-${uid}" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#d88d9c" stop-opacity="0.36" />
+              <stop offset="100%" stop-color="#d88d9c" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <g filter="url(#grain-${uid})">
+            <rect width="400" height="300" fill="url(#csky-${uid})" />
+            <!-- Soft luminous clouds & rose-violet Chagall dream wash -->
+            <circle cx="152" cy="146" r="102" fill="url(#cdream-${uid})" />
+            <ellipse cx="292" cy="166" rx="115" ry="70" fill="${c3}" opacity="0.22" />
+            <!-- Glowing moon and soft starlight -->
+            <circle cx="304" cy="76" r="54" fill="url(#cmoon-${uid})" />
+            <circle cx="304" cy="76" r="19" fill="${c4}" opacity="0.94" />
+            <circle cx="84" cy="64" r="2.8" fill="${c4}" opacity="0.9" />
+            <circle cx="136" cy="48" r="2" fill="#fff6da" opacity="0.85" />
+            <circle cx="212" cy="62" r="2.5" fill="${c4}" opacity="0.85" />
+            <circle cx="256" cy="120" r="2" fill="#fff6da" opacity="0.75" />
+            <circle cx="62" cy="128" r="1.8" fill="${c4}" opacity="0.7" />
+            <!-- Poetic drifting arc symbolizing floating lovers over sleeping rooftops -->
+            <path d="M96 164 C138 112, 212 104, 254 132" fill="none" stroke="${c4}" stroke-width="2.5" stroke-linecap="round" opacity="0.45" />
+            <ellipse cx="164" cy="136" rx="34" ry="14" transform="rotate(-14 164 136)" fill="#e7eefc" opacity="0.26" />
+            <circle cx="188" cy="124" r="7" fill="${c4}" opacity="0.75" />
+            <circle cx="174" cy="130" r="6.5" fill="#e6b0b8" opacity="0.72" />
+            <!-- Quiet village rooftops along the lower horizon -->
+            <path d="M0 248 L48 224 L84 244 L128 218 L170 246 L230 226 L282 248 L344 222 L400 246 L400 300 L0 300 Z" fill="#0b132b" opacity="0.94" />
+            <!-- Warm tiny village windows -->
+            <rect x="44" y="252" width="7" height="9" rx="1" fill="${c4}" opacity="0.78" />
+            <rect x="124" y="248" width="8" height="10" rx="1" fill="${c4}" opacity="0.72" />
+            <rect x="226" y="254" width="7" height="9" rx="1" fill="${c4}" opacity="0.68" />
+            <rect x="338" y="250" width="8" height="10" rx="1" fill="${c4}" opacity="0.76" />
+          </g>
+        </svg>
+      `;
+    }
+
+    // Composition: Auguste Rodin — Sculptural bronze shadow in an atelier beam of light
+    if (artworkType === "rodin-atelier") {
+      return `
+        <svg viewBox="0 0 400 300" role="img" aria-label="${escapeAttribute(item.title)} artwork preview">
+          <defs>
+            ${textureDefs}
+            <linearGradient id="rwall-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${c1}" />
+              <stop offset="58%" stop-color="#27211b" />
+              <stop offset="100%" stop-color="#12100e" />
+            </linearGradient>
+            <linearGradient id="rbeam-${uid}" x1="15%" y1="0%" x2="78%" y2="100%">
+              <stop offset="0%" stop-color="${c4}" stop-opacity="0.48" />
+              <stop offset="55%" stop-color="${c3}" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="${c3}" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="rbronze-${uid}" x1="20%" y1="0%" x2="80%" y2="100%">
+              <stop offset="0%" stop-color="${c4}" />
+              <stop offset="45%" stop-color="${c3}" />
+              <stop offset="100%" stop-color="${c2}" />
+            </linearGradient>
+          </defs>
+          <g filter="url(#grain-${uid})">
+            <rect width="400" height="300" fill="url(#rwall-${uid})" />
+            <!-- Diagonal high studio window light shaft -->
+            <polygon points="40,0 165,0 320,300 130,300" fill="url(#rbeam-${uid})" />
+            <!-- Quiet stone plinth -->
+            <rect x="132" y="218" width="136" height="82" fill="#221c17" />
+            <rect x="124" y="210" width="152" height="12" fill="${c2}" />
+            <!-- Contemplative sculpted bronze form -->
+            <path d="M168 210 C158 176, 166 142, 186 122 C196 112, 214 114, 224 128 C236 146, 232 178, 240 210 Z" fill="url(#rbronze-${uid})" opacity="0.92" />
+            <circle cx="204" cy="96" r="19" fill="url(#rbronze-${uid})" />
+            <!-- Soft rim highlight along shoulder and brow -->
+            <path d="M192 84 C198 78, 212 78, 218 86" fill="none" stroke="${c4}" stroke-width="2.5" opacity="0.7" />
+            <path d="M174 148 C180 132, 192 122, 206 122" fill="none" stroke="${c4}" stroke-width="2.5" opacity="0.52" />
+          </g>
+        </svg>
+      `;
+    }
+
+    // Composition: Kim Hong-do — Warm Joseon silk-paper ink wash with willow boughs and golden orioles
+    if (artworkType === "kimhongdo-orioles") {
+      return `
+        <svg viewBox="0 0 400 300" role="img" aria-label="${escapeAttribute(item.title)} artwork preview">
+          <defs>
+            ${textureDefs}
+            <linearGradient id="kpaper-${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="${c4}" />
+              <stop offset="68%" stop-color="${c3}" />
+              <stop offset="100%" stop-color="#b6a98b" />
+            </linearGradient>
+          </defs>
+          <g filter="url(#grain-${uid})">
+            <rect width="400" height="300" fill="url(#kpaper-${uid})" />
+            <!-- Soft distant ink-wash hillside -->
+            <path d="M0 245 Q110 218 228 242 T400 228 L400 300 L0 300 Z" fill="${c2}" opacity="0.24" />
+            <path d="M0 268 Q135 246 270 268 T400 258 L400 300 L0 300 Z" fill="${c1}" opacity="0.32" />
+            <!-- Graceful sweeping willow trunk & branches in Joseon ink wash -->
+            <path d="M352 300 C338 225, 318 158, 286 92 C264 46, 232 22, 186 12" fill="none" stroke="${c1}" stroke-width="11" stroke-linecap="round" opacity="0.82" />
+            <path d="M294 110 C248 86, 198 78, 134 94" fill="none" stroke="${c1}" stroke-width="5" stroke-linecap="round" opacity="0.72" />
+            <!-- Trailing willow fronds -->
+            <path d="M244 82 C230 132, 224 176, 212 224 M210 82 C194 128, 188 172, 174 212 M168 88 C154 128, 144 162, 136 196 M276 94 C266 144, 260 184, 250 228" fill="none" stroke="${c2}" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+            <!-- Pair of small golden orioles perched among willow branches -->
+            <ellipse cx="196" cy="84" rx="8" ry="4.5" transform="rotate(-14 196 84)" fill="#d6a53d" />
+            <circle cx="203" cy="81" r="2.8" fill="#d6a53d" />
+            <ellipse cx="156" cy="96" rx="7.5" ry="4" transform="rotate(10 156 96)" fill="#d6a53d" />
+            <circle cx="149" cy="94" r="2.6" fill="#d6a53d" />
+            <!-- Quiet red artist seal stamp in the corner -->
+            <rect x="44" y="54" width="14" height="22" rx="1.5" fill="#9c3b2e" opacity="0.78" />
+          </g>
+        </svg>
+      `;
+    }
+
+    // Composition: Fan Kuan — Monumental Song dynasty ink mountain rising from mist
+    if (artworkType === "fankuan-mountains") {
+      return `
+        <svg viewBox="0 0 400 300" role="img" aria-label="${escapeAttribute(item.title)} artwork preview">
+          <defs>
+            ${textureDefs}
+            <linearGradient id="fsky-${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="${c4}" />
+              <stop offset="72%" stop-color="${c3}" />
+              <stop offset="100%" stop-color="#878d88" />
+            </linearGradient>
+            <linearGradient id="fmist-${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="${c4}" stop-opacity="0" />
+              <stop offset="55%" stop-color="${c4}" stop-opacity="0.78" />
+              <stop offset="100%" stop-color="${c4}" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <g filter="url(#grain-${uid})">
+            <rect width="400" height="300" fill="url(#fsky-${uid})" />
+            <!-- Monumental central Song mountain massif -->
+            <path d="M96 245 L116 112 C132 58, 168 28, 204 24 C242 26, 272 58, 286 116 L308 245 Z" fill="${c2}" opacity="0.92" />
+            <path d="M138 230 L152 104 C166 56, 186 38, 204 34 C228 42, 246 72, 258 122 L274 230 Z" fill="${c1}" opacity="0.56" />
+            <!-- Delicate white thread waterfall descending the cliff face -->
+            <path d="M236 106 C235 142, 238 176, 236 214" fill="none" stroke="${c4}" stroke-width="2.6" opacity="0.88" />
+            <!-- Drifting cloud & mist belt separating peak from foothills -->
+            <rect y="176" width="400" height="62" fill="url(#fmist-${uid})" />
+            <!-- Foreground ink boulders and pine ridges -->
+            <path d="M0 240 Q74 212 152 246 T300 238 T400 226 L400 300 L0 300 Z" fill="${c1}" opacity="0.88" />
+            <path d="M0 264 Q120 242 238 272 T400 256 L400 300 L0 300 Z" fill="#121516" />
+          </g>
+        </svg>
+      `;
+    }
+
+    // Composition: Caravaggio — Dramatic tenebrism, piercing spotlight over deep baroque shadow
+    if (artworkType === "caravaggio-shadow") {
+      return `
+        <svg viewBox="0 0 400 300" role="img" aria-label="${escapeAttribute(item.title)} artwork preview">
+          <defs>
+            ${textureDefs}
+            <radialGradient id="cspot-${uid}" cx="64%" cy="38%" r="54%">
+              <stop offset="0%" stop-color="${c4}" stop-opacity="0.92" />
+              <stop offset="32%" stop-color="${c3}" stop-opacity="0.55" />
+              <stop offset="68%" stop-color="${c2}" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="${c1}" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="cdrapery-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#6c231c" />
+              <stop offset="55%" stop-color="${c2}" />
+              <stop offset="100%" stop-color="${c1}" />
+            </linearGradient>
+          </defs>
+          <g filter="url(#grain-${uid})">
+            <!-- Deep velvety tenebrist void -->
+            <rect width="400" height="300" fill="${c1}" />
+            <!-- High dramatic diagonal shaft of baroque light -->
+            <polygon points="220,0 382,0 240,300 94,300" fill="${c4}" opacity="0.09" />
+            <circle cx="246" cy="118" r="150" fill="url(#cspot-${uid})" />
+            <!-- Illuminated crimson velvet drapery folds -->
+            <path d="M-10 300 C46 218, 128 164, 224 166 C284 168, 344 214, 410 300 Z" fill="url(#cdrapery-${uid})" />
+            <path d="M126 298 C164 232, 208 188, 256 174" fill="none" stroke="${c4}" stroke-width="5" stroke-linecap="round" opacity="0.42" />
+            <path d="M188 300 C222 246, 256 208, 294 190" fill="none" stroke="${c3}" stroke-width="4" stroke-linecap="round" opacity="0.48" />
+            <!-- Luminous focal highlight -->
+            <ellipse cx="242" cy="126" rx="34" ry="22" transform="rotate(-18 242 126)" fill="${c4}" opacity="0.34" />
+          </g>
+        </svg>
+      `;
+    }
+
+    // Composition: Camille Corot — Silvery-sage morning mist, soft woodland canopy, serene river
+    if (artworkType === "corot-mist") {
+      return `
+        <svg viewBox="0 0 400 300" role="img" aria-label="${escapeAttribute(item.title)} artwork preview">
+          <defs>
+            ${textureDefs}
+            <linearGradient id="mistsky-${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="${c3}" />
+              <stop offset="58%" stop-color="${c4}" />
+              <stop offset="100%" stop-color="#d5d9ce" />
+            </linearGradient>
+            <linearGradient id="mistriver-${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="${c4}" stop-opacity="0.82" />
+              <stop offset="56%" stop-color="${c3}" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="${c2}" />
+            </linearGradient>
+          </defs>
+          <g filter="url(#grain-${uid})">
+            <rect width="400" height="190" fill="url(#mistsky-${uid})" />
+            <!-- Soft hazy morning sun behind pale clouds -->
+            <circle cx="246" cy="118" r="46" fill="#f7f2e4" opacity="0.58" />
+            <!-- Distant misty woodland bank -->
+            <path d="M0 172 Q96 144 198 164 T400 156 L400 190 L0 190 Z" fill="${c2}" opacity="0.55" />
+            <!-- Serene reflecting river -->
+            <rect y="184" width="400" height="116" fill="url(#mistriver-${uid})" />
+            <ellipse cx="246" cy="214" rx="74" ry="12" fill="#f5efe1" opacity="0.46" />
+            <!-- Signature Corot feathery silver-green trees on the left bank -->
+            <circle cx="96" cy="126" r="54" fill="${c1}" opacity="0.72" />
+            <circle cx="144" cy="144" r="38" fill="${c2}" opacity="0.7" />
+            <circle cx="52" cy="152" r="42" fill="${c1}" opacity="0.8" />
+            <path d="M98 158 C94 194, 88 228, 84 260 M136 164 C132 194, 128 220, 124 246" fill="none" stroke="${c1}" stroke-width="5" stroke-linecap="round" opacity="0.85" />
+            <!-- Quiet grassy foreground bank -->
+            <path d="M0 236 C78 230, 152 252, 218 300 L0 300 Z" fill="${c1}" opacity="0.86" />
+          </g>
+        </svg>
+      `;
+    }
+
     // Composition A: Munch Study #19 — Twilight fjord, glowing horizon, sweeping shore
-    if (item.artworkType === "munch-19") {
+    if (artworkType === "munch-19") {
       return `
         <svg viewBox="0 0 400 300" role="img" aria-label="${escapeAttribute(item.title)} artwork preview">
           <defs>
@@ -115,8 +493,8 @@ document.addEventListener("DOMContentLoaded", () => {
       `;
     }
 
-    // Composition B: Munch Study #20 — Pine shadows, warm moonbeam reflection, quiet window glow
-    if (item.artworkType === "munch-20") {
+    // Composition B: Munch Moonlight / Study #20 — Pine shadows, warm moonbeam reflection, quiet window glow
+    if (artworkType === "munch-20") {
       return `
         <svg viewBox="0 0 400 300" role="img" aria-label="${escapeAttribute(item.title)} artwork preview">
           <defs>
@@ -162,7 +540,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // Composition C: Van Gogh Night Study — Rhythmic cobalt sky currents & cypress silhouettes
-    if (item.artworkType === "vangogh-night") {
+    if (artworkType === "vangogh-night") {
       return `
         <svg viewBox="0 0 400 300" role="img" aria-label="${escapeAttribute(item.title)} artwork preview">
           <defs>
@@ -234,10 +612,64 @@ document.addEventListener("DOMContentLoaded", () => {
     return String(text || "").replace(/"/g, "&quot;");
   }
 
+  // Helper to check whether a YouTube URL is a valid http(s) link (and not empty or a placeholder)
+  function isValidYouTubeUrl(url) {
+    if (typeof url !== "string") return false;
+    const trimmed = url.trim();
+    if (!trimmed) return false;
+
+    // Require an explicit http:// or https:// prefix so relative paths never cause 404s
+    if (!/^https?:\/\//i.test(trimmed)) {
+      return false;
+    }
+
+    // Reject bracketed or template placeholder strings
+    if (/[\[\]]/.test(trimmed) || /(PASTE_|REPLACE_|YOUR_VIDEO_ID)/i.test(trimmed)) {
+      return false;
+    }
+
+    try {
+      const parsed = new URL(trimmed);
+      return parsed.protocol === "https:" || parsed.protocol === "http:";
+    } catch {
+      return false;
+    }
+  }
+
   // ------------------------------------------------------------------------
-  // 4. UPDATE FILTER BUTTON COUNTS
-  // Counts how many archive entries belong to each artist and shows the number.
+  // 4. SYNC ARTIST FILTER BUTTONS & UPDATE COUNTS FROM js/data.js
+  // Automatically adds a button if js/data.js introduces a brand-new artist,
+  // and updates every button's count badge from HOMAGE_ITEMS.
   // ------------------------------------------------------------------------
+  function syncArtistFilters() {
+    const existingArtists = new Set(
+      filterButtons.map((button) => button.dataset.artist)
+    );
+
+    HOMAGE_ITEMS.forEach((item) => {
+      if (!item.artist || existingArtists.has(item.artist)) return;
+
+      const newButton = document.createElement("button");
+      newButton.type = "button";
+      newButton.className = "filter-btn";
+      newButton.dataset.artist = item.artist;
+      newButton.setAttribute("aria-pressed", "false");
+
+      const nameSpan = document.createElement("span");
+      nameSpan.textContent = item.artist;
+
+      const countSpan = document.createElement("span");
+      countSpan.className = "filter-count";
+      countSpan.dataset.countFor = item.artist;
+      countSpan.textContent = "0";
+
+      newButton.append(nameSpan, countSpan);
+      filterBar.appendChild(newButton);
+      filterButtons.push(newButton);
+      existingArtists.add(item.artist);
+    });
+  }
+
   function updateFilterCounts() {
     filterButtons.forEach((button) => {
       const artistName = button.dataset.artist;
@@ -346,15 +778,14 @@ document.addEventListener("DOMContentLoaded", () => {
       moodEl.className = "card-mood";
       moodEl.textContent = item.mood;
 
-      const noteEl = document.createElement("p");
-      noteEl.className = "card-note-preview";
-      noteEl.textContent = item.note;
-
       const footerCue = document.createElement("div");
       footerCue.className = "card-footer-cue";
 
+      const hasValidYoutubeUrl = isValidYouTubeUrl(item.youtubeUrl);
       const cueText = document.createElement("span");
-      cueText.textContent = "Inspect Study & YouTube Link";
+      cueText.textContent = hasValidYoutubeUrl
+        ? "Inspect Study & YouTube Link"
+        : "Inspect Study · YouTube Link Coming Soon";
 
       const cueArrow = document.createElement("span");
       cueArrow.className = "card-arrow";
@@ -362,7 +793,18 @@ document.addEventListener("DOMContentLoaded", () => {
       cueArrow.textContent = "→";
 
       footerCue.append(cueText, cueArrow);
-      placard.append(artistRow, titleEl, moodEl, noteEl, footerCue);
+
+      // Only render the note preview on the card if a note is provided
+      const trimmedNote = typeof item.note === "string" ? item.note.trim() : "";
+      if (trimmedNote) {
+        const noteEl = document.createElement("p");
+        noteEl.className = "card-note-preview";
+        noteEl.textContent = trimmedNote;
+        placard.append(artistRow, titleEl, moodEl, noteEl, footerCue);
+      } else {
+        placard.append(artistRow, titleEl, moodEl, footerCue);
+      }
+
       card.append(frameWrap, placard);
 
       // Open the detail modal when clicked or activated via keyboard
@@ -394,10 +836,11 @@ document.addEventListener("DOMContentLoaded", () => {
     renderGallery(activeArtist);
   }
 
-  filterButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      setActiveFilter(button.dataset.artist);
-    });
+  // Event delegation handles clicks for both initial and dynamically added artist buttons
+  filterBar.addEventListener("click", (event) => {
+    const button = event.target.closest(".filter-btn");
+    if (!button) return;
+    setActiveFilter(button.dataset.artist);
   });
 
   // ------------------------------------------------------------------------
@@ -412,15 +855,56 @@ document.addEventListener("DOMContentLoaded", () => {
     modalArtist.textContent = `${item.artist} · Archive ID: ${item.id}`;
     modalTitle.textContent = item.title;
     modalMood.textContent = item.mood;
-    modalNote.textContent = item.note;
-    modalYoutubeLink.href = item.youtubeUrl;
-    modalYoutubeLink.setAttribute(
-      "aria-label",
-      `Watch ${item.title} homage session on YouTube (opens in a new tab)`
-    );
+
+    // Show the curatorial note, or a calm placeholder if left blank
+    const trimmedNote = typeof item.note === "string" ? item.note.trim() : "";
+    modalNote.textContent =
+      trimmedNote || "No additional curatorial note recorded for this study yet.";
+    modalNote.classList.toggle("is-empty", !trimmedNote);
+
+    // Configure the YouTube button safely using isValidYouTubeUrl():
+    // enable target="_blank" for valid http(s) URLs, or disable broken navigation otherwise.
+    if (isValidYouTubeUrl(item.youtubeUrl)) {
+      modalYoutubeLink.href = item.youtubeUrl.trim();
+      modalYoutubeLink.target = "_blank";
+      modalYoutubeLink.rel = "noopener noreferrer";
+      modalYoutubeLink.classList.remove("is-disabled");
+      modalYoutubeLink.removeAttribute("aria-disabled");
+      modalYoutubeLink.tabIndex = 0;
+      if (modalYoutubeLabel) {
+        modalYoutubeLabel.textContent = "Watch Homage on YouTube";
+      }
+      modalYoutubeLink.setAttribute(
+        "aria-label",
+        `Watch ${item.title} homage session on YouTube (opens in a new tab)`
+      );
+      if (modalLinkNotice) {
+        modalLinkNotice.textContent = "";
+        modalLinkNotice.hidden = true;
+      }
+    } else {
+      modalYoutubeLink.href = "#";
+      modalYoutubeLink.removeAttribute("target");
+      modalYoutubeLink.removeAttribute("rel");
+      modalYoutubeLink.classList.add("is-disabled");
+      modalYoutubeLink.setAttribute("aria-disabled", "true");
+      modalYoutubeLink.tabIndex = -1;
+      if (modalYoutubeLabel) {
+        modalYoutubeLabel.textContent = "YouTube Link Coming Soon";
+      }
+      modalYoutubeLink.setAttribute(
+        "aria-label",
+        `YouTube link coming soon for ${item.title}`
+      );
+      if (modalLinkNotice) {
+        modalLinkNotice.textContent =
+          "YouTube link coming soon. Add a valid https:// YouTube URL in js/data.js to enable playback.";
+        modalLinkNotice.hidden = false;
+      }
+    }
 
     // Render small palette swatches under the large framed artwork
-    renderPaletteSwatches(item.palette);
+    renderPaletteSwatches(resolveArtworkVisuals(item).palette);
 
     // Reveal the modal and lock background page scrolling
     detailModal.classList.add("is-open");
@@ -464,6 +948,20 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Prevent broken navigation if a visitor clicks a disabled/placeholder YouTube button
+  modalYoutubeLink.addEventListener("click", (event) => {
+    const isDisabled = modalYoutubeLink.getAttribute("aria-disabled") === "true";
+    const currentHref = modalYoutubeLink.getAttribute("href") || "";
+    if (isDisabled || !isValidYouTubeUrl(currentHref)) {
+      event.preventDefault();
+      if (modalLinkNotice) {
+        modalLinkNotice.textContent =
+          "YouTube link coming soon. Add a valid https:// YouTube URL in js/data.js to enable playback.";
+        modalLinkNotice.hidden = false;
+      }
+    }
+  });
+
   // Close modal via top-right "×" button or "Close Study" button
   modalCloseBtn.addEventListener("click", closeModal);
   modalDoneBtn.addEventListener("click", closeModal);
@@ -485,6 +983,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // ------------------------------------------------------------------------
   // 8. INITIALIZE GALLERY ON PAGE LOAD
   // ------------------------------------------------------------------------
+  syncArtistFilters();
   updateFilterCounts();
   renderGallery(activeArtist);
 });

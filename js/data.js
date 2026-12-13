@@ -204,5 +204,29 @@ const HOMAGE_ITEMS = [
     mood: "Dreamy valley, fine art ambience",
     youtubeUrl: "https://www.youtube.com/watch?v=SSAYkfRGa7s",
     note: "Poetic ideal landscape inspired by An Gyeon's Mongyu Dowondo."
+  },
+{
+    id: "MUNCH-MOONLIGHT-JAZZ",
+    title: "Edvard Munch's Moonlight × Midnight Jazz",
+    artist: "Edvard Munch",
+    mood: "Luminous moonlight, nocturnal jazz",
+    youtubeUrl: "https://www.youtube.com/watch?v=ZgvBhyaz5ts",
+    note: "Painterly Nordic night paired with calm midnight jazz for quiet evening listening."
+  },
+  {
+    id: "MUNCH-GOLDEN-SUN",
+    title: "Cinematic Ambient Munch's Golden Sun",
+    artist: "Edvard Munch",
+    mood: "Radiant dawn, prismatic light",
+    youtubeUrl: "https://www.youtube.com/watch?v=REPLACE_WITH_MUNCH_47_ID",
+    note: "Radiant Nordic dawn and prismatic light inspired by Edvard Munch."
+  },
+  {
+    id: "MUNCH-MOONLIGHT-SHORE",
+    title: "Cinematic Ambient Munch's Moonlight",
+    artist: "Edvard Munch",
+    mood: "Ethereal starlit shore, midnight serenade",
+    youtubeUrl: "https://www.youtube.com/watch?v=REPLACE_WITH_MUNCH_54_ID",
+    note: "Ethereal starlit shore and quiet midnight serenade inspired by Edvard Munch."
   }
 ];

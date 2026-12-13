@@ -471,15 +471,36 @@ body.modal-open {
 .modal-dialog {
   position: relative;
   width: 100%;
-  max-width: 880px;
+  max-width: 940px;
   max-height: 90vh;
   overflow-y: auto;
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(223, 190, 137, 0.35) transparent;
   background: var(--bg-modal);
   border: 1px solid var(--brass-border-strong);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-modal);
   transform: translateY(14px) scale(0.985);
   transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-dialog::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-dialog::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modal-dialog::-webkit-scrollbar-thumb {
+  background: rgba(223, 190, 137, 0.28);
+  border-radius: 999px;
+}
+
+.modal-dialog::-webkit-scrollbar-thumb:hover {
+  background: rgba(223, 190, 137, 0.45);
 }
 
 .modal-overlay.is-open .modal-dialog {
@@ -515,9 +536,9 @@ body.modal-open {
 
 .modal-body {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  gap: 32px;
-  padding: 34px;
+  grid-template-columns: 0.92fr 1.15fr;
+  gap: 34px;
+  padding: 36px;
   align-items: start;
 }
 
@@ -525,6 +546,13 @@ body.modal-open {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+@media (min-width: 821px) {
+  .modal-artwork-column {
+    position: sticky;
+    top: 24px;
+  }
 }
 
 .modal-frame {
@@ -614,10 +642,130 @@ body.modal-open {
   color: #ebdcc4;
 }
 
+/* Brief mood-matched music note inside the detail modal */
+.modal-music-note-block {
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(223, 190, 137, 0.16);
+  background: rgba(223, 190, 137, 0.045);
+}
+
+.modal-music-note-block .meta-label {
+  color: var(--spotlight-gold);
+  margin-bottom: 5px;
+}
+
+.modal-music-note {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: #e4d6be;
+}
+
+.modal-music-note::before {
+  content: "♪ ";
+  color: var(--spotlight-gold);
+  margin-right: 2px;
+}
+
 .modal-note {
   margin: 0;
   font-size: 0.96rem;
   line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+.modal-note.is-empty {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Unified Artist Story & Background reading panel inside the detail modal */
+.modal-story-block {
+  padding: 18px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(223, 190, 137, 0.16);
+  border-left: 2px solid var(--spotlight-gold);
+  background: rgba(223, 190, 137, 0.055);
+}
+
+.modal-story-block .meta-label {
+  color: var(--spotlight-gold);
+  margin-bottom: 10px;
+}
+
+.modal-story {
+  font-family: var(--font-serif);
+  font-size: 0.99rem;
+  line-height: 1.85;
+  color: #ebe2d3;
+}
+
+.modal-story p {
+  margin: 0;
+}
+
+.modal-story p + p {
+  margin-top: 14px;
+}
+
+/* Curated Signature Works list below the narrative inside the detail modal */
+.modal-works-block {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(223, 190, 137, 0.14);
+}
+
+.modal-works-block .meta-label {
+  color: var(--spotlight-gold);
+  margin-bottom: 12px;
+}
+
+.modal-works-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-work-item {
+  padding: 13px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(223, 190, 137, 0.15);
+  background: rgba(255, 248, 236, 0.025);
+}
+
+.modal-work-header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.modal-work-index {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--spotlight-gold);
+}
+
+.modal-work-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.modal-work-desc {
+  margin: 0;
+  padding-left: 26px;
+  font-size: 0.9rem;
+  line-height: 1.68;
   color: var(--text-secondary);
 }
 
@@ -654,6 +802,30 @@ body.modal-open {
   box-shadow: 0 8px 22px rgba(223, 190, 137, 0.25);
 }
 
+.btn-youtube.is-disabled {
+  opacity: 0.56;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.btn-youtube.is-disabled:hover {
+  background: var(--accent-bg);
+  box-shadow: none;
+  transform: none;
+}
+
+.modal-link-notice {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-left: 2px solid var(--spotlight-gold);
+  border-radius: 4px;
+  background: rgba(223, 190, 137, 0.08);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #e4d4ba;
+}
+
 .btn-icon {
   width: 20px;
   height: 20px;
@@ -682,7 +854,176 @@ body.modal-open {
 }
 
 /* --------------------------------------------------------------------------
-   7. FOOTER
+   7. SUBTLE AMBIENT GALLERY AUDIO CONTROL
+   -------------------------------------------------------------------------- */
+.ambient-audio-bar {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.ambient-audio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 8px;
+  border: 1px solid var(--brass-border-strong);
+  border-radius: 999px;
+  background: rgba(22, 20, 17, 0.9);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+  transition:
+    border-color var(--transition-smooth),
+    box-shadow var(--transition-smooth);
+}
+
+.ambient-audio-pill:hover {
+  border-color: var(--spotlight-gold);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.56),
+    0 0 20px rgba(223, 190, 137, 0.16);
+}
+
+.audio-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-smooth),
+    color var(--transition-smooth);
+}
+
+.audio-toggle-btn:hover {
+  background: rgba(223, 190, 137, 0.12);
+}
+
+.audio-toggle-btn.is-playing {
+  background: rgba(223, 190, 137, 0.14);
+  color: #f7eedc;
+}
+
+.audio-toggle-btn.is-unavailable {
+  opacity: 0.72;
+}
+
+.audio-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(223, 190, 137, 0.22);
+  flex-shrink: 0;
+}
+
+.audio-mute-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-smooth),
+    color var(--transition-smooth);
+}
+
+.audio-mute-btn:hover {
+  background: rgba(223, 190, 137, 0.12);
+  color: var(--text-primary);
+}
+
+.audio-mute-btn.is-muted .audio-icon {
+  color: var(--text-muted);
+}
+
+.audio-volume-slider {
+  width: 66px;
+  height: 4px;
+  margin: 0 2px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: rgba(223, 190, 137, 0.28);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.audio-volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--spotlight-gold);
+  border: 1px solid #16130f;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  transition: transform 160ms ease;
+}
+
+.audio-volume-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.audio-volume-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--spotlight-gold);
+  border: 1px solid #16130f;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.audio-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: background-color var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.audio-toggle-btn.is-playing .audio-dot {
+  background: var(--spotlight-gold);
+  box-shadow: 0 0 10px rgba(223, 190, 137, 0.85);
+}
+
+.audio-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--spotlight-gold);
+  flex-shrink: 0;
+}
+
+.audio-status-note {
+  max-width: 270px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--brass-border);
+  background: rgba(19, 17, 14, 0.92);
+  color: #dfd0b5;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  text-align: right;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   8. FOOTER
    -------------------------------------------------------------------------- */
 .site-footer {
   position: relative;
@@ -754,5 +1095,24 @@ body.modal-open {
   .footer-inner {
     flex-direction: column;
     text-align: center;
+  }
+
+  .ambient-audio-bar {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .ambient-audio-pill {
+    padding: 5px 10px 5px 6px;
+    gap: 6px;
+  }
+
+  .audio-toggle-btn {
+    padding: 4px 8px;
+    font-size: 0.78rem;
+  }
+
+  .audio-volume-slider {
+    width: 50px;
   }
 }

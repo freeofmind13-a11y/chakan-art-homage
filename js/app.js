@@ -29,6 +29,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalArtist = document.getElementById("modalArtist");
   const modalTitle = document.getElementById("modalTitle");
   const modalMood = document.getElementById("modalMood");
+  let modalMusicNoteBlock = document.getElementById("modalMusicNoteBlock");
+  let modalMusicNote = document.getElementById("modalMusicNote");
   const modalNote = document.getElementById("modalNote");
   let modalStoryBlock = document.getElementById("modalStoryBlock");
   let modalStory = document.getElementById("modalStory");
@@ -38,6 +40,52 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalYoutubeLink = document.getElementById("modalYoutubeLink");
   const modalYoutubeLabel = modalYoutubeLink.querySelector("span");
   const modalLinkNotice = document.getElementById("modalLinkNotice");
+
+  // Ambient background music control elements
+  const galleryAudio = document.getElementById("galleryAudio");
+  const audioToggleBtn = document.getElementById("audioToggleBtn");
+  const audioIconPlay = document.getElementById("audioIconPlay");
+  const audioIconPause = document.getElementById("audioIconPause");
+  const audioToggleLabel = document.getElementById("audioToggleLabel");
+  const audioMuteBtn = document.getElementById("audioMuteBtn");
+  const audioIconVolume = document.getElementById("audioIconVolume");
+  const audioIconMuted = document.getElementById("audioIconMuted");
+  const audioVolumeSlider = document.getElementById("audioVolumeSlider");
+  const audioStatusNote = document.getElementById("audioStatusNote");
+
+  // Ensure the brief Music Note block exists right below Atmosphere & Mood
+  function ensureModalMusicNoteBlock() {
+    if (modalMusicNoteBlock && modalMusicNote) return;
+    if (!modalMood || !modalMood.parentElement) return;
+
+    modalMusicNoteBlock = document.createElement("div");
+    modalMusicNoteBlock.className = "modal-meta-block modal-music-note-block";
+    modalMusicNoteBlock.id = "modalMusicNoteBlock";
+    modalMusicNoteBlock.hidden = true;
+
+    const label = document.createElement("span");
+    label.className = "meta-label";
+    label.textContent = "Music Note";
+
+    modalMusicNote = document.createElement("p");
+    modalMusicNote.className = "modal-music-note";
+    modalMusicNote.id = "modalMusicNote";
+
+    modalMusicNoteBlock.append(label, modalMusicNote);
+    modalMood.parentElement.insertAdjacentElement("afterend", modalMusicNoteBlock);
+  }
+
+  // Return the curated mood-matched music note, or a gentle fallback from mood/artist
+  function getMusicNoteText(item) {
+    if (typeof item.musicNote === "string" && item.musicNote.trim()) {
+      return item.musicNote.trim();
+    }
+    const moodText = typeof item.mood === "string" ? item.mood.trim() : "";
+    if (moodText) {
+      return `Slow ambient listening paired with ${moodText.toLowerCase()} inspired by ${item.artist}.`;
+    }
+    return "";
+  }
 
   // Ensure the unified Artist Story & Background block exists even if index.html is older
   function ensureModalStoryBlock() {
@@ -987,6 +1035,19 @@ document.addEventListener("DOMContentLoaded", () => {
     modalTitle.textContent = item.title;
     modalMood.textContent = item.mood;
 
+    // Show the brief mood-matched music note right below Atmosphere & Mood
+    ensureModalMusicNoteBlock();
+    const musicNoteText = getMusicNoteText(item);
+    if (modalMusicNoteBlock && modalMusicNote) {
+      if (musicNoteText) {
+        modalMusicNote.textContent = musicNoteText;
+        modalMusicNoteBlock.hidden = false;
+      } else {
+        modalMusicNote.textContent = "";
+        modalMusicNoteBlock.hidden = true;
+      }
+    }
+
     // Show the curatorial note, or a calm placeholder if left blank
     const trimmedNote = typeof item.note === "string" ? item.note.trim() : "";
     modalNote.textContent =
@@ -1178,9 +1239,212 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ------------------------------------------------------------------------
-  // 8. INITIALIZE GALLERY ON PAGE LOAD
+  // 8. AMBIENT BACKGROUND MUSIC CONTROL (Single dedicated HTMLAudioElement)
+  // Connects to GALLERY_AUDIO_PATH (./audio/quiet%20gallery%20nocturne.m4a)
+  // with Play/Pause, Mute, and subtle Volume slider; starts paused at volume 0.3.
+  // ------------------------------------------------------------------------
+  function setupAmbientAudioControl() {
+    if (!audioToggleBtn) return;
+
+    const DEFAULT_VOLUME = 0.3;
+    const AMBIENT_TRACK_PATH =
+      typeof GALLERY_AUDIO_PATH === "string" && GALLERY_AUDIO_PATH.trim()
+        ? GALLERY_AUDIO_PATH.trim()
+        : "./audio/quiet%20gallery%20nocturne.m4a";
+
+    // Use the single dedicated <audio id="galleryAudio"> element (never routed through
+    // Web Audio MediaElementSource nodes, preventing conflicting/duplicated streams).
+    const audioPlayer = galleryAudio || new Audio(AMBIENT_TRACK_PATH);
+    audioPlayer.src = AMBIENT_TRACK_PATH;
+    audioPlayer.loop = true;
+    audioPlayer.volume = DEFAULT_VOLUME;
+
+    let lastNonZeroVolume = DEFAULT_VOLUME;
+    let isPlayPending = false;
+    let audioUnavailable = false;
+
+    const MEDIA_ERROR_LABELS = {
+      1: "MEDIA_ERR_ABORTED (playback aborted)",
+      2: "MEDIA_ERR_NETWORK (network error while fetching audio)",
+      3: "MEDIA_ERR_DECODE (audio decoding failed)",
+      4: "MEDIA_ERR_SRC_NOT_SUPPORTED (file missing or unsupported format)"
+    };
+
+    function updateAudioUI(isPlaying) {
+      audioToggleBtn.classList.toggle("is-playing", isPlaying);
+      audioToggleBtn.setAttribute("aria-pressed", String(isPlaying));
+      audioToggleBtn.setAttribute(
+        "aria-label",
+        isPlaying ? "Pause gallery ambient music" : "Play gallery ambient music"
+      );
+
+      if (audioIconPlay) audioIconPlay.hidden = isPlaying;
+      if (audioIconPause) audioIconPause.hidden = !isPlaying;
+      if (audioToggleLabel) {
+        audioToggleLabel.textContent = isPlaying ? "Pause Ambience" : "Play Ambience";
+      }
+    }
+
+    function updateVolumeUI() {
+      const isEffectivelyMuted = audioPlayer.muted || audioPlayer.volume === 0;
+      if (audioMuteBtn) {
+        audioMuteBtn.setAttribute("aria-pressed", String(isEffectivelyMuted));
+        audioMuteBtn.setAttribute(
+          "aria-label",
+          isEffectivelyMuted ? "Unmute gallery ambient music" : "Mute gallery ambient music"
+        );
+        audioMuteBtn.classList.toggle("is-muted", isEffectivelyMuted);
+      }
+      if (audioIconVolume) audioIconVolume.hidden = isEffectivelyMuted;
+      if (audioIconMuted) audioIconMuted.hidden = !isEffectivelyMuted;
+      if (audioVolumeSlider) {
+        audioVolumeSlider.value = isEffectivelyMuted ? "0" : String(audioPlayer.volume);
+      }
+    }
+
+    function showAudioFallback(message) {
+      audioUnavailable = true;
+      isPlayPending = false;
+      updateAudioUI(false);
+      audioToggleBtn.classList.add("is-unavailable");
+      if (audioStatusNote) {
+        audioStatusNote.textContent = message;
+        audioStatusNote.hidden = false;
+      }
+    }
+
+    // Resume any external suspended AudioContext on user gesture without routing
+    // our dedicated HTMLAudioElement into Web Audio nodes.
+    function resumeAnySuspendedAudioContext() {
+      const candidateContexts = [window.audioContext, window.galleryAudioContext];
+      candidateContexts.forEach((ctx) => {
+        if (ctx && typeof ctx.resume === "function" && ctx.state === "suspended") {
+          ctx
+            .resume()
+            .then(() => {
+              console.info("[Gallery Audio] Resumed suspended AudioContext.");
+            })
+            .catch((err) => {
+              console.warn("[Gallery Audio] Could not resume AudioContext:", err);
+            });
+        }
+      });
+    }
+
+    audioPlayer.addEventListener("loadedmetadata", () => {
+      console.info(
+        `[Gallery Audio] Loaded track: ${audioPlayer.currentSrc || AMBIENT_TRACK_PATH}`
+      );
+    });
+
+    audioPlayer.addEventListener("error", () => {
+      const errCode = audioPlayer.error ? audioPlayer.error.code : 0;
+      const errDetail = MEDIA_ERROR_LABELS[errCode] || "Unknown media error";
+      console.error(
+        `[Gallery Audio] Failed to load "${audioPlayer.currentSrc || AMBIENT_TRACK_PATH}": ${errDetail}`
+      );
+      showAudioFallback("Ambience track could not be loaded (check ./audio/quiet gallery nocturne.m4a).");
+    });
+
+    audioPlayer.addEventListener("playing", () => {
+      isPlayPending = false;
+      audioUnavailable = false;
+      audioToggleBtn.classList.remove("is-unavailable");
+      if (audioStatusNote) {
+        audioStatusNote.textContent = "";
+        audioStatusNote.hidden = true;
+      }
+      updateAudioUI(true);
+      console.info(
+        `[Gallery Audio] Playing (volume=${audioPlayer.volume}, loop=${audioPlayer.loop}): ${audioPlayer.currentSrc || AMBIENT_TRACK_PATH}`
+      );
+    });
+
+    audioPlayer.addEventListener("pause", () => {
+      isPlayPending = false;
+      updateAudioUI(false);
+      console.info("[Gallery Audio] Paused.");
+    });
+
+    audioToggleBtn.addEventListener("click", () => {
+      resumeAnySuspendedAudioContext();
+
+      // Pause cleanly if already playing
+      if (!audioPlayer.paused) {
+        audioPlayer.pause();
+        return;
+      }
+
+      // Guard against duplicate overlapping play() calls from rapid clicks
+      if (isPlayPending) {
+        return;
+      }
+
+      isPlayPending = true;
+      audioPlayer.loop = true;
+
+      if (audioUnavailable) {
+        audioPlayer.load();
+      }
+
+      const playPromise = audioPlayer.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            isPlayPending = false;
+          })
+          .catch((error) => {
+            isPlayPending = false;
+            console.error(
+              `[Gallery Audio] Playback failed for "${audioPlayer.currentSrc || AMBIENT_TRACK_PATH}":`,
+              error
+            );
+            showAudioFallback("Unable to play ambient audio. Check browser permissions or audio file.");
+          });
+      } else {
+        isPlayPending = false;
+      }
+    });
+
+    // Subtle Mute / Unmute toggle
+    if (audioMuteBtn) {
+      audioMuteBtn.addEventListener("click", () => {
+        if (audioPlayer.muted || audioPlayer.volume === 0) {
+          audioPlayer.muted = false;
+          audioPlayer.volume = lastNonZeroVolume > 0 ? lastNonZeroVolume : DEFAULT_VOLUME;
+        } else {
+          lastNonZeroVolume = audioPlayer.volume;
+          audioPlayer.muted = true;
+        }
+        updateVolumeUI();
+      });
+    }
+
+    // Subtle volume slider (0.0 – 1.0)
+    if (audioVolumeSlider) {
+      audioVolumeSlider.addEventListener("input", () => {
+        const nextVolume = Math.min(1, Math.max(0, Number(audioVolumeSlider.value)));
+        audioPlayer.volume = nextVolume;
+        if (nextVolume > 0) {
+          lastNonZeroVolume = nextVolume;
+          audioPlayer.muted = false;
+        } else {
+          audioPlayer.muted = true;
+        }
+        updateVolumeUI();
+      });
+    }
+
+    // Always start paused cleanly at gentle default volume
+    updateAudioUI(false);
+    updateVolumeUI();
+  }
+
+  // ------------------------------------------------------------------------
+  // 9. INITIALIZE GALLERY ON PAGE LOAD
   // ------------------------------------------------------------------------
   syncArtistFilters();
   updateFilterCounts();
   renderGallery(activeArtist);
+  setupAmbientAudioControl();
 });

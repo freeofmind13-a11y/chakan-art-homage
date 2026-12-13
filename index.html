@@ -34,7 +34,7 @@
        MAIN CONTENT: Artist filter bar + responsive art card grid
        ========================================================= -->
   <main class="container main-content">
-    <!-- Filter controls: each button stores the artist name in data-artist -->
+    <!-- Filter controls: "All" plus artist buttons generated automatically from js/data.js -->
     <section class="filter-section" aria-label="Filter homages by artist">
       <div class="filter-bar" id="filterBar" role="group" aria-label="Artist filter buttons">
         <button
@@ -45,46 +45,6 @@
         >
           <span>All</span>
           <span class="filter-count" data-count-for="All">0</span>
-        </button>
-
-        <button
-          type="button"
-          class="filter-btn"
-          data-artist="Edvard Munch"
-          aria-pressed="false"
-        >
-          <span>Edvard Munch</span>
-          <span class="filter-count" data-count-for="Edvard Munch">0</span>
-        </button>
-
-        <button
-          type="button"
-          class="filter-btn"
-          data-artist="Vincent van Gogh"
-          aria-pressed="false"
-        >
-          <span>Vincent van Gogh</span>
-          <span class="filter-count" data-count-for="Vincent van Gogh">0</span>
-        </button>
-
-        <button
-          type="button"
-          class="filter-btn"
-          data-artist="Gustav Klimt"
-          aria-pressed="false"
-        >
-          <span>Gustav Klimt</span>
-          <span class="filter-count" data-count-for="Gustav Klimt">0</span>
-        </button>
-
-        <button
-          type="button"
-          class="filter-btn"
-          data-artist="Claude Monet"
-          aria-pressed="false"
-        >
-          <span>Claude Monet</span>
-          <span class="filter-count" data-count-for="Claude Monet">0</span>
         </button>
       </div>
 
@@ -154,9 +114,27 @@
             <p class="modal-mood" id="modalMood"></p>
           </div>
 
+          <!-- Brief mood-matched music note for the selected artist study -->
+          <div class="modal-meta-block modal-music-note-block" id="modalMusicNoteBlock" hidden>
+            <span class="meta-label">Music Note</span>
+            <p class="modal-music-note" id="modalMusicNote"></p>
+          </div>
+
           <div class="modal-meta-block">
             <span class="meta-label">Artist &amp; Mood Notes</span>
             <p class="modal-note" id="modalNote"></p>
+          </div>
+
+          <!-- Unified Artist Story & Background narrative (hidden automatically if empty) -->
+          <div class="modal-meta-block modal-story-block" id="modalStoryBlock" hidden>
+            <span class="meta-label">Artist Story &amp; Background</span>
+            <div class="modal-story" id="modalStory"></div>
+          </div>
+
+          <!-- Curated Signature Works list (hidden automatically if an item has no works) -->
+          <div class="modal-meta-block modal-works-block" id="modalWorksBlock" hidden>
+            <span class="meta-label">Signature Works</span>
+            <ol class="modal-works-list" id="modalWorksList"></ol>
           </div>
 
           <!-- Actions: YouTube link + Close button -->
@@ -181,9 +159,82 @@
               Close Study
             </button>
           </div>
+
+          <!-- English helper notice shown when a study's YouTube URL is still a placeholder -->
+          <p class="modal-link-notice" id="modalLinkNotice" role="status" aria-live="polite" hidden></p>
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- =========================================================
+       AMBIENT GALLERY AUDIO: Single dedicated HTMLAudioElement for the .m4a track.
+       Starts paused, loops continuously at gentle default volume (0.3).
+       ========================================================= -->
+  <audio
+    id="galleryAudio"
+    src="./audio/quiet%20gallery%20nocturne.m4a"
+    loop
+    preload="none"
+  ></audio>
+
+  <div class="ambient-audio-bar" id="ambientAudioBar" aria-label="Gallery background music control">
+    <div class="ambient-audio-pill">
+      <button
+        type="button"
+        class="audio-toggle-btn"
+        id="audioToggleBtn"
+        aria-pressed="false"
+        aria-label="Play gallery ambient music"
+      >
+        <span class="audio-dot" aria-hidden="true"></span>
+        <svg class="audio-icon" id="audioIconPlay" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M8 5.14v13.72L19 12 8 5.14Z" />
+        </svg>
+        <svg class="audio-icon" id="audioIconPause" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden>
+          <path fill="currentColor" d="M6.5 5h4v14h-4V5Zm7 0h4v14h-4V5Z" />
+        </svg>
+        <span class="audio-toggle-label" id="audioToggleLabel">Play Ambience</span>
+      </button>
+
+      <span class="audio-divider" aria-hidden="true"></span>
+
+      <button
+        type="button"
+        class="audio-mute-btn"
+        id="audioMuteBtn"
+        aria-pressed="false"
+        aria-label="Mute gallery ambient music"
+        title="Mute / Unmute"
+      >
+        <svg class="audio-icon" id="audioIconVolume" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path
+            fill="currentColor"
+            d="M11 5 6 9H3v6h3l5 4V5Zm4.5 3.1a5.5 5.5 0 0 1 0 7.8l-1.2-1.2a3.8 3.8 0 0 0 0-5.4l1.2-1.2Zm2.6-2.6a9.2 9.2 0 0 1 0 13l-1.2-1.2a7.5 7.5 0 0 0 0-10.6l1.2-1.2Z"
+          />
+        </svg>
+        <svg class="audio-icon" id="audioIconMuted" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden>
+          <path
+            fill="currentColor"
+            d="M11 5 6 9H3v6h3l5 4V5Zm4.3 4.3L17.6 11.6l2.3-2.3 1.2 1.2-2.3 2.3 2.3 2.3-1.2 1.2-2.3-2.3-2.3 2.3-1.2-1.2 2.3-2.3-2.3-2.3 1.2-1.2Z"
+          />
+        </svg>
+      </button>
+
+      <input
+        type="range"
+        id="audioVolumeSlider"
+        class="audio-volume-slider"
+        min="0"
+        max="1"
+        step="0.05"
+        value="0.3"
+        aria-label="Ambient music volume"
+        title="Adjust volume"
+      />
+    </div>
+
+    <span class="audio-status-note" id="audioStatusNote" role="status" aria-live="polite" hidden></span>
   </div>
 
   <!-- =========================================================

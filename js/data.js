@@ -18,7 +18,7 @@ const HOMAGE_ITEMS = [
     title: "Edvard Munch's Moonlight × Midnight Jazz",
     artist: "Edvard Munch",
     mood: "Luminous moonlight, nocturnal jazz",
-    youtubeUrl: "PASTE_YOUTUBE_URL_HERE",
+    youtubeUrl: "https://www.youtube.com/watch?v=ZgvBhyaz5ts",
     note: "Painterly Nordic night paired with calm midnight jazz for quiet evening listening."
   },
   {
@@ -26,7 +26,7 @@ const HOMAGE_ITEMS = [
     title: "Cinematic Ambient Turner's Light",
     artist: "J. M. W. Turner",
     mood: "Golden mist, luminous horizon",
-    youtubeUrl: "PASTE_YOUTUBE_URL_HERE",
+    youtubeUrl: "https://www.youtube.com/watch?v=TFPGywA5KQs",
     note: "Atmospheric golden light and flowing ocean mist inspired by J. M. W. Turner."
   },
   {
@@ -50,7 +50,7 @@ const HOMAGE_ITEMS = [
     title: "Kim Hong-do: Listening to Orioles on Horseback",
     artist: "Kim Hong-do",
     mood: "Peaceful Joseon ink wash, haegeum ambience",
-    youtubeUrl: "PASTE_YOUTUBE_URL_HERE",
+    youtubeUrl: "https://www.youtube.com/watch?v=Zc8WfWvy9a0",
     note: "Serene Joseon ink wash painting paired with meditative haegeum and gayageum textures."
   },
   {
@@ -58,7 +58,7 @@ const HOMAGE_ITEMS = [
     title: "Fan Kuan: Travelers Among Mountains and Streams",
     artist: "Fan Kuan",
     mood: "Monumental ink art, guzheng ambience",
-    youtubeUrl: "PASTE_YOUTUBE_URL_HERE",
+    youtubeUrl: "https://www.youtube.com/watch?v=SnzRSu3rroo",
     note: "Towering Song dynasty mountain ink art accompanied by calm guzheng soundscapes."
   },
   {
@@ -66,7 +66,7 @@ const HOMAGE_ITEMS = [
     title: "Cinematic Ambient Caravaggio's Shadow",
     artist: "Caravaggio",
     mood: "Dramatic tenebrism, midnight solitude",
-    youtubeUrl: "PASTE_YOUTUBE_URL_HERE",
+    youtubeUrl: "https://www.youtube.com/watch?v=rDci3t8JNSg",
     note: "High-contrast chiaroscuro and deep baroque shadows with slow ambient music."
   },
   {
@@ -74,20 +74,7 @@ const HOMAGE_ITEMS = [
     title: "Healing Music: Corot's Morning Mist",
     artist: "Camille Corot",
     mood: "Lyrical forest, serene river",
-    youtubeUrl: "PASTE_YOUTUBE_URL_HERE",
+    youtubeUrl: "https://www.youtube.com/watch?v=sTBbs_Zo4kk",
     note: "Misty morning landscapes and gentle piano harmonies inspired by Camille Corot."
   }
-
-  /*
-   * COPY-PASTE TEMPLATE FOR FUTURE STUDIES (uncomment and fill in):
-   *
-   * ,{
-   *   id: "VAN-GOGH-NIGHT",
-   *   title: "Nocturne Over Cypresses · Van Gogh Study",
-   *   artist: "Vincent van Gogh",
-   *   mood: "Starlit motion, deep calm",
-   *   youtubeUrl: "https://www.youtube.com/watch?v=YOUR_VIDEO_ID",
-   *   note: "Swirling cobalt night skies paired with gentle ambient soundscapes."
-   * }
-   */
 ];

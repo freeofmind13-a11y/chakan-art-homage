@@ -20,7 +20,7 @@ const HOMAGE_ITEMS = [
     title: "Edvard Munch's Moonlight × Midnight Jazz",
     artist: "Edvard Munch",
     mood: "Luminous moonlight, nocturnal jazz",
-    youtubeUrl: "https://www.youtube.com/watch?v=ZgvBhyaz5ts",
+    youtubeUrl: "https://www.youtube.com/watch?v=cYCj64UZI7Q",
     note: "Painterly Nordic night paired with calm midnight jazz for quiet evening listening."
   },
   {

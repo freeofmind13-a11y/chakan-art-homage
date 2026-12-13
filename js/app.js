@@ -29,9 +29,33 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalTitle = document.getElementById("modalTitle");
   const modalMood = document.getElementById("modalMood");
   const modalNote = document.getElementById("modalNote");
+  let modalStoryBlock = document.getElementById("modalStoryBlock");
+  let modalStory = document.getElementById("modalStory");
   const modalYoutubeLink = document.getElementById("modalYoutubeLink");
   const modalYoutubeLabel = modalYoutubeLink.querySelector("span");
   const modalLinkNotice = document.getElementById("modalLinkNotice");
+
+  // Ensure the Folklore & Story block exists even if index.html hasn't been updated yet
+  function ensureModalStoryBlock() {
+    if (modalStoryBlock && modalStory) return;
+    if (!modalNote || !modalNote.parentElement) return;
+
+    modalStoryBlock = document.createElement("div");
+    modalStoryBlock.className = "modal-meta-block modal-story-block";
+    modalStoryBlock.id = "modalStoryBlock";
+    modalStoryBlock.hidden = true;
+
+    const label = document.createElement("span");
+    label.className = "meta-label";
+    label.textContent = "Folklore & Story";
+
+    modalStory = document.createElement("p");
+    modalStory.className = "modal-story";
+    modalStory.id = "modalStory";
+
+    modalStoryBlock.append(label, modalStory);
+    modalNote.parentElement.insertAdjacentElement("afterend", modalStoryBlock);
+  }
 
   // ------------------------------------------------------------------------
   // 2. APPLICATION STATE
@@ -84,6 +108,34 @@ document.addEventListener("DOMContentLoaded", () => {
       return {
         palette: ["#191d1e", "#4b5253", "#989e98", "#dcd9cc"],
         artworkType: "fankuan-mountains"
+      };
+    }
+
+    if (idKey.includes("jeongseon") || artistKey.includes("jeong seon")) {
+      return {
+        palette: ["#1a1f22", "#475257", "#9ba4a2", "#e2dfd3"],
+        artworkType: "fankuan-mountains"
+      };
+    }
+
+    if (idKey.includes("angyeon") || artistKey.includes("an gyeon")) {
+      return {
+        palette: ["#2f2b27", "#6f6458", "#c8a397", "#eedfd2"],
+        artworkType: "abstract"
+      };
+    }
+
+    if (idKey.includes("shinyunbok") || artistKey.includes("shin yun")) {
+      return {
+        palette: ["#161b2e", "#374263", "#b89c78", "#eee2c8"],
+        artworkType: "munch-20"
+      };
+    }
+
+    if (idKey.includes("irworobongdo") || artistKey.includes("joseon royal")) {
+      return {
+        palette: ["#162742", "#265947", "#b84433", "#e6c788"],
+        artworkType: "abstract"
       };
     }
 
@@ -861,6 +913,19 @@ document.addEventListener("DOMContentLoaded", () => {
     modalNote.textContent =
       trimmedNote || "No additional curatorial note recorded for this study yet.";
     modalNote.classList.toggle("is-empty", !trimmedNote);
+
+    // Show the dedicated Folklore & Story section only when item.story is present
+    ensureModalStoryBlock();
+    const trimmedStory = typeof item.story === "string" ? item.story.trim() : "";
+    if (modalStoryBlock && modalStory) {
+      if (trimmedStory) {
+        modalStory.textContent = trimmedStory;
+        modalStoryBlock.hidden = false;
+      } else {
+        modalStory.textContent = "";
+        modalStoryBlock.hidden = true;
+      }
+    }
 
     // Configure the YouTube button safely using isValidYouTubeUrl():
     // enable target="_blank" for valid http(s) URLs, or disable broken navigation otherwise.

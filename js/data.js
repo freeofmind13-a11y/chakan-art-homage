@@ -7,7 +7,7 @@
  * 1. Paste a full YouTube watch or share URL into `youtubeUrl`
  *    (for example: "https://www.youtube.com/watch?v=YOUR_ID" or "https://youtu.be/YOUR_ID").
  *    Leave `youtubeUrl: ""` (empty string) for studies that do not have a live link yet—
- *    the modal will display "YouTube Link Pending" and prevent broken links.
+ *    the modal will display "YouTube Link Coming Soon" and prevent broken links.
  * 2. Keep all visible text, labels, and notes in English.
  * 3. To add more studies later, copy one object below, add a comma after the
  *    previous item, and paste it into `HOMAGE_ITEMS`.

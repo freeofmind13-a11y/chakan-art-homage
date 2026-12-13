@@ -230,7 +230,7 @@ const HOMAGE_ITEMS = [
     note: "Ethereal starlit shore and quiet midnight serenade inspired by Edvard Munch."
   },
 {
-    id: "VANGOGH-STARRY-NOCTURNE",
+    id: "Vincent van Gogh",
     title: "Cinematic Ambient Starry Nocturne",
     artist: "Vincent van Gogh",
     mood: "Impasto skies, starlit rivers",

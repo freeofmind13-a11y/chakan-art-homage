@@ -4,8 +4,10 @@
  * ==========================================================================
  *
  * HOW TO ADD YOUR YOUTUBE LINKS & NEW STUDIES:
- * 1. Replace "PASTE_YOUTUBE_URL_HERE" with your real YouTube watch or share URL
+ * 1. Paste a full YouTube watch or share URL into `youtubeUrl`
  *    (for example: "https://www.youtube.com/watch?v=YOUR_ID" or "https://youtu.be/YOUR_ID").
+ *    Leave `youtubeUrl: ""` (empty string) for studies that do not have a live link yet—
+ *    the modal will display "YouTube Link Pending" and prevent broken links.
  * 2. Keep all visible text, labels, and notes in English.
  * 3. To add more studies later, copy one object below, add a comma after the
  *    previous item, and paste it into `HOMAGE_ITEMS`.
@@ -34,7 +36,7 @@ const HOMAGE_ITEMS = [
     title: "Cinematic Ambient Chagall's Dream",
     artist: "Marc Chagall",
     mood: "Sapphire starlit sky, floating lovers",
-    youtubeUrl: "PASTE_YOUTUBE_URL_HERE",
+    youtubeUrl: "",
     note: "Poetic dreamscape and soft violin melodies inspired by Marc Chagall."
   },
   {
@@ -42,7 +44,7 @@ const HOMAGE_ITEMS = [
     title: "Cinematic Ambient Rodin's Atelier",
     artist: "Auguste Rodin",
     mood: "Bronze shadows, deep solitude",
-    youtubeUrl: "PASTE_YOUTUBE_URL_HERE",
+    youtubeUrl: "",
     note: "Sculptural bronze shadows and introspective ambient soundscapes inspired by Auguste Rodin."
   },
   {

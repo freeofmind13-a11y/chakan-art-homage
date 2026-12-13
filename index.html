@@ -27,6 +27,67 @@
         A quiet digital gallery of atmospheric mood studies inspired by classic painters,
         paired with slow-listening sessions on YouTube.
       </p>
+
+      <!-- Visible header BGM ON/OFF toggle + subtle volume/mute control (starts paused/OFF) -->
+      <div class="ambient-audio-bar" id="ambientAudioBar" aria-label="Gallery background music control">
+        <div class="ambient-audio-pill" id="ambientAudioPill">
+          <button
+            type="button"
+            class="audio-toggle-btn"
+            id="audioToggleBtn"
+            aria-pressed="false"
+            aria-label="Turn gallery background music on"
+          >
+            <span class="audio-dot" aria-hidden="true"></span>
+            <svg class="audio-icon" id="audioIconPlay" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M8 5.14v13.72L19 12 8 5.14Z" />
+            </svg>
+            <svg class="audio-icon" id="audioIconPause" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden>
+              <path fill="currentColor" d="M6.5 5h4v14h-4V5Zm7 0h4v14h-4V5Z" />
+            </svg>
+            <span class="audio-toggle-label" id="audioToggleLabel">BGM · Play</span>
+            <span class="audio-state-badge" id="audioStateBadge">OFF</span>
+          </button>
+
+          <span class="audio-divider" aria-hidden="true"></span>
+
+          <button
+            type="button"
+            class="audio-mute-btn"
+            id="audioMuteBtn"
+            aria-pressed="false"
+            aria-label="Mute gallery background music"
+            title="Mute / Unmute"
+          >
+            <svg class="audio-icon" id="audioIconVolume" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path
+                fill="currentColor"
+                d="M11 5 6 9H3v6h3l5 4V5Zm4.5 3.1a5.5 5.5 0 0 1 0 7.8l-1.2-1.2a3.8 3.8 0 0 0 0-5.4l1.2-1.2Zm2.6-2.6a9.2 9.2 0 0 1 0 13l-1.2-1.2a7.5 7.5 0 0 0 0-10.6l1.2-1.2Z"
+              />
+            </svg>
+            <svg class="audio-icon" id="audioIconMuted" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden>
+              <path
+                fill="currentColor"
+                d="M11 5 6 9H3v6h3l5 4V5Zm4.3 4.3L17.6 11.6l2.3-2.3 1.2 1.2-2.3 2.3 2.3 2.3-1.2 1.2-2.3-2.3-2.3 2.3-1.2-1.2 2.3-2.3-2.3-2.3 1.2-1.2Z"
+              />
+            </svg>
+          </button>
+
+          <input
+            type="range"
+            id="audioVolumeSlider"
+            class="audio-volume-slider"
+            min="0"
+            max="1"
+            step="0.05"
+            value="0.3"
+            aria-label="Background music volume"
+            title="Adjust volume"
+          />
+        </div>
+
+        <span class="audio-status-note" id="audioStatusNote" role="status" aria-live="polite" hidden></span>
+      </div>
     </div>
   </header>
 
@@ -168,74 +229,11 @@
   </div>
 
   <!-- =========================================================
-       AMBIENT GALLERY AUDIO: Single dedicated HTMLAudioElement for the .m4a track.
-       Starts paused, loops continuously at gentle default volume (0.3).
+       AMBIENT GALLERY AUDIO: Single dedicated HTMLAudioElement.
+       The .m4a file path is configured once in js/data.js (GALLERY_AUDIO_PATH).
+       Starts paused (OFF), loops continuously at gentle default volume (0.3).
        ========================================================= -->
-  <audio
-    id="galleryAudio"
-    src="./audio/quiet%20gallery%20nocturne.m4a"
-    loop
-    preload="none"
-  ></audio>
-
-  <div class="ambient-audio-bar" id="ambientAudioBar" aria-label="Gallery background music control">
-    <div class="ambient-audio-pill">
-      <button
-        type="button"
-        class="audio-toggle-btn"
-        id="audioToggleBtn"
-        aria-pressed="false"
-        aria-label="Play gallery ambient music"
-      >
-        <span class="audio-dot" aria-hidden="true"></span>
-        <svg class="audio-icon" id="audioIconPlay" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path fill="currentColor" d="M8 5.14v13.72L19 12 8 5.14Z" />
-        </svg>
-        <svg class="audio-icon" id="audioIconPause" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden>
-          <path fill="currentColor" d="M6.5 5h4v14h-4V5Zm7 0h4v14h-4V5Z" />
-        </svg>
-        <span class="audio-toggle-label" id="audioToggleLabel">Play Ambience</span>
-      </button>
-
-      <span class="audio-divider" aria-hidden="true"></span>
-
-      <button
-        type="button"
-        class="audio-mute-btn"
-        id="audioMuteBtn"
-        aria-pressed="false"
-        aria-label="Mute gallery ambient music"
-        title="Mute / Unmute"
-      >
-        <svg class="audio-icon" id="audioIconVolume" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path
-            fill="currentColor"
-            d="M11 5 6 9H3v6h3l5 4V5Zm4.5 3.1a5.5 5.5 0 0 1 0 7.8l-1.2-1.2a3.8 3.8 0 0 0 0-5.4l1.2-1.2Zm2.6-2.6a9.2 9.2 0 0 1 0 13l-1.2-1.2a7.5 7.5 0 0 0 0-10.6l1.2-1.2Z"
-          />
-        </svg>
-        <svg class="audio-icon" id="audioIconMuted" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden>
-          <path
-            fill="currentColor"
-            d="M11 5 6 9H3v6h3l5 4V5Zm4.3 4.3L17.6 11.6l2.3-2.3 1.2 1.2-2.3 2.3 2.3 2.3-1.2 1.2-2.3-2.3-2.3 2.3-1.2-1.2 2.3-2.3-2.3-2.3 1.2-1.2Z"
-          />
-        </svg>
-      </button>
-
-      <input
-        type="range"
-        id="audioVolumeSlider"
-        class="audio-volume-slider"
-        min="0"
-        max="1"
-        step="0.05"
-        value="0.3"
-        aria-label="Ambient music volume"
-        title="Adjust volume"
-      />
-    </div>
-
-    <span class="audio-status-note" id="audioStatusNote" role="status" aria-live="polite" hidden></span>
-  </div>
+  <audio id="galleryAudio" loop preload="none"></audio>
 
   <!-- =========================================================
        SCRIPTS: Load data first, then main application logic

@@ -43,10 +43,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Ambient background music control elements
   const galleryAudio = document.getElementById("galleryAudio");
+  const ambientAudioPill = document.getElementById("ambientAudioPill");
   const audioToggleBtn = document.getElementById("audioToggleBtn");
   const audioIconPlay = document.getElementById("audioIconPlay");
   const audioIconPause = document.getElementById("audioIconPause");
   const audioToggleLabel = document.getElementById("audioToggleLabel");
+  const audioStateBadge = document.getElementById("audioStateBadge");
   const audioMuteBtn = document.getElementById("audioMuteBtn");
   const audioIconVolume = document.getElementById("audioIconVolume");
   const audioIconMuted = document.getElementById("audioIconMuted");
@@ -1250,7 +1252,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const AMBIENT_TRACK_PATH =
       typeof GALLERY_AUDIO_PATH === "string" && GALLERY_AUDIO_PATH.trim()
         ? GALLERY_AUDIO_PATH.trim()
-        : "./audio/quiet%20gallery%20nocturne.m4a";
+        : "./audio/quiet gallery nocturne.m4a";
 
     // Use the single dedicated <audio id="galleryAudio"> element (never routed through
     // Web Audio MediaElementSource nodes, preventing conflicting/duplicated streams).
@@ -1271,17 +1273,25 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     function updateAudioUI(isPlaying) {
+      if (ambientAudioPill) {
+        ambientAudioPill.classList.toggle("is-on", isPlaying);
+      }
       audioToggleBtn.classList.toggle("is-playing", isPlaying);
       audioToggleBtn.setAttribute("aria-pressed", String(isPlaying));
       audioToggleBtn.setAttribute(
         "aria-label",
-        isPlaying ? "Pause gallery ambient music" : "Play gallery ambient music"
+        isPlaying
+          ? "Turn gallery background music off"
+          : "Turn gallery background music on"
       );
 
       if (audioIconPlay) audioIconPlay.hidden = isPlaying;
       if (audioIconPause) audioIconPause.hidden = !isPlaying;
       if (audioToggleLabel) {
-        audioToggleLabel.textContent = isPlaying ? "Pause Ambience" : "Play Ambience";
+        audioToggleLabel.textContent = isPlaying ? "BGM · Playing" : "BGM · Play";
+      }
+      if (audioStateBadge) {
+        audioStateBadge.textContent = isPlaying ? "ON" : "OFF";
       }
     }
 

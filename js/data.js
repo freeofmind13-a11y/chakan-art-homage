@@ -16,8 +16,11 @@
  *   - works      : Array of 3 curated signature works ({ title, description })
  */
 
-// Relative path to the gallery's ambient .m4a background track (update here if renamed)
-const GALLERY_AUDIO_PATH = "./audio/quiet%20gallery%20nocturne.m4a";
+// ==========================================================================
+// BACKGROUND MUSIC TRACK PATH (Single source of truth)
+// Change this filename whenever you replace or rename the .m4a file in ./audio/
+// ==========================================================================
+const GALLERY_AUDIO_PATH = "./audio/quiet gallery nocturne.m4a";
 
 const HOMAGE_ITEMS = [
   {

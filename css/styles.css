@@ -854,16 +854,13 @@ body.modal-open {
 }
 
 /* --------------------------------------------------------------------------
-   7. SUBTLE AMBIENT GALLERY AUDIO CONTROL
+   7. HEADER BGM ON/OFF & SUBTLE VOLUME CONTROL
    -------------------------------------------------------------------------- */
 .ambient-audio-bar {
-  position: fixed;
-  right: 22px;
-  bottom: 22px;
-  z-index: 1050;
+  margin-top: 22px;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
   gap: 8px;
 }
 
@@ -871,36 +868,45 @@ body.modal-open {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 12px 6px 8px;
+  padding: 6px 14px 6px 8px;
   border: 1px solid var(--brass-border-strong);
   border-radius: 999px;
-  background: rgba(22, 20, 17, 0.9);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+  background: rgba(25, 22, 18, 0.86);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
   transition:
     border-color var(--transition-smooth),
+    background-color var(--transition-smooth),
     box-shadow var(--transition-smooth);
 }
 
 .ambient-audio-pill:hover {
   border-color: var(--spotlight-gold);
   box-shadow:
-    0 14px 32px rgba(0, 0, 0, 0.56),
+    0 12px 26px rgba(0, 0, 0, 0.44),
     0 0 20px rgba(223, 190, 137, 0.16);
+}
+
+.ambient-audio-pill.is-on {
+  border-color: var(--spotlight-gold);
+  background: rgba(34, 29, 22, 0.94);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.45),
+    0 0 24px rgba(223, 190, 137, 0.24);
 }
 
 .audio-toggle-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   padding: 5px 10px;
   border: none;
   border-radius: 999px;
-  background: transparent;
+  background: rgba(255, 248, 236, 0.04);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: 0.83rem;
-  letter-spacing: 0.02em;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   cursor: pointer;
   transition:
     background-color var(--transition-smooth),
@@ -908,16 +914,39 @@ body.modal-open {
 }
 
 .audio-toggle-btn:hover {
-  background: rgba(223, 190, 137, 0.12);
+  background: rgba(223, 190, 137, 0.14);
 }
 
 .audio-toggle-btn.is-playing {
-  background: rgba(223, 190, 137, 0.14);
-  color: #f7eedc;
+  background: rgba(223, 190, 137, 0.2);
+  color: #faf2e2;
 }
 
 .audio-toggle-btn.is-unavailable {
   opacity: 0.72;
+}
+
+/* Clear ON / OFF badge inside the BGM toggle button */
+.audio-state-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  transition:
+    background-color var(--transition-smooth),
+    color var(--transition-smooth);
+}
+
+.audio-toggle-btn.is-playing .audio-state-badge {
+  background: var(--accent-bg);
+  color: var(--accent-text);
 }
 
 .audio-divider {
@@ -1010,16 +1039,15 @@ body.modal-open {
 }
 
 .audio-status-note {
-  max-width: 270px;
-  padding: 7px 12px;
+  max-width: 360px;
+  padding: 6px 12px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--brass-border);
-  background: rgba(19, 17, 14, 0.92);
+  background: rgba(19, 17, 14, 0.9);
   color: #dfd0b5;
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   line-height: 1.45;
-  text-align: right;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  text-align: center;
 }
 
 /* --------------------------------------------------------------------------
@@ -1098,12 +1126,11 @@ body.modal-open {
   }
 
   .ambient-audio-bar {
-    right: 12px;
-    bottom: 12px;
+    margin-top: 18px;
   }
 
   .ambient-audio-pill {
-    padding: 5px 10px 5px 6px;
+    padding: 5px 12px 5px 7px;
     gap: 6px;
   }
 
@@ -1113,6 +1140,6 @@ body.modal-open {
   }
 
   .audio-volume-slider {
-    width: 50px;
+    width: 54px;
   }
 }

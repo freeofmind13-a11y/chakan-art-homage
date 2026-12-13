@@ -17,7 +17,7 @@ const HOMAGE_ITEMS = [
     title: "Dusk Along the Fjord · Munch Study #19",
     artist: "Edvard Munch",
     mood: "Twilight, quiet solitude",
-    youtubeUrl: "https://www.youtube.com/watch?v=REPLACE_WITH_YOUTUBE_LINK_1", // Paste YouTube link #1 here
+    youtubeUrl: "https://www.youtube.com/watch?v=cYCj64UZI7Q", // Paste YouTube link #1 here
     note: "Soft twilight hues over still Nordic water for quiet evening reflection.", // Optional one-line note, or leave ""
     palette: ["#242b44", "#5c3b4c", "#c87455", "#e8c48d"],
     artworkType: "munch-19"

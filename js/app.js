@@ -21,6 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Modal elements
   const detailModal = document.getElementById("detailModal");
+  const modalDialog = detailModal ? detailModal.querySelector(".modal-dialog") : null;
   const modalCloseBtn = document.getElementById("modalCloseBtn");
   const modalDoneBtn = document.getElementById("modalDoneBtn");
   const modalArtwork = document.getElementById("modalArtwork");
@@ -31,14 +32,17 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalNote = document.getElementById("modalNote");
   let modalStoryBlock = document.getElementById("modalStoryBlock");
   let modalStory = document.getElementById("modalStory");
-  let modalGrowthBlock = document.getElementById("modalGrowthBlock");
-  let modalGrowth = document.getElementById("modalGrowth");
+  const legacyGrowthBlock = document.getElementById("modalGrowthBlock");
   const modalYoutubeLink = document.getElementById("modalYoutubeLink");
   const modalYoutubeLabel = modalYoutubeLink.querySelector("span");
   const modalLinkNotice = document.getElementById("modalLinkNotice");
 
-  // Ensure the Folklore & Story block exists even if index.html hasn't been updated yet
+  // Ensure the unified Artist Story & Background block exists even if index.html is older
   function ensureModalStoryBlock() {
+    if (legacyGrowthBlock) {
+      legacyGrowthBlock.hidden = true;
+    }
+
     if (modalStoryBlock && modalStory) return;
     if (!modalNote || !modalNote.parentElement) return;
 
@@ -49,9 +53,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const label = document.createElement("span");
     label.className = "meta-label";
-    label.textContent = "Folklore & Story";
+    label.textContent = "Artist Story & Background";
 
-    modalStory = document.createElement("p");
+    modalStory = document.createElement("div");
     modalStory.className = "modal-story";
     modalStory.id = "modalStory";
 
@@ -59,27 +63,19 @@ document.addEventListener("DOMContentLoaded", () => {
     modalNote.parentElement.insertAdjacentElement("afterend", modalStoryBlock);
   }
 
-  // Ensure the Artist's Birth & Growth block exists even if index.html hasn't been updated yet
-  function ensureModalGrowthBlock() {
-    if (modalGrowthBlock && modalGrowth) return;
-    const anchor = modalStoryBlock || (modalNote && modalNote.parentElement);
-    if (!anchor) return;
+  // Combine story / biography (and any optional growth field) into clean paragraphs
+  function getNarrativeParagraphs(item) {
+    const rawSections = [item.story, item.biography, item.growth]
+      .filter((value) => typeof value === "string" && value.trim().length > 0)
+      .map((value) => value.trim());
 
-    modalGrowthBlock = document.createElement("div");
-    modalGrowthBlock.className = "modal-meta-block modal-growth-block";
-    modalGrowthBlock.id = "modalGrowthBlock";
-    modalGrowthBlock.hidden = true;
+    if (rawSections.length === 0) return [];
 
-    const label = document.createElement("span");
-    label.className = "meta-label";
-    label.textContent = "Artist's Birth & Growth";
-
-    modalGrowth = document.createElement("p");
-    modalGrowth.className = "modal-growth";
-    modalGrowth.id = "modalGrowth";
-
-    modalGrowthBlock.append(label, modalGrowth);
-    anchor.insertAdjacentElement("afterend", modalGrowthBlock);
+    return rawSections
+      .join("\n\n")
+      .split(/\n\s*\n+/)
+      .map((paragraph) => paragraph.trim())
+      .filter(Boolean);
   }
 
   // ------------------------------------------------------------------------
@@ -972,29 +968,20 @@ document.addEventListener("DOMContentLoaded", () => {
       trimmedNote || "No additional curatorial note recorded for this study yet.";
     modalNote.classList.toggle("is-empty", !trimmedNote);
 
-    // Show the dedicated Folklore & Story section only when item.story is present
+    // Render the cohesive multi-paragraph narrative only when present
     ensureModalStoryBlock();
-    const trimmedStory = typeof item.story === "string" ? item.story.trim() : "";
+    const narrativeParagraphs = getNarrativeParagraphs(item);
     if (modalStoryBlock && modalStory) {
-      if (trimmedStory) {
-        modalStory.textContent = trimmedStory;
+      modalStory.innerHTML = "";
+      if (narrativeParagraphs.length > 0) {
+        narrativeParagraphs.forEach((paragraphText) => {
+          const paragraphEl = document.createElement("p");
+          paragraphEl.textContent = paragraphText;
+          modalStory.appendChild(paragraphEl);
+        });
         modalStoryBlock.hidden = false;
       } else {
-        modalStory.textContent = "";
         modalStoryBlock.hidden = true;
-      }
-    }
-
-    // Show the dedicated Artist's Birth & Growth section only when item.growth is present
-    ensureModalGrowthBlock();
-    const trimmedGrowth = typeof item.growth === "string" ? item.growth.trim() : "";
-    if (modalGrowthBlock && modalGrowth) {
-      if (trimmedGrowth) {
-        modalGrowth.textContent = trimmedGrowth;
-        modalGrowthBlock.hidden = false;
-      } else {
-        modalGrowth.textContent = "";
-        modalGrowthBlock.hidden = true;
       }
     }
 
@@ -1042,7 +1029,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // Render small palette swatches under the large framed artwork
     renderPaletteSwatches(resolveArtworkVisuals(item).palette);
 
-    // Reveal the modal and lock background page scrolling
+    // Reveal the modal, reset scroll to top, and lock background page scrolling
+    if (modalDialog) {
+      modalDialog.scrollTop = 0;
+    }
     detailModal.classList.add("is-open");
     detailModal.setAttribute("aria-hidden", "false");
     document.body.classList.add("modal-open");

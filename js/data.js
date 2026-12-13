@@ -9,9 +9,9 @@
  *   - artist     : Artist or tradition name (used to build filter buttons automatically)
  *   - mood       : Short atmosphere & listening mood label
  *   - youtubeUrl : Full https:// YouTube URL (or "" if pending)
- *   - note       : Short curatorial & listening note
- *   - story      : Optional Folklore & Story note shown in the detail modal
- *   - growth     : Optional Artist's Birth & Growth biography shown in the detail modal
+ *   - note       : Short curatorial & listening note shown on the card and modal
+ *   - story      : Continuous multi-paragraph narrative (birth, growth, and work lore)
+ *                  Separate paragraphs with "\n\n" for comfortable reading in the modal.
  */
 
 const HOMAGE_ITEMS = [
@@ -23,9 +23,7 @@ const HOMAGE_ITEMS = [
     youtubeUrl: "https://www.youtube.com/watch?v=ZgvBhyaz5ts",
     note: "Painterly Nordic night paired with calm midnight jazz for quiet evening listening.",
     story:
-      "During quiet summers along the Oslo fjord in Åsgårdstrand, Edvard Munch painted the pale column of moonlight trembling over dark Nordic water—a recurring symbol of memory, longing, and nocturnal stillness.",
-    growth:
-      "Born in 1863 in Ådalsbruk, Norway, and raised in Christiania (Oslo) amid early family losses, Edvard Munch left engineering studies to train at the Royal School of Art and Design under Christian Krohg before maturing in Paris and Berlin into a pioneer of Symbolist and Expressionist atmosphere."
+      "Born in 1863 in the quiet village of Ådalsbruk, Norway, and raised in Christiania (Oslo), Edvard Munch grew up in a household shadowed by early bereavement—losing both his mother and beloved older sister Sophie while still young. Initially enrolled in engineering to satisfy his father, Munch soon followed his deepest impulse into Oslo's Royal School of Art and Design, studying under naturalist painter Christian Krohg before traveling to Paris and Berlin. There, absorbing Post-Impressionism and Symbolism, he moved beyond surface realism to paint what he called 'living beings who breathe and feel, suffer and love.'\n\nDuring restorative summers along the calm Oslo fjord in Åsgårdstrand, Munch repeatedly painted the pale, trembling column of moonlight stretching across dark Nordic water—a recurring motif often called the 'moon-pillar.' In this study, that nocturnal hush meets slow midnight jazz, turning solitude and memory into an unhurried evening sanctuary."
   },
   {
     id: "TURNER-LIGHT",
@@ -35,9 +33,7 @@ const HOMAGE_ITEMS = [
     youtubeUrl: "https://www.youtube.com/watch?v=TFPGywA5KQs",
     note: "Atmospheric golden light and flowing ocean mist inspired by J. M. W. Turner.",
     story:
-      "Known as the 'painter of light,' J. M. W. Turner dissolved solid ships, sea spray, and sky into radiant golden vapor. Later in life, he focused less on objects themselves and more on the luminous air that surrounds them.",
-    growth:
-      "Born in 1775 in Covent Garden, London, to a barber who proudly displayed his son's drawings in his shop window, Turner entered the Royal Academy Schools at fourteen and traveled across Britain, the Alps, and Venice—transforming topographical watercolor into pure luminous atmosphere."
+      "Born in 1775 in Covent Garden, London, Joseph Mallord William Turner was the son of a barber who proudly pinned his young boy's watercolor sketches in the shop window for passersby to buy. Recognized as a prodigy, Turner entered the Royal Academy Schools at just fourteen and spent his youth hiking across Britain, Wales, and later the Swiss Alps and Venice with sketchbooks stuffed inside his coat. Trained first as a precise architectural and topographical draftsman, he gradually broke free of hard outlines, obsessing over the shifting weight of rain clouds, steam, and sunlit mist.\n\nIn his later decades, contemporaries whispered that Turner painted with 'tinted steam,' dissolving solid ships, sea spray, and harbors into pure golden vapor. Legend even recalls him asking to be lashed to a ship's mast during a snowstorm so he could witness nature's raw luminosity firsthand—a devotion to glowing air and horizon that inspires the drifting warmth of this ambient study."
   },
   {
     id: "RODIN-ATELIER",
@@ -47,9 +43,7 @@ const HOMAGE_ITEMS = [
     youtubeUrl: "https://www.youtube.com/watch?v=3UzHZ88rZmc",
     note: "Sculptural bronze shadows and introspective ambient soundscapes inspired by Auguste Rodin.",
     story:
-      "In his quiet Paris workshop at Hôtel Biron, Auguste Rodin studied how shifting daylight and candlelight moved over raw clay and bronze—leaving deliberate hollows so shadow itself became part of the sculpture's emotion.",
-    growth:
-      "Born in 1840 in Paris and rejected three times by the École des Beaux-Arts, Auguste Rodin honed his craft for years as a decorative artisan before an 1875 journey to Italy awakened his reverence for Michelangelo and sparked the expressive freedom of modern sculpture."
+      "Born in 1840 into a modest Parisian working-class family, Auguste Rodin was nearsighted as a child and struggled in conventional schoolwork until he discovered drawing at the Petite École for decorative arts. Rejected three times from France's prestigious École des Beaux-Arts, he spent nearly two decades earning his living as an anonymous ornamental craftsman and stonecarver. Everything changed during an 1875 journey to Italy, where standing before Michelangelo's unfinished marbles freed Rodin from stiff academic polish and taught him to sculpt raw inner vitality.\n\nLater, in the high-ceilinged silence of his Paris workshop at Hôtel Biron, Rodin walked around his clay and plaster figures by shifting daylight and evening candlelight, leaving deliberate hollows and rough ridges so shadow itself became part of the form. This homage steps into that hushed bronze atelier—where stillness, weight, and solitary contemplation linger in the air."
   },
   {
     id: "KIMHONGDO-ORIOLES",
@@ -59,9 +53,7 @@ const HOMAGE_ITEMS = [
     youtubeUrl: "https://www.youtube.com/watch?v=Zc8WfWvy9a0",
     note: "Serene Joseon ink wash painting paired with meditative haegeum and gayageum textures.",
     story:
-      "In 'Masangcheongaengdo' (Listening to Orioles on Horseback), a Joseon scholar reins in his white horse beside a weeping willow to gaze up at a pair of golden orioles singing in spring. Inscribed with a poem by Kim Hong-do's close friend Yi In-mun, the painting celebrates the timeless quiet joy of pausing one's journey to hear nature's smallest song.",
-    growth:
-      "Born in 1745 in Joseon and nurtured early in Ansan by literati mentor Kang Se-hwang, Kim Hong-do (Danwon) entered the royal Bureau of Painting (Dohwaseo) in his early twenties, rising to become King Jeongjo's favored court artist while mastering poetic landscapes and warm scenes of everyday Korean life."
+      "Born in 1745 during the cultural renaissance of late Joseon Korea, Kim Hong-do—celebrated by his pen name Danwon—spent his formative years in Ansan under the warm mentorship of literati painter and critic Kang Se-hwang. Recognizing extraordinary versatility in the boy's brushwork, Kang guided him into the royal Bureau of Painting (Dohwaseo) in his early twenties. Kim Hong-do went on to become King Jeongjo's most trusted court painter, mastering everything from formal royal portraits and sacred Buddhist murals to affectionate, humorous ink sketches of wrestlers, blacksmiths, and village dancers.\n\nIn his beloved album leaf 'Masangcheongaengdo' (Listening to Orioles on Horseback), a Joseon scholar suddenly reins in his white horse along a quiet spring road, turning his head upward toward a pair of golden orioles singing among sweeping willow boughs. Beside the empty silk sky sits a gentle poem brushed by Kim's lifelong friend Yi In-mun—celebrating the quiet Joseon wisdom of pausing a hurried journey just to hear a bird's spring song."
   },
   {
     id: "FANKUAN-MOUNTAINS",
@@ -71,9 +63,7 @@ const HOMAGE_ITEMS = [
     youtubeUrl: "https://www.youtube.com/watch?v=SnzRSu3rroo",
     note: "Towering Song dynasty mountain ink art accompanied by calm guzheng soundscapes.",
     story:
-      "Painted in the Northern Song dynasty around the year 1000, Fan Kuan's masterpiece places a tiny caravan of travelers and mules at the foot of an immense granite peak veiled in mist. Fan Kuan retreated for years into the Zhongnan Mountains, declaring it was better to learn directly from nature and one's own heart than from earlier masters—an enduring Daoist meditation on humility before heaven and earth.",
-    growth:
-      "Born around 960 in Huayuan, Shaanxi, during the Northern Song dynasty, Fan Kuan first studied the ink styles of Li Cheng and Jing Hao before retreating into the rugged Zhongnan and Taihua mountains, where years of solitary observation led him to pioneer dense 'raindrop' texture strokes."
+      "Born around 960 in Huayuan, Shaanxi, during China's Northern Song dynasty, Fan Kuan was remembered by chroniclers as a broad-minded, unhurried recluse who preferred mountain air and simple clothes over courtly ambition. As a young painter, he faithfully studied the ink traditions of masters Li Cheng and Jing Hao, yet eventually sighed that learning from earlier teachers could never equal learning from nature itself—and even better, learning directly from one's own heart. Retreating into the rugged Zhongnan and Taihua mountains, he sat through snowstorms, mist, and moonlight until he invented his iconic 'raindrop' (yudian) ink strokes to capture weathered granite.\n\nHis sole universally surviving masterpiece, 'Travelers Among Mountains and Streams' (Xishan Xinglütu), rises nearly seven feet tall in a single overwhelming massif veiled by a floating white band of mist. Only when the eye drifts down to the lower right corner does it notice a tiny mule caravan winding beside a stream—a quiet Daoist parable of human humility and peace before the eternal grandeur of earth and sky."
   },
   {
     id: "CARAVAGGIO-SHADOW",
@@ -83,9 +73,7 @@ const HOMAGE_ITEMS = [
     youtubeUrl: "https://www.youtube.com/watch?v=rDci3t8JNSg&pp=0gcJCccIAYcqIYzv",
     note: "High-contrast chiaroscuro and deep baroque shadows with slow ambient music.",
     story:
-      "Working in darkened Roman rooms lit by a single high window or lantern, Caravaggio pioneered tenebrism—carving human presence out of velvety blackness so every sliver of warm light feels intimate, theatrical, and sacred.",
-    growth:
-      "Born in 1571 in Milan and raised in the Lombardy town of Caravaggio after losing family members to plague, Michelangelo Merisi apprenticed at thirteen under Simone Peterzano before arriving in Rome, where painting directly from life under fierce directional light reshaped Baroque art."
+      "Born Michelangelo Merisi in Milan in 1571 and raised in the small Lombardy town of Caravaggio after the plague claimed his father and grandfather, the young artist apprenticed at thirteen under painter Simone Peterzano before arriving nearly penniless in Rome in his early twenties. Rather than copying idealized antique statues, Caravaggio invited tavern musicians, street laborers, and pilgrims straight into his studio, painting worn hands, weathered brows, and fruit bruised by time with startling honesty.\n\nTo heighten this visceral intimacy, he worked in darkened rooms illuminated by a single high window or lantern—pioneering 'tenebrism,' where deep velvety darkness surrounds a piercing diagonal shaft of light. Stripped of noise and distraction, his quiet nocturnal shadows transform every illuminated gesture into something hushed, timeless, and deeply contemplative."
   },
   {
     id: "COROT-MIST",
@@ -95,9 +83,7 @@ const HOMAGE_ITEMS = [
     youtubeUrl: "https://www.youtube.com/watch?v=sTBbs_Zo4kk",
     note: "Misty morning landscapes and gentle piano harmonies inspired by Camille Corot.",
     story:
-      "Camille Corot rose before dawn around Ville-d'Avray and the Forest of Fontainebleau to paint the brief hour when silver-green mist hovers over still water, capturing a gentle poetic hush that inspired generations of Impressionists.",
-    growth:
-      "Born in 1796 in Paris, Camille Corot worked reluctantly in his family's drapery business until age twenty-six, when a modest allowance finally freed him to study classical landscape painting and sketch outdoors across Italy and Barbizon—bridging Neoclassicism and Impressionism."
+      "Born in 1796 to prosperous Parisian merchants, Jean-Baptiste-Camille Corot spent years reluctantly working as a draper's apprentice because his father doubted painting could ever sustain a life. Only at age twenty-six, after receiving a modest family stipend, did Corot finally claim his calling—studying under classical landscapists before setting off to sketch sunlit ruins in Italy and winding woodland paths around Barbizon and Ville-d'Avray. Beloved by younger artists as 'Père Corot' for his generosity, he quietly bridged classical landscape structure and the birth of Impressionism.\n\nCorot loved to rise before daybreak, setting his easel beside a pond just as pale silver-green mist hovered above still water and feathery tree canopies caught the first soft breath of sun. His poetic 'souvenir' landscapes were never about dramatic spectacle, but about preserving the tender, unhurried hush of an early morning walk."
   },
   {
     id: "KLIMT-GOLDEN-MOSAIC",
@@ -107,9 +93,7 @@ const HOMAGE_ITEMS = [
     youtubeUrl: "https://www.youtube.com/watch?v=rxL6OkD1kag",
     note: "Gilded ornamental glow and cinematic vocal ambience inspired by Gustav Klimt.",
     story:
-      "After marveling at the shimmering Byzantine mosaics of Ravenna in 1903, Gustav Klimt began weaving real gold leaf into his Viennese canvases—merging the flat splendor of ancient sanctuary art with tender modern dreamscapes.",
-    growth:
-      "Born in 1862 in Baumgarten near Vienna to a gold engraver, Gustav Klimt entered the Vienna School of Arts and Crafts at fourteen, earning early success with grand architectural murals before co-founding the Vienna Secession in 1897 and forging his iconic Golden Phase."
+      "Born in 1862 in Baumgarten on the outskirts of Vienna, Gustav Klimt grew up watching his father—a Bohemian gold engraver—work intricate patterns into precious metal, a childhood intimacy with craft that quietly shaped his entire vision. Entering the Vienna School of Arts and Crafts at fourteen alongside his brothers, Klimt first rose to fame painting refined classical murals for grand imperial theaters along the Ringstraße. Yet as the nineteenth century waned, he broke decisively with conservative academies, co-founding the Vienna Secession in 1897 to champion artistic freedom and decorative unity.\n\nA pivotal turning point arrived in 1903 when Klimt traveled to Ravenna, Italy, and stood spellbound before the sixth-century Byzantine mosaics gleaming inside San Vitale. Returning to Vienna, he began laying genuine gold and silver leaf onto his canvases, ushering in his celebrated Golden Phase—where flat geometric shimmer wraps human tenderness in a luminous, timeless dreamscape."
   },
   {
     id: "MONET-MOONLIT-REFLECTION",
@@ -119,9 +103,7 @@ const HOMAGE_ITEMS = [
     youtubeUrl: "https://www.youtube.com/watch?v=Jz_a0i4_e2Q",
     note: "Shimmering water reflections and serene lotus pond ambience inspired by Claude Monet.",
     story:
-      "In his later years at Giverny, Claude Monet built an entire water garden simply to watch clouds, willow branches, and floating blossoms merge on the pond's surface—painting the mirror of water until sky and earth became one tranquil breath.",
-    growth:
-      "Born in 1840 in Paris and raised in the Normandy port of Le Havre, Claude Monet began by sketching charcoal caricatures before mentor Eugène Boudin introduced him to open-air coastal painting—launching a lifelong devotion to shifting light from Paris to Giverny."
+      "Born in Paris in 1840 and raised in the breezy Normandy port of Le Havre, Claude Monet first earned pocket money as a teenager drawing sharp charcoal caricatures of local townsfolk. His life changed when marine painter Eugène Boudin invited him outdoors to paint directly beneath the open coastal sky—convincing Monet that the true subject of art was not static objects, but the fleeting life of light and air. Through lean years in Paris, Argenteuil, and Vétheuil, he pioneered Impressionism by painting the same haystacks, cathedrals, and riverbanks across shifting hours and seasons.\n\nIn his later decades at Giverny, Monet diverted a small stream to build a lush Japanese-inspired water garden filled with weeping willows, iris banks, and drifting water lilies. Painting beside that pond for nearly thirty years—even as cataracts dimmed his sight—he dissolved horizon lines completely so sky, clouds, and blossoms floated together as one tranquil mirror of light."
   },
   {
     id: "DAVINCI-STUDIO",
@@ -131,9 +113,7 @@ const HOMAGE_ITEMS = [
     youtubeUrl: "https://www.youtube.com/watch?v=tS9UdwnTbqQ",
     note: "Soft sfumato shadows and quiet Renaissance mystery inspired by Leonardo da Vinci.",
     story:
-      "Leonardo described his signature 'sfumato' technique as blending light and shadow 'without lines or borders, in the manner of smoke.' In the quiet twilight of his notebooks and workshop, science, geometry, and visual poetry moved in gentle harmony.",
-    growth:
-      "Born in 1452 in the Tuscan hill town of Vinci, Leonardo spent his boyhood observing streams, birds, and hills before apprenticing around age fourteen in Andrea del Verrocchio's Florentine workshop, where painting, mechanics, and anatomy grew together into Renaissance mastery."
+      "Born in 1452 in the Tuscan hillside town of Vinci as the illegitimate son of a notary and a local peasant woman, Leonardo grew up free of rigid scholarly Latin, spending his boyhood wandering olive groves and sketching flowing streams, bird wings, and mountain strata. Around age fourteen he entered Andrea del Verrocchio's bustling Florentine workshop, where he learned painting, bronze casting, optics, and engineering side by side. Across Florence, the ducal court of Milan, and his final years in France, he filled thousands of mirror-written notebook pages seeking the hidden harmony linking human anatomy, swirling water, and music.\n\nLeonardo described his signature painting technique, 'sfumato,' as blending light and shadow 'without lines or borders, in the manner of smoke.' Working slowly by quiet studio twilight with gossamer-thin oil glazes, he gave his canvases a serene, breathing mystery that invites the viewer to linger in silence."
   },
   {
     id: "MICHELANGELO-SISTINE",
@@ -143,9 +123,7 @@ const HOMAGE_ITEMS = [
     youtubeUrl: "https://www.youtube.com/watch?v=9DBvGLFqYwM&pp=0gcJCccIAYcqIYzv",
     note: "Sculptural grandeur and luminous sanctuary ambience inspired by Michelangelo.",
     story:
-      "Over four solitary years high on wooden scaffolding beneath the Sistine Chapel ceiling, Michelangelo painted monumental frescoes by flickering light, bringing a sculptor's sense of weight, grace, and awe to every sweeping vault.",
-    growth:
-      "Born in 1475 in Caprese, Tuscany, and raised near the stonecutters' quarries of Settignano, Michelangelo trained in Domenico Ghirlandaio's workshop and studied antique sculpture in Lorenzo de' Medici's Florentine garden—shaping a lifelong command of marble, fresco, and architecture."
+      "Born in 1475 in Caprese, Tuscany, Michelangelo Buonarroti was nursed as an infant in the stonecutting village of Settignano, later joking that he had drawn in his love of hammer and chisel with his wet-nurse's milk. Despite his father's early objections, he apprenticed briefly in Domenico Ghirlandaio's fresco workshop before Lorenzo de' Medici welcomed the gifted teenager into Florence's sculpture garden to study antique marble alongside humanist poets and philosophers. Though he always considered himself a sculptor first, his mastery of anatomy and architectural grace transformed every medium he touched.\n\nWhen Pope Julius II summoned him to paint the vast barrel vault of the Sistine Chapel in 1508, Michelangelo worked for four solitary years atop soaring wooden scaffolding, brushing frescoes into wet plaster by flickering light. High above the stone floor, he infused painted figures with the quiet nobility and enduring weight of carved marble—an atmosphere of hushed sanctuary reflected in this study."
   },
   {
     id: "RUBENS-BAROQUE",
@@ -155,9 +133,7 @@ const HOMAGE_ITEMS = [
     youtubeUrl: "https://www.youtube.com/watch?v=hlRkAi3vsso&pp=0gcJCccIAYcqIYzv",
     note: "Warm baroque radiance and expansive visual harmony inspired by Peter Paul Rubens.",
     story:
-      "Painter, scholar, and diplomat in seventeenth-century Antwerp, Peter Paul Rubens filled his grand canvases with sweeping diagonal light and luminous amber glazes—celebrating vitality, abundance, and harmonious motion.",
-    growth:
-      "Born in 1577 in Siegen and raised in Antwerp with a classical humanist education, Peter Paul Rubens trained under Otto van Veen and spent eight formative years studying Venetian color and antique sculpture in Italy before leading Northern Europe's most celebrated Baroque workshop."
+      "Born in 1577 in Siegen during his family's political exile and raised in Antwerp, Peter Paul Rubens received a thorough classical humanist education in Latin, literature, and diplomacy before apprenticing with Flemish masters including Otto van Veen. At twenty-three, he journeyed to Italy for eight transformative years—serving the Duke of Mantua while studying Titian's warm Venetian glazes, Michelangelo's heroic forms, and Caravaggio's theatrical light. Returning to Antwerp, he built Northern Europe's most celebrated workshop while also acting as a peace-seeking envoy across royal European courts.\n\nIn his later years at his country estate, Het Steen, Rubens turned increasingly toward sunlit Flemish landscapes bathed in sweeping golden light and luminous atmospheric depth. Far from mere courtly pomp, his warm Baroque radiance celebrates abundance, motion, and the restorative beauty of a harmonious world."
   },
   {
     id: "CEZANNE-LANDSCAPE",
@@ -167,9 +143,7 @@ const HOMAGE_ITEMS = [
     youtubeUrl: "https://www.youtube.com/watch?v=2XlPMcgcDU8&pp=0gcJCccIAYcqIYzv",
     note: "Sunlit provincial planes and calm structural balance inspired by Paul Cézanne.",
     story:
-      "From his sunlit studio in Aix-en-Provence, Paul Cézanne painted Mont Sainte-Victoire dozens of times across changing seasons, distilling pines, limestone ridges, and ochre roofs into calm rhythmic planes of color and light.",
-    growth:
-      "Born in 1839 in Aix-en-Provence, Paul Cézanne studied law at his banker father's urging before moving to Paris, learning open-air brushwork beside Camille Pissarro and returning to Provence to construct nature from enduring geometric planes of color."
+      "Born in 1839 in Aix-en-Provence to a wealthy banker, Paul Cézanne spent his boyhood roaming sun-baked limestone hills with his school friend Émile Zola before reluctantly studying law to appease his father. Moving to Paris in his twenties, he painted moody early canvases until Impressionist mentor Camille Pissarro patiently taught him to brighten his palette and observe nature directly outdoors. Yet Cézanne longed for something more enduring than fleeting shimmer—seeking, as he famously said, to 'make of Impressionism something solid and durable, like the art of the museums.'\n\nReturning home to Provence, he painted Mont Sainte-Victoire over sixty times across shifting seasons, building pine groves, ochre rooftops, and mountain ridges from patient, rhythmic patches of warm and cool color. That quiet, meditative search for underlying order earned him the devotion of Picasso and Matisse as the spiritual father of modern painting."
   },
   {
     id: "MUNCH-GOLDEN-SUN",
@@ -179,9 +153,7 @@ const HOMAGE_ITEMS = [
     youtubeUrl: "https://www.youtube.com/watch?v=qNMn58LLhQc&pp=0gcJCccIAYcqIYzv",
     note: "Radiant Nordic dawn and prismatic light inspired by Edvard Munch.",
     story:
-      "Inspired by Edvard Munch's monumental 'The Sun' mural painted at coastal Kragerø for the University of Oslo Festival Hall, this study evokes the restorative moment when a brilliant morning sun rises over sea cliffs, scattering prismatic warmth across the horizon.",
-    growth:
-      "Born in 1863 in Norway and shaped by an intensely introspective youth in Oslo and bohemian circles in Paris and Berlin, Munch moved in his later years to sunlit coastal Kragerø and Ekely—where his art opened toward luminous renewal and radiant Nordic nature."
+      "Born in 1863 in Norway, Edvard Munch spent his youth and early career wrestling with memory, anxiety, and bohemian intensity across Oslo, Paris, and Berlin—producing landmark psychological works like his 'Frieze of Life.' Following a severe nervous breakdown in 1908 and months of quiet convalescence in Copenhagen, Munch returned home to Norway determined to reconnect with fresh air, sunlight, and the healing rhythm of coastal life. Settling in the sunlit seaside town of Kragerø and later his wooded estate at Ekely, his palette opened into sweeping warmth and clarity.\n\nThere he conceived 'The Sun,' a monumental mural for the University of Oslo Festival Hall depicting a blazing golden dawn bursting above dark sea cliffs in prismatic rays of yellow, emerald, and violet. Standing as a testament to survival and renewal, the work transforms long Nordic winters into an expansive hymn to morning light."
   },
   {
     id: "MUNCH-MOONLIGHT-SHORE",
@@ -191,9 +163,7 @@ const HOMAGE_ITEMS = [
     youtubeUrl: "https://www.youtube.com/watch?v=cYCj64UZI7Q",
     note: "Ethereal starlit shore and quiet midnight serenade inspired by Edvard Munch.",
     story:
-      "Along the winding pebble coastline of southern Norway, Munch painted solitary figures listening to the hush of midnight tides—where soft moonlight turns the boundary between shore and sea into a dreamlike meditation.",
-    growth:
-      "Born in 1863 in Løten, Norway, Edvard Munch trained at Oslo's Royal School of Art and Design before discovering Post-Impressionism in France, returning repeatedly to the quiet shores of Åsgårdstrand to translate inner emotion into simplified, poetic coastal color."
+      "Born in 1863 in Løten, Norway, Edvard Munch trained at Oslo's Royal School of Art and Design before discovering the expressive liberty of French Post-Impressionism in Paris. Though he traveled widely across Europe, his artistic anchor always remained the small coastal village of Åsgårdstrand on the Oslo fjord, where he bought a humble wooden cottage and walked the curved pebble shoreline at dusk. In that quiet retreat, he stripped away unnecessary detail, letting sweeping coastlines and deep indigo skies speak directly for inner feeling.\n\nIn his moonlit shore studies, solitary silhouettes pause along the water's edge beneath northern twilight where summer night never turns wholly black. The rhythmic curve of the beach and soft shimmer across the fjord create a hushed midnight serenade suspended between dream and memory."
   },
   {
     id: "PICASSO-BLUE-ROSE",
@@ -203,9 +173,7 @@ const HOMAGE_ITEMS = [
     youtubeUrl: "https://www.youtube.com/watch?v=5EKjGVVAzbk",
     note: "Poetic twilight tones and gentle introspection inspired by Pablo Picasso.",
     story:
-      "Between 1901 and 1906 in Paris, young Pablo Picasso moved from the solitary indigo grief of his Blue Period toward the tender terracotta warmth of his Rose Period—an intimate passage from melancholy into quiet hope.",
-    growth:
-      "Born in 1881 in Málaga, Spain, and coached from childhood by his art-teacher father, Pablo Picasso mastered academic drawing in Barcelona and Madrid before his late teens, then settled in Paris in 1900—rapidly evolving from the Blue and Rose periods into modern visual reinvention."
+      "Born in 1881 in Málaga, Spain, Pablo Picasso learned academic drawing at the knee of his father, an art teacher who reportedly handed his own brushes and palette to his teenage son upon realizing the boy's astonishing gift. After mastering traditional portraiture in Barcelona and Madrid, young Picasso moved to Paris in 1900, immersing himself in the bohemian studios of Montmartre. Though he would later shatter visual conventions through Cubism, his earliest Parisian years were marked by poverty, vulnerability, and deep human empathy.\n\nShaken by the sudden loss of his close friend Carles Casagemas in 1901, Picasso entered his Blue Period—painting solitary guitarists, wanderers, and quiet rooms washed in cool indigo twilight. By 1904, as love and gentler fortune entered his life at the Bateau-Lavoir studio, those somber blues softened into the tender terracotta and pale rose tones of traveling acrobats, capturing a poetic passage from grief toward quiet hope."
   },
   {
     id: "ROUSSEAU-MOONLIT-JUNGLE",
@@ -215,9 +183,7 @@ const HOMAGE_ITEMS = [
     youtubeUrl: "https://www.youtube.com/watch?v=6EXZzvYceKc",
     note: "Lush moonlit foliage and serene nocturnal ambience inspired by Henri Rousseau.",
     story:
-      "Henri Rousseau never left France; instead, he wandered the glasshouses of the Jardin des Plantes in Paris, sketching exotic leaves and dreaming up enchanted, moonlit jungles filled with stillness and gentle wonder.",
-    growth:
-      "Born in 1844 in Laval, France, Henri Rousseau worked for over two decades as a Parisian municipal toll collector before retiring in his forties to paint full-time—teaching himself a luminous, imaginative style admired by Picasso and the Parisian avant-garde."
+      "Born in 1844 in the northwestern French town of Laval to a plumber's family, Henri Rousseau had no formal academy education and spent more than twenty years working calmly as a municipal toll collector in Paris—earning the affectionate nickname 'Le Douanier' (The Customs Officer). Teaching himself to paint on weekends and retiring early in his forties to devote himself wholly to art, he endured years of mocking laughter from conservative critics before young avant-garde visionaries—including Pablo Picasso and Guillaume Apollinaire—celebrated his pure, untamed poetic voice.\n\nRemarkably, Rousseau never once left France or set foot in a tropical rainforest. Instead, he spent serene afternoons sketching exotic ferns and palms inside the glass conservatories of Paris's Jardin des Plantes, weaving botanical studies and childlike imagination into enchanted moonlit jungles glowing with emerald stillness and dreamlike wonder."
   },
   {
     id: "DALI-SURREAL-DESERT",
@@ -227,9 +193,7 @@ const HOMAGE_ITEMS = [
     youtubeUrl: "https://www.youtube.com/watch?v=_WJ73R4thlU",
     note: "Dreamlike desert horizons and surreal stillness inspired by Salvador Dalí.",
     story:
-      "Rooted in the stark sun-bleached cliffs and crystalline bays of Catalonia's Cap de Creus, Salvador Dalí's dreamscapes suspend the ticking of clocks in endless coastal silence where memory drifts beyond ordinary time.",
-    growth:
-      "Born in 1904 in Figueres, Catalonia, Salvador Dalí grew up sketching the rugged coast of Cadaqués before training at Madrid's Royal Academy of Fine Arts alongside Federico García Lorca and Luis Buñuel, later fusing classical precision with Parisian Surrealism."
+      "Born in 1904 in Figueres, Catalonia, Salvador Dalí spent sunlit childhood summers along the wind-carved cliffs and crystalline coves of Cadaqués and Cap de Creus—geological forms that etched themselves permanently into his visual imagination. Showing precocious draftsmanship early on, he trained at Madrid's Royal Academy of Fine Arts, where friendships with poet Federico García Lorca and filmmaker Luis Buñuel broadened his appetite for mystery and cinema. Moving to Paris in the late 1920s, he joined the Surrealists and fused Dutch Old Master precision with the logic of dreams.\n\nIn his serene desert and coastal horizons—famously echoed in his melting pocket watches inspired by watching soft Camembert cheese warm in the Mediterranean sun—rigid clocks lose their authority. Beneath endless sapphire skies and long twilight shadows, ordinary time dissolves into tranquil, weightless stillness."
   },
   {
     id: "MATISSE-WILD-GARDEN",
@@ -239,9 +203,7 @@ const HOMAGE_ITEMS = [
     youtubeUrl: "https://www.youtube.com/watch?v=65yqM-COPKQ",
     note: "Vibrant color harmony and warm sunset calm inspired by Henri Matisse.",
     story:
-      "Henri Matisse famously wished for an art of 'balance, purity, and serenity—like a good armchair in which to rest from physical fatigue.' His sunlit Fauvist gardens sing with fearless color softened by effortless Mediterranean calm.",
-    growth:
-      "Born in 1869 in Le Cateau-Cambrésis, France, Henri Matisse first trained as a law clerk before discovering painting at age twenty while recovering from appendicitis; studying under Gustave Moreau in Paris and embracing southern light in Collioure, he pioneered Fauvism."
+      "Born in 1869 in the gray industrial town of Le Cateau-Cambrésis in northern France, Henri Matisse originally studied law and worked as a court clerk until an attack of appendicitis confined him to bed at age twenty. When his mother brought him a box of paints to pass the quiet hours, Matisse felt he had discovered 'a kind of paradise'—soon moving to Paris to study under the open-minded symbolist Gustave Moreau. During a radiant summer of 1905 in the Mediterranean fishing village of Collioure, he liberated color from literal imitation, leading the movement startled critics called Fauvism ('wild beasts').\n\nDespite that fiery nickname, Matisse's deepest aspiration was deeply peaceful: he famously dreamed of 'an art of balance, of purity and serenity, devoid of troubling or depressing subject matter—like a good armchair in which to rest from physical fatigue.' Even into his eighties, cutting luminous colored paper with scissors from his bed in Nice, he turned sunlit gardens into sanctuaries of joyful calm."
   },
   {
     id: "REMBRANDT-CHIAROSCURO",
@@ -251,9 +213,7 @@ const HOMAGE_ITEMS = [
     youtubeUrl: "https://www.youtube.com/watch?v=FL-1HNcVcaA",
     note: "Warm golden light emerging from deep shadows inspired by Rembrandt.",
     story:
-      "In seventeenth-century Amsterdam, Rembrandt layered translucent amber and umber glazes until light appeared to glow from within the canvas itself—turning quiet rooms and solitary portraits into vessels of inner warmth.",
-    growth:
-      "Born in 1606 in Leiden to a miller's family, Rembrandt left university early to apprentice with Jacob van Swanenburgh and Pieter Lastman in Amsterdam, developing his soulful golden chiaroscuro and deeply human portraiture across decades of acclaim and quiet reflection."
+      "Born in 1606 in the Dutch university city of Leiden as the son of a windmill owner, Rembrandt Harmenszoon van Rijn left Latin studies early to apprentice with local painter Jacob van Swanenburgh and later Pieter Lastman in Amsterdam. Moving permanently to bustling Amsterdam in his mid-twenties, he rose swiftly to prominence through commissioned portraits, luminous etchings, and sweeping biblical narratives. Yet personal sorrow—the early deaths of his wife Saskia and three children, followed by financial bankruptcy—only deepened the quiet compassion etched into his later brushstrokes.\n\nUsing thick impasto highlights alongside dozens of translucent amber and umber glazes, Rembrandt crafted a golden chiaroscuro where light seems to radiate gently from inside the human spirit rather than merely striking the surface. In his shadowed rooms, solitude feels warm, dignified, and deeply consoling."
   },
   {
     id: "VERMEER-WINDOW",
@@ -263,9 +223,7 @@ const HOMAGE_ITEMS = [
     youtubeUrl: "https://www.youtube.com/watch?v=MnXLH2UogZ0&pp=0gcJCccIAYcqIYzv",
     note: "Quiet window light and serene blue tones inspired by Johannes Vermeer.",
     story:
-      "Painting slowly in Delft with precious lapis-lazuli ultramarine and pearl-gray daylight streaming through a left-hand leaded window, Johannes Vermeer elevated ordinary moments—reading a letter, pouring milk—into timeless sanctuary stillness.",
-    growth:
-      "Born in 1632 in Delft into an innkeeper and art-dealer's household, Johannes Vermeer entered the Guild of Saint Luke at twenty-one and spent his entire career in his hometown, evolving from early history canvases into tranquil domestic interiors of extraordinary optical clarity."
+      "Born in 1632 in Delft in the Dutch Republic, Johannes Vermeer grew up in an innkeeper and art-dealer's household overlooking the city's bustling market square. Admitted as a master into Delft's Guild of Saint Luke at twenty-one, he lived his entire quiet life within his hometown, working with remarkable patience—producing perhaps only two or three paintings a year and leaving fewer than forty known works behind. Progressing from larger early historical canvases, he found his true voice in small, jewel-like domestic interiors.\n\nPainting with rare lapis-lazuli ultramarine and luminous lead-tin yellow, Vermeer repeatedly staged a leaded casement window on the left side of a quiet room, letting cool northern pearl light glide across tiled floors, maps, and absorbed figures reading letters or pouring milk. Through that crystalline hush, an ordinary afternoon becomes a timeless sanctuary of peace."
   },
   {
     id: "SHINYUNBOK-MOON",
@@ -275,9 +233,7 @@ const HOMAGE_ITEMS = [
     youtubeUrl: "https://www.youtube.com/watch?v=1gmxfY1CCB8",
     note: "Moonlit Joseon night scene paired with soulful haegeum ambience.",
     story:
-      "In 'Wolha Jeongin' (Lovers Under the Moon), late-Joseon master Shin Yun-bok (Hyewon) captures a quiet midnight rendezvous beside a shadowy stone wall beneath a low crescent moon. The poetic inscription beside them whispers: 'The moon tilts low and the night grows deep—two hearts know what only two hearts know,' preserving a fleeting moment of tenderness in old Hanyang.",
-    growth:
-      "Born around 1758 into a hereditary family of royal Dohwaseo court painters—including his acclaimed father Shin Han-pyeong—Shin Yun-bok (Hyewon) inherited disciplined ink mastery yet stepped beyond rigid court conventions to depict vivid colors, urban elegance, and heartfelt late-Joseon romance."
+      "Born around 1758 into a prestigious hereditary lineage of royal Dohwaseo court painters—including his acclaimed father Shin Han-pyeong—Shin Yun-bok (known by his pen name Hyewon) inherited disciplined ink control and delicate linework from childhood. Yet while official court painting prized austere Confucian restraint, Hyewon quietly turned his gaze toward the vibrant streets, river picnics, and moonlit alleys of late-Joseon Hanyang (Seoul). Blending crisp ink contours with unusually luminous mineral blues, crimsons, and yellows, he captured the tender emotional world of women, musicians, and young aristocrats.\n\nHis celebrated album leaf 'Wolha Jeongin' (Lovers Under the Moon) reveals a secret midnight meeting beside a shadowy tiled wall under a tilted crescent moon. In the corner, a poetic inscription whispers: 'The moon tilts low and the night grows deep—two hearts know what only two hearts know,' preserving a breath of timeless longing in silent ink and soft haegeum resonance."
   },
   {
     id: "IRWOROBONGDO-THRONE",
@@ -287,9 +243,7 @@ const HOMAGE_ITEMS = [
     youtubeUrl: "https://www.youtube.com/watch?v=8IaDObjZD4s&pp=0gcJCccIAYcqIYzv",
     note: "Sun, moon, and five peaks motif paired with stately royal court ambience.",
     story:
-      "'Irworobongdo' (Painting of the Sun, Moon, and Five Peaks) stood as a folding screen directly behind every Joseon monarch's throne—and tradition held the artwork was only truly complete when the king sat before it. The crimson sun and luminous moon represent cosmic yin-yang balance, while the five sacred mountains, twin waterfalls, and red pines invoke heaven's enduring blessing for peace across the land.",
-    growth:
-      "Rooted in the royal Bureau of Painting (Dohwaseo) founded in early Joseon Hanyang (Seoul), generations of anonymous court artisans trained through rigorous state examinations and collaborative palace workshops—refining mineral-pigment folding screens into an enduring emblem of Korean royal harmony."
+      "Established at the founding of the Joseon dynasty in 1392 in Hanyang (modern Seoul), the royal Bureau of Painting (Dohwaseo) trained generations of Korean court painters through strict state examinations, studio apprenticeships, and collaborative palace commissions. Rather than signing individual names on ceremonial royal works, these anonymous masters united refined mineral pigments—azurite blue, malachite green, vermilion, and gold—into a stately visual language representing cosmic order and benevolent rule.\n\nAmong all palace artworks, none was more sacred than 'Irworobongdo' (Painting of the Sun, Moon, and Five Peaks), the folding screen placed directly behind the king's throne and carried even on royal processions. Tradition held that the screen remained incomplete until the monarch took his seat at its center: flanked by the crimson sun and white moon of yin-yang balance, five eternal peaks, twin waterfalls, and red pines invoking heaven's blessing for enduring peace across the kingdom."
   },
   {
     id: "JEONGSEON-INWANG",
@@ -299,9 +253,7 @@ const HOMAGE_ITEMS = [
     youtubeUrl: "https://www.youtube.com/watch?v=XaspU1pYalg",
     note: "Misty post-rain ridges of Inwangsan paired with deep geomungo resonance.",
     story:
-      "Painted in 1751 when 'true-view' landscape master Jeong Seon (Gyeomjae) was seventy-five years old, 'Inwang Jesaekdo' depicts Seoul's Mount Inwang right after a heavy summer rain as white mist lifts from rain-darkened granite. According to Korean art lore, he brushed the scene while praying for the recovery of his lifelong friend, the poet Yi Byeong-yeon—turning familiar Korean stone and cloud into a quiet monument of devotion.",
-    growth:
-      "Born in 1676 in Hanyang (Seoul) right beneath Mount Inwang to a modest scholarly yangban family, Jeong Seon (Gyeomjae) studied classical ink manuals in his youth before traveling to Mount Geumgang and revolutionizing Korean art with 'jingyeong sansuhwa'—true-view landscapes brushed directly from Korea's own mountains."
+      "Born in 1676 in Hanyang (Seoul) right beneath the rugged granite slopes of Mount Inwang, Jeong Seon—revered as Gyeomjae—came from a scholarly yangban family of modest means. Though he spent his youth copying traditional Chinese landscape manuals, journeys in his thirties to the dramatic spires of Mount Geumgang transformed his vision forever. Breaking from imagined foreign scenery, Jeong Seon pioneered 'jingyeong sansuhwa' (true-view landscape painting), using bold, confident ink strokes to portray Korea's real mountains, pines, and valleys with unmistakable local soul.\n\nIn 1751, at seventy-five years old, Jeong Seon painted his crowning masterpiece, 'Inwang Jesaekdo' (Clearing After Rain on Mount Inwang), capturing the wet granite cliffs towering right behind his lifelong neighborhood as luminous white mist lifts after a summer downpour. According to Korean art lore, he brushed the painting while praying for the recovery of his dearest friend, the aging poet Yi Byeong-yeon—turning familiar rain-washed stone and drifting cloud into an enduring monument to friendship."
   },
   {
     id: "ANGYEON-PEACH-BLOSSOM",
@@ -311,9 +263,7 @@ const HOMAGE_ITEMS = [
     youtubeUrl: "https://www.youtube.com/watch?v=SSAYkfRGa7s",
     note: "Poetic ideal landscape inspired by An Gyeon's Mongyu Dowondo.",
     story:
-      "In 1447, Prince Anpyeong dreamed of wandering with a scholar friend through a mist-shrouded valley of blooming peach trees inspired by the classic fable of Peach Blossom Spring. Upon waking, he recounted the vision to royal painter An Gyeon, who completed 'Mongyu Dowondo' in just three days—unfolding uniquely from left to right as the viewer leaves steep mortal cliffs behind to enter a luminous, timeless paradise.",
-    growth:
-      "Born in Jigok in Chungcheong Province during early Joseon, An Gyeon (Hyeondongja) rose to lead the royal Bureau of Painting under King Sejong; studying treasured Song dynasty scrolls in Prince Anpyeong's collection, he forged a lyrical landscape style that shaped Korean ink painting for centuries."
+      "Born in Jigok in Chungcheong Province during the formative decades of early Joseon, An Gyeon (known as Hyeondongja) rose through extraordinary talent to become the premier court painter of King Sejong's golden cultural era. Welcomed into the scholarly circle of Prince Anpyeong—the king's third son and an avid collector of classic paintings—An Gyeon closely studied revered Northern Song ink scrolls, particularly the misty, soaring mountain idioms of Guo Xi, yet synthesized them into a uniquely Korean balance of airy space, diagonal rhythm, and lyrical calm.\n\nIn the spring of 1447, Prince Anpyeong dreamed of wandering with a scholar friend through a mist-shrouded valley of blooming peach orchards inspired by Tao Yuanming's ancient fable of Peach Blossom Spring. Upon waking, he recounted every ridge and blossom to An Gyeon, who completed 'Mongyu Dowondo' in just three days—unfolding unusually from left to right so the viewer leaves jagged worldly cliffs behind to step gently into a glowing, timeless paradise."
   },
   {
     id: "VANGOGH-STARRY-NOCTURNE",
@@ -323,8 +273,6 @@ const HOMAGE_ITEMS = [
     youtubeUrl: "",
     note: "Swirling impasto night sky and tranquil river reflections inspired by Vincent van Gogh.",
     story:
-      "Writing to his brother Theo from southern France, Vincent van Gogh remarked that 'the night is more alive and more richly colored than the day.' Beneath the stars of Arles and Saint-Rémy, he turned trembling starlight and quiet river reflections into comforting luminous currents.",
-    growth:
-      "Born in 1853 in Groot-Zundert, Netherlands, Vincent van Gogh worked as an art dealer, teacher, and lay missionary before turning to art at twenty-seven—teaching himself drawing in the Netherlands, absorbing radiant Impressionist color in Paris, and creating his iconic swirling brushwork in Provence."
+      "Born in 1853 in the quiet village of Groot-Zundert in the southern Netherlands to a Protestant minister's family, Vincent van Gogh walked a searching, winding path before finding his true voice—working first as a young art dealer in The Hague and London, then as a teacher, and briefly as a devoted lay missionary among coal miners in Belgium. Turning decisively to art at age twenty-seven with the unwavering love and support of his younger brother Theo, he taught himself drawing through raw earth tones in the Netherlands before moving to Paris in 1886, where Impressionist color and Japanese woodblock prints flooded his canvases with new light.\n\nSeeking southern sun in Arles and later convalescing at the quiet asylum of Saint-Rémy-de-Provence, Van Gogh fell deeply in love with the night sky—writing to Theo that 'it often seems to me that the night is much more alive and richly colored than the day.' Whether painting starlight trembling over the Rhône or rhythmic indigo currents spinning above dark cypress trees, he turned restless solitude into luminous, comforting wonder."
   }
 ];

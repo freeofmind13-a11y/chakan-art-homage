@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chakan Relaxing · Artist Homage Archive</title>
+  <meta
+    name="description"
+    content="A calm dark-gallery archive of visual and ambient artist homage studies by Chakan Relaxing."
+  />
+
+  <!-- Main stylesheet for the calm dark gallery theme -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Subtle overhead spotlight wash behind the page header -->
+  <div class="gallery-spotlight" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       HEADER: Exhibition title, brief subtitle, and archive count
+       ========================================================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <p class="eyebrow">Curated Visual &amp; Ambient Exhibition</p>
+      <h1 class="site-title">Chakan Relaxing · Artist Homage Archive</h1>
+      <p class="site-subtitle">
+        A quiet digital gallery of atmospheric mood studies inspired by classic painters,
+        paired with slow-listening sessions on YouTube.
+      </p>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT: Artist filter bar + responsive art card grid
+       ========================================================= -->
+  <main class="container main-content">
+    <!-- Filter controls: each button stores the artist name in data-artist -->
+    <section class="filter-section" aria-label="Filter homages by artist">
+      <div class="filter-bar" id="filterBar" role="group" aria-label="Artist filter buttons">
+        <button
+          type="button"
+          class="filter-btn is-active"
+          data-artist="All"
+          aria-pressed="true"
+        >
+          <span>All</span>
+          <span class="filter-count" data-count-for="All">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="filter-btn"
+          data-artist="Edvard Munch"
+          aria-pressed="false"
+        >
+          <span>Edvard Munch</span>
+          <span class="filter-count" data-count-for="Edvard Munch">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="filter-btn"
+          data-artist="Vincent van Gogh"
+          aria-pressed="false"
+        >
+          <span>Vincent van Gogh</span>
+          <span class="filter-count" data-count-for="Vincent van Gogh">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="filter-btn"
+          data-artist="Gustav Klimt"
+          aria-pressed="false"
+        >
+          <span>Gustav Klimt</span>
+          <span class="filter-count" data-count-for="Gustav Klimt">0</span>
+        </button>
+
+        <button
+          type="button"
+          class="filter-btn"
+          data-artist="Claude Monet"
+          aria-pressed="false"
+        >
+          <span>Claude Monet</span>
+          <span class="filter-count" data-count-for="Claude Monet">0</span>
+        </button>
+      </div>
+
+      <!-- Status line showing which filter is currently active -->
+      <p class="gallery-status" id="galleryStatus" aria-live="polite"></p>
+    </section>
+
+    <!-- Responsive gallery grid: cards are dynamically injected by js/app.js -->
+    <section class="gallery-section" aria-label="Homage artwork gallery">
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER: Quiet museum-style closing note
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">Chakan Relaxing · Artist Homage Archive</p>
+      <p class="footer-note">
+        Select any framed study to read the curatorial mood notes and open the YouTube session.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       DETAIL MODAL: Shown when a user clicks an artwork card
+       ========================================================= -->
+  <div
+    class="modal-overlay"
+    id="detailModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog" role="document">
+      <!-- Close button in the top-right corner -->
+      <button
+        type="button"
+        class="modal-close"
+        id="modalCloseBtn"
+        aria-label="Close artwork details"
+      >
+        <span aria-hidden="true">&times;</span>
+      </button>
+
+      <div class="modal-body">
+        <!-- Left column: Large framed artwork preview -->
+        <div class="modal-artwork-column">
+          <div class="modal-frame">
+            <div class="canvas-mat">
+              <div class="modal-artwork-stage" id="modalArtwork"></div>
+            </div>
+          </div>
+          <!-- Color swatches pulled from the artwork palette -->
+          <div class="modal-palette" id="modalPalette" aria-label="Study color palette"></div>
+        </div>
+
+        <!-- Right column: Placard details, mood notes, and YouTube link -->
+        <div class="modal-details-column">
+          <p class="modal-kicker" id="modalArtist"></p>
+          <h2 class="modal-title" id="modalTitle"></h2>
+
+          <div class="modal-meta-block">
+            <span class="meta-label">Atmosphere &amp; Mood</span>
+            <p class="modal-mood" id="modalMood"></p>
+          </div>
+
+          <div class="modal-meta-block">
+            <span class="meta-label">Artist &amp; Mood Notes</span>
+            <p class="modal-note" id="modalNote"></p>
+          </div>
+
+          <!-- Actions: YouTube link + Close button -->
+          <div class="modal-actions">
+            <a
+              href="#"
+              id="modalYoutubeLink"
+              class="btn-youtube"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path
+                  fill="currentColor"
+                  d="M21.58 7.19a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.82.42A2.5 2.5 0 0 0 2.42 7.19 26.2 26.2 0 0 0 2 12a26.2 26.2 0 0 0 .42 4.81 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.82-.42a2.5 2.5 0 0 0 1.76-1.77A26.2 26.2 0 0 0 22 12a26.2 26.2 0 0 0-.42-4.81ZM10 15.25V8.75L15.5 12 10 15.25Z"
+                />
+              </svg>
+              <span>Watch Homage on YouTube</span>
+            </a>
+
+            <button type="button" class="btn-secondary" id="modalDoneBtn">
+              Close Study
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SCRIPTS: Load data first, then main application logic
+       ========================================================= -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

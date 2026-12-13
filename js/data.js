@@ -269,7 +269,7 @@ const HOMAGE_ITEMS = [
     title: "Cinematic Ambient Starry Nocturne",
     artist: "Vincent van Gogh",
     mood: "Impasto skies, starlit rivers",
-    youtubeUrl: "https://www.youtube.com/watch?v=REPLACE_WITH_VANGOGH_59_ID",
+    youtubeUrl: "",
     note: "Swirling impasto night sky and tranquil river reflections inspired by Vincent van Gogh.",
     story:
       "Writing to his brother Theo from southern France, Vincent van Gogh remarked that 'the night is more alive and more richly colored than the day.' Beneath the stars of Arles and Saint-Rémy, he turned trembling starlight and quiet river reflections into comforting luminous currents."

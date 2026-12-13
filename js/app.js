@@ -58,8 +58,34 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ------------------------------------------------------------------------
-  // 2. APPLICATION STATE
+  // 2. APPLICATION STATE & SAFE ITEM DEDUPLICATION
   // ------------------------------------------------------------------------
+  // Deduplicate HOMAGE_ITEMS by id (and artist + title) so counts and cards stay clean
+  // even if a duplicate object is ever pasted into js/data.js.
+  function getUniqueHomageItems(items) {
+    if (!Array.isArray(items)) return [];
+    const seenIds = new Set();
+    const seenTitleKeys = new Set();
+
+    return items.filter((item) => {
+      if (!item || typeof item !== "object") return false;
+      const idKey = String(item.id || "").trim().toLowerCase();
+      const titleKey = `${String(item.artist || "").trim().toLowerCase()}::${String(item.title || "").trim().toLowerCase()}`;
+
+      if ((idKey && seenIds.has(idKey)) || (titleKey !== "::" && seenTitleKeys.has(titleKey))) {
+        return false;
+      }
+
+      if (idKey) seenIds.add(idKey);
+      if (titleKey !== "::") seenTitleKeys.add(titleKey);
+      return true;
+    });
+  }
+
+  const archiveItems = getUniqueHomageItems(
+    typeof HOMAGE_ITEMS !== "undefined" ? HOMAGE_ITEMS : []
+  );
+
   // Keep track of which artist filter is selected and which card opened the modal.
   let activeArtist = "All";
   let lastFocusedElement = null;
@@ -153,7 +179,14 @@ document.addEventListener("DOMContentLoaded", () => {
       };
     }
 
-    if (idKey.includes("munch-19")) {
+    if (idKey.includes("munch-golden-sun")) {
+      return {
+        palette: ["#2d241c", "#9c5a2d", "#dfa146", "#f8e4a8"],
+        artworkType: "turner-light"
+      };
+    }
+
+    if (idKey.includes("munch-19") || idKey.includes("munch-moonlight-shore")) {
       return {
         palette: ["#242b44", "#5c3b4c", "#c87455", "#e8c48d"],
         artworkType: "munch-19"
@@ -698,7 +731,7 @@ document.addEventListener("DOMContentLoaded", () => {
       filterButtons.map((button) => button.dataset.artist)
     );
 
-    HOMAGE_ITEMS.forEach((item) => {
+    archiveItems.forEach((item) => {
       if (!item.artist || existingArtists.has(item.artist)) return;
 
       const newButton = document.createElement("button");
@@ -730,8 +763,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const count =
         artistName === "All"
-          ? HOMAGE_ITEMS.length
-          : HOMAGE_ITEMS.filter((item) => item.artist === artistName).length;
+          ? archiveItems.length
+          : archiveItems.filter((item) => item.artist === artistName).length;
 
       countBadge.textContent = String(count);
     });
@@ -744,8 +777,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // Filter the archive list based on the selected artist button
     const visibleItems =
       artistFilter === "All"
-        ? HOMAGE_ITEMS
-        : HOMAGE_ITEMS.filter((item) => item.artist === artistFilter);
+        ? archiveItems
+        : archiveItems.filter((item) => item.artist === artistFilter);
 
     // Update the quiet status line above the grid
     const studyLabel = visibleItems.length === 1 ? "study" : "studies";

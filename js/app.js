@@ -32,6 +32,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalNote = document.getElementById("modalNote");
   let modalStoryBlock = document.getElementById("modalStoryBlock");
   let modalStory = document.getElementById("modalStory");
+  let modalWorksBlock = document.getElementById("modalWorksBlock");
+  let modalWorksList = document.getElementById("modalWorksList");
   const legacyGrowthBlock = document.getElementById("modalGrowthBlock");
   const modalYoutubeLink = document.getElementById("modalYoutubeLink");
   const modalYoutubeLabel = modalYoutubeLink.querySelector("span");
@@ -61,6 +63,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
     modalStoryBlock.append(label, modalStory);
     modalNote.parentElement.insertAdjacentElement("afterend", modalStoryBlock);
+  }
+
+  // Ensure the Signature Works block exists right after the story section
+  function ensureModalWorksBlock() {
+    if (modalWorksBlock && modalWorksList) return;
+    const anchor = modalStoryBlock || (modalNote && modalNote.parentElement);
+    if (!anchor) return;
+
+    modalWorksBlock = document.createElement("div");
+    modalWorksBlock.className = "modal-meta-block modal-works-block";
+    modalWorksBlock.id = "modalWorksBlock";
+    modalWorksBlock.hidden = true;
+
+    const label = document.createElement("span");
+    label.className = "meta-label";
+    label.textContent = "Signature Works";
+
+    modalWorksList = document.createElement("ol");
+    modalWorksList.className = "modal-works-list";
+    modalWorksList.id = "modalWorksList";
+
+    modalWorksBlock.append(label, modalWorksList);
+    anchor.insertAdjacentElement("afterend", modalWorksBlock);
   }
 
   // Combine story / biography (and any optional growth field) into clean paragraphs
@@ -982,6 +1007,52 @@ document.addEventListener("DOMContentLoaded", () => {
         modalStoryBlock.hidden = false;
       } else {
         modalStoryBlock.hidden = true;
+      }
+    }
+
+    // Render curated Signature Works directly below the story section
+    ensureModalWorksBlock();
+    const curatedWorks = Array.isArray(item.works)
+      ? item.works.filter(
+          (work) => work && typeof work.title === "string" && work.title.trim().length > 0
+        )
+      : [];
+
+    if (modalWorksBlock && modalWorksList) {
+      modalWorksList.innerHTML = "";
+      if (curatedWorks.length > 0) {
+        curatedWorks.forEach((work, index) => {
+          const listItem = document.createElement("li");
+          listItem.className = "modal-work-item";
+
+          const headerRow = document.createElement("div");
+          headerRow.className = "modal-work-header";
+
+          const indexBadge = document.createElement("span");
+          indexBadge.className = "modal-work-index";
+          indexBadge.textContent = String(index + 1).padStart(2, "0");
+
+          const titleEl = document.createElement("h3");
+          titleEl.className = "modal-work-title";
+          titleEl.textContent = work.title.trim();
+
+          headerRow.append(indexBadge, titleEl);
+          listItem.appendChild(headerRow);
+
+          const trimmedDesc =
+            typeof work.description === "string" ? work.description.trim() : "";
+          if (trimmedDesc) {
+            const descEl = document.createElement("p");
+            descEl.className = "modal-work-desc";
+            descEl.textContent = trimmedDesc;
+            listItem.appendChild(descEl);
+          }
+
+          modalWorksList.appendChild(listItem);
+        });
+        modalWorksBlock.hidden = false;
+      } else {
+        modalWorksBlock.hidden = true;
       }
     }
 

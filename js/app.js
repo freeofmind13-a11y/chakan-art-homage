@@ -31,6 +31,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalNote = document.getElementById("modalNote");
   let modalStoryBlock = document.getElementById("modalStoryBlock");
   let modalStory = document.getElementById("modalStory");
+  let modalGrowthBlock = document.getElementById("modalGrowthBlock");
+  let modalGrowth = document.getElementById("modalGrowth");
   const modalYoutubeLink = document.getElementById("modalYoutubeLink");
   const modalYoutubeLabel = modalYoutubeLink.querySelector("span");
   const modalLinkNotice = document.getElementById("modalLinkNotice");
@@ -55,6 +57,29 @@ document.addEventListener("DOMContentLoaded", () => {
 
     modalStoryBlock.append(label, modalStory);
     modalNote.parentElement.insertAdjacentElement("afterend", modalStoryBlock);
+  }
+
+  // Ensure the Artist's Birth & Growth block exists even if index.html hasn't been updated yet
+  function ensureModalGrowthBlock() {
+    if (modalGrowthBlock && modalGrowth) return;
+    const anchor = modalStoryBlock || (modalNote && modalNote.parentElement);
+    if (!anchor) return;
+
+    modalGrowthBlock = document.createElement("div");
+    modalGrowthBlock.className = "modal-meta-block modal-growth-block";
+    modalGrowthBlock.id = "modalGrowthBlock";
+    modalGrowthBlock.hidden = true;
+
+    const label = document.createElement("span");
+    label.className = "meta-label";
+    label.textContent = "Artist's Birth & Growth";
+
+    modalGrowth = document.createElement("p");
+    modalGrowth.className = "modal-growth";
+    modalGrowth.id = "modalGrowth";
+
+    modalGrowthBlock.append(label, modalGrowth);
+    anchor.insertAdjacentElement("afterend", modalGrowthBlock);
   }
 
   // ------------------------------------------------------------------------
@@ -957,6 +982,19 @@ document.addEventListener("DOMContentLoaded", () => {
       } else {
         modalStory.textContent = "";
         modalStoryBlock.hidden = true;
+      }
+    }
+
+    // Show the dedicated Artist's Birth & Growth section only when item.growth is present
+    ensureModalGrowthBlock();
+    const trimmedGrowth = typeof item.growth === "string" ? item.growth.trim() : "";
+    if (modalGrowthBlock && modalGrowth) {
+      if (trimmedGrowth) {
+        modalGrowth.textContent = trimmedGrowth;
+        modalGrowthBlock.hidden = false;
+      } else {
+        modalGrowth.textContent = "";
+        modalGrowthBlock.hidden = true;
       }
     }
 

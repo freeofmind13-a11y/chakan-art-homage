@@ -62,7 +62,7 @@ const HOMAGE_ITEMS = [
         description:
           "Sweeping shoreline curves and twilight hues echo the quiet interior thoughts of a solitary figure resting beside the sea.",
          image: "./images/Melancholy (1891-1892).png",
-      }
+      },
     ]
   },
   

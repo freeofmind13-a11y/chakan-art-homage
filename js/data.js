@@ -769,7 +769,7 @@ const HOMAGE_ITEMS = [
     mood: "Impasto skies, starlit rivers",
     musicNote: "Swirling warm piano arpeggios and luminous night-sky strings echoing starlight over the Rhône.",
     image: "./images/vangogh-starry-nocturne.png",
-    youtubeUrl: "",
+    youtubeUrl: "https://youtu.be/EWbB12hM1FM?si=pHI79co707e6ICHk",
     note: "Swirling impasto night sky and tranquil river reflections inspired by Vincent van Gogh.",
     story:
       "Born in 1853 in the quiet village of Groot-Zundert in the southern Netherlands to a Protestant minister's family, Vincent van Gogh walked a searching, winding path before finding his true voice—working first as a young art dealer in The Hague and London, then as a teacher, and briefly as a devoted lay missionary among coal miners in Belgium. Turning decisively to art at age twenty-seven with the unwavering love and support of his younger brother Theo, he taught himself drawing through raw earth tones in the Netherlands before moving to Paris in 1886, where Impressionist color and Japanese woodblock prints flooded his canvases with new light.\n\nSeeking southern sun in Arles and later convalescing at the quiet asylum of Saint-Rémy-de-Provence, Van Gogh fell deeply in love with the night sky—writing to Theo that 'it often seems to me that the night is much more alive and richly colored than the day.' Whether painting starlight trembling over the Rhône or rhythmic indigo currents spinning above dark cypress trees, he turned restless solitude into luminous, comforting wonder.",

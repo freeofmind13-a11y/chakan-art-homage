@@ -1,0 +1,1270 @@
+/* ==========================================================================
+   Chakan Relaxing · Artist Homage Archive
+   Stylesheet: Calm, refined dark gallery with warm canvas & spotlight accents
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. DESIGN TOKENS (CSS Custom Properties)
+   Edit these color and typography variables to restyle the entire gallery.
+   -------------------------------------------------------------------------- */
+:root {
+  /* Deep dark gallery wall surfaces */
+  --bg-wall: #11100e;
+  --bg-wall-elevated: #181614;
+  --bg-card: #1b1916;
+  --bg-card-hover: #211e1a;
+  --bg-modal: #191714;
+
+  /* Warm canvas and gallery spotlight accents */
+  --canvas-warm: #e9e0d0;
+  --canvas-inner-shadow: rgba(28, 22, 16, 0.28);
+  --spotlight-gold: #dfbe89;
+  --spotlight-soft: rgba(235, 206, 160, 0.14);
+  --spotlight-glow: rgba(235, 206, 160, 0.24);
+  --brass-border: rgba(223, 190, 137, 0.22);
+  --brass-border-strong: rgba(223, 190, 137, 0.5);
+
+  /* Typography colors */
+  --text-primary: #f2ece1;
+  --text-secondary: #bcb3a4;
+  --text-muted: #8a8173;
+
+  /* Button & status colors */
+  --accent-bg: #d9b67c;
+  --accent-bg-hover: #e5c693;
+  --accent-text: #16130f;
+
+  /* Fonts (classic museum serif paired with clean UI sans-serif) */
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+
+  /* Spacing, radii, and transitions */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --transition-smooth: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --shadow-modal: 0 30px 80px rgba(0, 0, 0, 0.72);
+}
+
+/* --------------------------------------------------------------------------
+   2. BASE RESET & PAGE FOUNDATION
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-wall);
+  /* Subtle warm vignette simulating museum gallery lighting */
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(223, 190, 137, 0.08), transparent 48%),
+    linear-gradient(180deg, #131210 0%, #0e0d0c 100%);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Prevent page scrolling behind an open modal */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* Reusable centered page container */
+.container {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Overhead gallery spotlight beam behind the top section */
+.gallery-spotlight {
+  position: fixed;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(920px, 110vw);
+  height: 360px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(235, 206, 160, 0.12) 0%,
+    rgba(235, 206, 160, 0.04) 45%,
+    transparent 74%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Accessible keyboard focus outline */
+:focus-visible {
+  outline: 2px solid var(--spotlight-gold);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   3. HEADER / EXHIBITION HERO
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: relative;
+  z-index: 1;
+  padding: 64px 0 36px;
+  border-bottom: 1px solid rgba(223, 190, 137, 0.12);
+}
+
+.header-inner {
+  text-align: center;
+  max-width: 780px;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--spotlight-gold);
+}
+
+.site-title {
+  margin: 0 0 16px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.9rem, 4vw, 2.95rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.site-subtitle {
+  margin: 0 auto;
+  max-width: 600px;
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   4. MAIN LAYOUT & ARTIST FILTER BAR
+   -------------------------------------------------------------------------- */
+.main-content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  padding-top: 34px;
+  padding-bottom: 72px;
+}
+
+.filter-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Individual artist filter pill — sculpted tactile gallery chip */
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid rgba(223, 190, 137, 0.24);
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 248, 236, 0.06) 0%,
+    rgba(255, 248, 236, 0.015) 100%
+  );
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 232, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 3px 8px rgba(0, 0, 0, 0.38),
+    0 1px 2px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+  transition:
+    background var(--transition-smooth),
+    border-color var(--transition-smooth),
+    color var(--transition-smooth),
+    transform var(--transition-smooth),
+    box-shadow var(--transition-smooth);
+}
+
+.filter-btn:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(235, 206, 160, 0.14) 0%,
+    rgba(223, 190, 137, 0.06) 100%
+  );
+  border-color: var(--brass-border-strong);
+  color: var(--text-primary);
+  transform: translateY(-1.5px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 232, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+    0 6px 14px rgba(0, 0, 0, 0.46),
+    0 0 14px rgba(223, 190, 137, 0.12);
+}
+
+.filter-btn:active {
+  transform: translateY(0.5px);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.38),
+    0 1px 3px rgba(0, 0, 0, 0.36);
+}
+
+/* Active filter button — clearly distinguished illuminated brass relief */
+.filter-btn.is-active {
+  background: linear-gradient(180deg, #e7c994 0%, #cfa767 100%);
+  border-color: #f0d7a8;
+  color: var(--accent-text);
+  font-weight: 600;
+  transform: translateY(0.5px);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 250, 236, 0.62),
+    inset 0 -2px 3px rgba(92, 66, 28, 0.32),
+    0 2px 6px rgba(0, 0, 0, 0.45),
+    0 0 22px rgba(223, 190, 137, 0.26);
+}
+
+.filter-btn.is-active:hover {
+  background: linear-gradient(180deg, #edd2a2 0%, #d6b174 100%);
+  border-color: #f5e0b8;
+  color: var(--accent-text);
+  transform: translateY(0);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 252, 242, 0.7),
+    inset 0 -2px 3px rgba(92, 66, 28, 0.28),
+    0 4px 10px rgba(0, 0, 0, 0.48),
+    0 0 26px rgba(223, 190, 137, 0.32);
+}
+
+/* Small item count badge inside each filter button */
+.filter-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  background: rgba(0, 0, 0, 0.26);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+  color: var(--text-muted);
+}
+
+.filter-btn.is-active .filter-count {
+  background: rgba(22, 19, 15, 0.18);
+  box-shadow: inset 0 1px 2px rgba(22, 19, 15, 0.24);
+  color: var(--accent-text);
+}
+
+.gallery-status {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+/* --------------------------------------------------------------------------
+   5. RESPONSIVE ART CARD GRID & FRAMED GALLERY CARDS
+   -------------------------------------------------------------------------- */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 30px;
+}
+
+/* Each card mimics a softly lit gallery wall display with a placard below */
+.art-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--brass-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition:
+    transform var(--transition-smooth),
+    border-color var(--transition-smooth),
+    background-color var(--transition-smooth),
+    box-shadow var(--transition-smooth);
+}
+
+/* Subtle top spotlight shimmer over each artwork card */
+.art-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 90px;
+  background: radial-gradient(
+    ellipse at top center,
+    rgba(235, 206, 160, 0.18),
+    transparent 70%
+  );
+  opacity: 0.6;
+  pointer-events: none;
+  transition: opacity var(--transition-smooth);
+}
+
+.art-card:hover,
+.art-card:focus-visible {
+  transform: translateY(-6px);
+  background: var(--bg-card-hover);
+  border-color: var(--brass-border-strong);
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.58),
+    0 0 32px rgba(223, 190, 137, 0.12);
+}
+
+.art-card:hover::before {
+  opacity: 1;
+}
+
+/* Outer frame padding inside the top half of the card */
+.card-frame-wrap {
+  padding: 22px 22px 10px;
+}
+
+/* Warm canvas mat framing the artwork with layered museum-frame depth */
+.canvas-mat {
+  padding: 12px;
+  background: linear-gradient(155deg, #f3ecdf 0%, #e7ddcb 56%, #ddd1bc 100%);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 252, 245, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -1px 2px rgba(72, 58, 40, 0.24),
+    0 0 0 2px #141210,
+    0 0 0 3px rgba(223, 190, 137, 0.26),
+    0 10px 22px rgba(0, 0, 0, 0.48),
+    0 3px 8px rgba(0, 0, 0, 0.34);
+  transition:
+    transform var(--transition-smooth),
+    box-shadow var(--transition-smooth);
+}
+
+.art-card:hover .canvas-mat,
+.art-card:focus-visible .canvas-mat {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -1px 2px rgba(72, 58, 40, 0.24),
+    0 0 0 2px #141210,
+    0 0 0 3px rgba(223, 190, 137, 0.46),
+    0 16px 32px rgba(0, 0, 0, 0.56),
+    0 5px 12px rgba(0, 0, 0, 0.36);
+}
+
+.card-artwork-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #23201c;
+}
+
+/* Recessed beveled mat-cut shadow falling gently onto the artwork edges */
+.card-artwork-stage::after,
+.modal-artwork-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 2px 6px rgba(14, 10, 6, 0.42),
+    inset 0 0 0 1px rgba(26, 20, 14, 0.38),
+    inset 0 -1px 0 rgba(255, 250, 240, 0.14);
+}
+
+.card-artwork-stage svg,
+.modal-artwork-stage svg,
+.card-artwork-stage img,
+.modal-artwork-stage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.card-artwork-stage img,
+.modal-artwork-stage img {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.art-card:hover .card-artwork-stage img {
+  transform: scale(1.03);
+}
+
+/* Museum placard text area under the framed canvas */
+.card-placard {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px 22px 22px;
+}
+
+.card-artist-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.card-artist {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--spotlight-gold);
+}
+
+.card-study-id {
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.card-title {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.card-mood {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 0 0 14px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(223, 190, 137, 0.22);
+  background: rgba(223, 190, 137, 0.08);
+  font-size: 0.8rem;
+  color: #e6d7be;
+}
+
+.card-note-preview {
+  margin: 0 0 18px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  /* Show at most 3 calm lines on the card; full note opens in modal */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-footer-cue {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(223, 190, 137, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  color: var(--spotlight-gold);
+}
+
+.card-arrow {
+  transition: transform var(--transition-smooth);
+}
+
+.art-card:hover .card-arrow {
+  transform: translateX(4px);
+}
+
+/* Empty gallery state when an artist filter has no entries yet */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 58px 28px;
+  border: 1px dashed var(--brass-border);
+  border-radius: var(--radius-md);
+  background: rgba(255, 248, 236, 0.02);
+}
+
+.empty-state-title {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.empty-state-text {
+  margin: 0 auto 22px;
+  max-width: 480px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+/* --------------------------------------------------------------------------
+   6. DETAIL MODAL
+   -------------------------------------------------------------------------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(8, 7, 6, 0.82);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 220ms ease,
+    visibility 220ms ease;
+}
+
+.modal-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 940px;
+  max-height: 90vh;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(223, 190, 137, 0.35) transparent;
+  background: var(--bg-modal);
+  border: 1px solid var(--brass-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+  transform: translateY(14px) scale(0.985);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-dialog::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modal-dialog::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modal-dialog::-webkit-scrollbar-thumb {
+  background: rgba(223, 190, 137, 0.28);
+  border-radius: 999px;
+}
+
+.modal-dialog::-webkit-scrollbar-thumb:hover {
+  background: rgba(223, 190, 137, 0.45);
+}
+
+.modal-overlay.is-open .modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--brass-border);
+  border-radius: 50%;
+  background: rgba(17, 16, 14, 0.78);
+  color: var(--text-primary);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-smooth),
+    border-color var(--transition-smooth);
+}
+
+.modal-close:hover {
+  background: rgba(223, 190, 137, 0.16);
+  border-color: var(--brass-border-strong);
+}
+
+.modal-body {
+  display: grid;
+  grid-template-columns: 0.92fr 1.15fr;
+  gap: 34px;
+  padding: 36px;
+  align-items: start;
+}
+
+.modal-artwork-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 821px) {
+  .modal-artwork-column {
+    position: sticky;
+    top: 24px;
+  }
+}
+
+.modal-frame {
+  padding: 16px;
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(
+      circle at top center,
+      rgba(235, 206, 160, 0.18),
+      rgba(255, 248, 236, 0.025) 72%
+    ),
+    #151310;
+  border: 1px solid rgba(223, 190, 137, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 232, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 18px 38px rgba(0, 0, 0, 0.54),
+    0 4px 12px rgba(0, 0, 0, 0.36);
+  transition:
+    transform var(--transition-smooth),
+    border-color var(--transition-smooth),
+    box-shadow var(--transition-smooth);
+}
+
+.modal-frame:hover {
+  transform: translateY(-3px);
+  border-color: var(--brass-border-strong);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 232, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.42),
+    0 24px 46px rgba(0, 0, 0, 0.62),
+    0 0 28px rgba(223, 190, 137, 0.14);
+}
+
+.modal-frame:hover .canvas-mat {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -1px 2px rgba(72, 58, 40, 0.24),
+    0 0 0 2px #141210,
+    0 0 0 3px rgba(223, 190, 137, 0.44),
+    0 16px 32px rgba(0, 0, 0, 0.58),
+    0 4px 10px rgba(0, 0, 0, 0.38);
+}
+
+.modal-frame:hover .modal-artwork-stage img {
+  transform: scale(1.018);
+}
+
+.modal-artwork-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #23201c;
+}
+
+.modal-palette {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.palette-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-right: 4px;
+}
+
+.palette-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 248, 236, 0.35);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.modal-details-column {
+  display: flex;
+  flex-direction: column;
+  padding-top: 4px;
+}
+
+.modal-kicker {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--spotlight-gold);
+}
+
+.modal-title {
+  margin: 0 0 22px;
+  padding-right: 36px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.modal-meta-block {
+  margin-bottom: 20px;
+}
+
+.meta-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.modal-mood {
+  margin: 0;
+  font-size: 0.98rem;
+  color: #ebdcc4;
+}
+
+/* Brief mood-matched music note inside the detail modal */
+.modal-music-note-block {
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(223, 190, 137, 0.16);
+  background: rgba(223, 190, 137, 0.045);
+}
+
+.modal-music-note-block .meta-label {
+  color: var(--spotlight-gold);
+  margin-bottom: 5px;
+}
+
+.modal-music-note {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: #e4d6be;
+}
+
+.modal-music-note::before {
+  content: "♪ ";
+  color: var(--spotlight-gold);
+  margin-right: 2px;
+}
+
+.modal-note {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+.modal-note.is-empty {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* Unified Artist Story & Background reading panel inside the detail modal */
+.modal-story-block {
+  padding: 18px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(223, 190, 137, 0.16);
+  border-left: 2px solid var(--spotlight-gold);
+  background: rgba(223, 190, 137, 0.055);
+}
+
+.modal-story-block .meta-label {
+  color: var(--spotlight-gold);
+  margin-bottom: 10px;
+}
+
+.modal-story {
+  font-family: var(--font-serif);
+  font-size: 0.99rem;
+  line-height: 1.85;
+  color: #ebe2d3;
+}
+
+.modal-story p {
+  margin: 0;
+}
+
+.modal-story p + p {
+  margin-top: 14px;
+}
+
+/* Curated Signature Works list below the narrative inside the detail modal */
+.modal-works-block {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(223, 190, 137, 0.14);
+}
+
+.modal-works-block .meta-label {
+  color: var(--spotlight-gold);
+  margin-bottom: 12px;
+}
+
+.modal-works-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-work-item {
+  padding: 13px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(223, 190, 137, 0.15);
+  background: rgba(255, 248, 236, 0.025);
+}
+
+.modal-work-header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.modal-work-index {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--spotlight-gold);
+}
+
+.modal-work-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.modal-work-desc {
+  margin: 0;
+  padding-left: 26px;
+  font-size: 0.9rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+
+/* Modal action buttons */
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(223, 190, 137, 0.14);
+}
+
+.btn-youtube {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-bg);
+  color: var(--accent-text);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color var(--transition-smooth),
+    transform var(--transition-smooth),
+    box-shadow var(--transition-smooth);
+}
+
+.btn-youtube:hover {
+  background: var(--accent-bg-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(223, 190, 137, 0.25);
+}
+
+.btn-youtube.is-disabled {
+  opacity: 0.56;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.btn-youtube.is-disabled:hover {
+  background: var(--accent-bg);
+  box-shadow: none;
+  transform: none;
+}
+
+.modal-link-notice {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border-left: 2px solid var(--spotlight-gold);
+  border-radius: 4px;
+  background: rgba(223, 190, 137, 0.08);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #e4d4ba;
+}
+
+.btn-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.btn-secondary {
+  padding: 12px 18px;
+  border: 1px solid var(--brass-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-smooth),
+    border-color var(--transition-smooth),
+    color var(--transition-smooth);
+}
+
+.btn-secondary:hover {
+  background: rgba(223, 190, 137, 0.09);
+  border-color: var(--brass-border-strong);
+  color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   7. HEADER BGM ON/OFF & SUBTLE VOLUME CONTROL
+   -------------------------------------------------------------------------- */
+.ambient-audio-bar {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.ambient-audio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 8px;
+  border: 1px solid var(--brass-border-strong);
+  border-radius: 999px;
+  background: rgba(25, 22, 18, 0.86);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36);
+  transition:
+    border-color var(--transition-smooth),
+    background-color var(--transition-smooth),
+    box-shadow var(--transition-smooth);
+}
+
+.ambient-audio-pill:hover {
+  border-color: var(--spotlight-gold);
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.44),
+    0 0 20px rgba(223, 190, 137, 0.16);
+}
+
+.ambient-audio-pill.is-on {
+  border-color: var(--spotlight-gold);
+  background: rgba(34, 29, 22, 0.94);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.45),
+    0 0 24px rgba(223, 190, 137, 0.24);
+}
+
+.audio-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 248, 236, 0.04);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-smooth),
+    color var(--transition-smooth);
+}
+
+.audio-toggle-btn:hover {
+  background: rgba(223, 190, 137, 0.14);
+}
+
+.audio-toggle-btn.is-playing {
+  background: rgba(223, 190, 137, 0.2);
+  color: #faf2e2;
+}
+
+.audio-toggle-btn.is-unavailable {
+  opacity: 0.72;
+}
+
+/* Clear ON / OFF badge inside the BGM toggle button */
+.audio-state-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  transition:
+    background-color var(--transition-smooth),
+    color var(--transition-smooth);
+}
+
+.audio-toggle-btn.is-playing .audio-state-badge {
+  background: var(--accent-bg);
+  color: var(--accent-text);
+}
+
+.audio-divider {
+  width: 1px;
+  height: 18px;
+  background: rgba(223, 190, 137, 0.22);
+  flex-shrink: 0;
+}
+
+.audio-mute-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-smooth),
+    color var(--transition-smooth);
+}
+
+.audio-mute-btn:hover {
+  background: rgba(223, 190, 137, 0.12);
+  color: var(--text-primary);
+}
+
+.audio-mute-btn.is-muted .audio-icon {
+  color: var(--text-muted);
+}
+
+.audio-volume-slider {
+  width: 66px;
+  height: 4px;
+  margin: 0 2px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: rgba(223, 190, 137, 0.28);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.audio-volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--spotlight-gold);
+  border: 1px solid #16130f;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  transition: transform 160ms ease;
+}
+
+.audio-volume-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.audio-volume-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--spotlight-gold);
+  border: 1px solid #16130f;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.audio-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: background-color var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.audio-toggle-btn.is-playing .audio-dot {
+  background: var(--spotlight-gold);
+  box-shadow: 0 0 10px rgba(223, 190, 137, 0.85);
+}
+
+.audio-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--spotlight-gold);
+  flex-shrink: 0;
+}
+
+.audio-status-note {
+  max-width: 360px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--brass-border);
+  background: rgba(19, 17, 14, 0.9);
+  color: #dfd0b5;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   8. FOOTER
+   -------------------------------------------------------------------------- */
+.site-footer {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid rgba(223, 190, 137, 0.12);
+  padding: 28px 0 36px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footer-brand {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  color: var(--text-primary);
+}
+
+.footer-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   8. RESPONSIVE ADJUSTMENTS (Tablets & Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 820px) {
+  .modal-body {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px;
+  }
+
+  .modal-title {
+    padding-right: 40px;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-header {
+    padding: 46px 0 28px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .modal-overlay {
+    padding: 14px;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+  }
+
+  .btn-youtube,
+  .btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .ambient-audio-bar {
+    margin-top: 18px;
+  }
+
+  .ambient-audio-pill {
+    padding: 5px 12px 5px 7px;
+    gap: 6px;
+  }
+
+  .audio-toggle-btn {
+    padding: 4px 8px;
+    font-size: 0.78rem;
+  }
+
+  .audio-volume-slider {
+    width: 54px;
+  }
+}

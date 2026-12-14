@@ -48,19 +48,19 @@ const HOMAGE_ITEMS = [
       {
         title: "Moonlight (1893)",
         description:
-          "A hushed Åsgårdstrand nocturne where pale lunar light gleams on a timber house and casts a quiet shadow across the garden wall."
+          "A hushed Åsgårdstrand nocturne where pale lunar light gleams on a timber house and casts a quiet shadow across the garden wall.",
         image: "./images/Moonlight (1893).png",
       },
       {
         title: "Starry Night (1893)",
         description:
-          "Deep cobalt pines and dark coastal rocks meet a luminous Nordic sky and shimmering fjord reflections in pure atmospheric stillness."
+          "Deep cobalt pines and dark coastal rocks meet a luminous Nordic sky and shimmering fjord reflections in pure atmospheric stillness.",
          image: "./images/Starry Night (1893).png",
       },
       {
         title: "Melancholy (1891–1892)",
         description:
-          "Sweeping shoreline curves and twilight hues echo the quiet interior thoughts of a solitary figure resting beside the sea."
+          "Sweeping shoreline curves and twilight hues echo the quiet interior thoughts of a solitary figure resting beside the sea.",
          image: "./images/Melancholy (1891-1892).png",
       }
     ]

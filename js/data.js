@@ -30,7 +30,7 @@ const GALLERY_AUDIO_PATH = "./audio/quiet gallery nocturne.m4a";
 // and push to GitHub Pages, bump this number (e.g., "1" -> "2") so browsers
 // immediately load your updated artwork instead of a cached copy.
 // ==========================================================================
-const IMAGE_CACHE_VERSION = "1";
+const IMAGE_CACHE_VERSION = "2";
 
 const HOMAGE_ITEMS = [
   {

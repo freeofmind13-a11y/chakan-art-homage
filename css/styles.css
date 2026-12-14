@@ -757,6 +757,14 @@ body.modal-open {
   margin-bottom: 6px;
 }
 
+.signature-thumb {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
 .modal-work-index {
   flex-shrink: 0;
   font-size: 0.72rem;

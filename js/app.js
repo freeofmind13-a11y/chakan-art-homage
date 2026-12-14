@@ -793,6 +793,47 @@ document.addEventListener("DOMContentLoaded", () => {
     return String(text || "").replace(/"/g, "&quot;");
   }
 
+  // Build a cache-friendly image URL using IMAGE_CACHE_VERSION from js/data.js
+  function getVersionedImageUrl(imagePath) {
+    if (typeof imagePath !== "string") return "";
+    const trimmed = imagePath.trim();
+    if (!trimmed) return "";
+    if (/^data:/i.test(trimmed)) return trimmed;
+
+    const version =
+      typeof IMAGE_CACHE_VERSION === "string" && IMAGE_CACHE_VERSION.trim()
+        ? IMAGE_CACHE_VERSION.trim()
+        : "";
+    if (!version) return trimmed;
+
+    const separator = trimmed.includes("?") ? "&" : "?";
+    return `${trimmed}${separator}v=${encodeURIComponent(version)}`;
+  }
+
+  // Render an artwork image from ./images/ if present, falling back seamlessly
+  // to the built-in painterly SVG when the file hasn't been added yet.
+  function renderArtworkIntoStage(stageEl, item, instancePrefix) {
+    const versionedSrc = getVersionedImageUrl(item.image);
+    if (!versionedSrc) {
+      stageEl.innerHTML = createArtworkSVG(item, instancePrefix);
+      return;
+    }
+
+    const img = document.createElement("img");
+    img.className = "artwork-img";
+    img.src = versionedSrc;
+    img.alt = `${item.title} — ${item.artist}`;
+    img.loading = instancePrefix === "card" ? "lazy" : "eager";
+    img.decoding = "async";
+
+    img.addEventListener("error", () => {
+      stageEl.innerHTML = createArtworkSVG(item, instancePrefix);
+    });
+
+    stageEl.innerHTML = "";
+    stageEl.appendChild(img);
+  }
+
   // Helper to check whether a YouTube URL is a valid http(s) link (and not empty or a placeholder)
   function isValidYouTubeUrl(url) {
     if (typeof url !== "string") return false;
@@ -929,7 +970,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const artStage = document.createElement("div");
       artStage.className = "card-artwork-stage";
-      artStage.innerHTML = createArtworkSVG(item, "card");
+      renderArtworkIntoStage(artStage, item, "card");
 
       canvasMat.appendChild(artStage);
       frameWrap.appendChild(canvasMat);
@@ -1032,7 +1073,7 @@ document.addEventListener("DOMContentLoaded", () => {
     lastFocusedElement = triggerElement || document.activeElement;
 
     // Populate modal fields from the clicked homage item
-    modalArtwork.innerHTML = createArtworkSVG(item, "modal");
+    renderArtworkIntoStage(modalArtwork, item, "modal");
     modalArtist.textContent = `${item.artist} · Archive ID: ${item.id}`;
     modalTitle.textContent = item.title;
     modalMood.textContent = item.mood;

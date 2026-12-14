@@ -330,10 +330,23 @@ body.modal-open {
 }
 
 .card-artwork-stage svg,
-.modal-artwork-stage svg {
+.modal-artwork-stage svg,
+.card-artwork-stage img,
+.modal-artwork-stage img {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.card-artwork-stage img,
+.modal-artwork-stage img {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.art-card:hover .card-artwork-stage img {
+  transform: scale(1.03);
 }
 
 /* Museum placard text area under the framed canvas */

@@ -9,6 +9,8 @@
  *   - artist     : Artist or tradition name (used to build filter buttons automatically)
  *   - mood       : Short atmosphere & listening mood label
  *   - musicNote  : Brief mood-matched listening note shown in the detail modal
+ *   - image      : Optional relative image path (e.g., "./images/munch-moonlight-jazz.jpg")
+ *                  Falls back automatically to the built-in gallery SVG if the file is not yet added.
  *   - youtubeUrl : Full https:// YouTube URL (or "" if pending)
  *   - note       : Short curatorial & listening note shown on the card and modal
  *   - story      : Continuous multi-paragraph narrative (birth, growth, and work lore)
@@ -22,6 +24,14 @@
 // ==========================================================================
 const GALLERY_AUDIO_PATH = "./audio/quiet gallery nocturne.m4a";
 
+// ==========================================================================
+// IMAGE CACHE VERSION
+// Whenever you overwrite an existing file in ./images/ with the same filename
+// and push to GitHub Pages, bump this number (e.g., "1" -> "2") so browsers
+// immediately load your updated artwork instead of a cached copy.
+// ==========================================================================
+const IMAGE_CACHE_VERSION = "1";
+
 const HOMAGE_ITEMS = [
   {
     id: "MUNCH-MOONLIGHT-JAZZ",
@@ -29,6 +39,7 @@ const HOMAGE_ITEMS = [
     artist: "Edvard Munch",
     mood: "Luminous moonlight, nocturnal jazz",
     musicNote: "Soft midnight jazz piano, warm upright bass, and brushed percussion echoing Nordic moonlight over dark water.",
+    image: "./images/munch-moonlight-jazz.jpg",
     youtubeUrl: "https://www.youtube.com/watch?v=ZgvBhyaz5ts",
     note: "Painterly Nordic night paired with calm midnight jazz for quiet evening listening.",
     story:
@@ -57,6 +68,7 @@ const HOMAGE_ITEMS = [
     artist: "J. M. W. Turner",
     mood: "Golden mist, luminous horizon",
     musicNote: "Expansive warm synth swells and slow string harmonics drifting like sunlit sea mist.",
+    image: "./images/turner-light.jpg",
     youtubeUrl: "https://www.youtube.com/watch?v=TFPGywA5KQs",
     note: "Atmospheric golden light and flowing ocean mist inspired by J. M. W. Turner.",
     story:
@@ -85,6 +97,7 @@ const HOMAGE_ITEMS = [
     artist: "Auguste Rodin",
     mood: "Bronze shadows, deep solitude",
     musicNote: "Low cello drones and hushed felt-piano chords evoking the quiet gravity of a stone-and-bronze studio.",
+    image: "./images/rodin-atelier.jpg",
     youtubeUrl: "https://www.youtube.com/watch?v=3UzHZ88rZmc",
     note: "Sculptural bronze shadows and introspective ambient soundscapes inspired by Auguste Rodin.",
     story:
@@ -113,6 +126,7 @@ const HOMAGE_ITEMS = [
     artist: "Kim Hong-do",
     mood: "Peaceful Joseon ink wash, haegeum ambience",
     musicNote: "Gentle bowed haegeum melodies and airy gayageum plucks paired with tranquil spring breeze ambience.",
+    image: "./images/kimhongdo-orioles.jpg",
     youtubeUrl: "https://www.youtube.com/watch?v=Zc8WfWvy9a0",
     note: "Serene Joseon ink wash painting paired with meditative haegeum and gayageum textures.",
     story:
@@ -141,6 +155,7 @@ const HOMAGE_ITEMS = [
     artist: "Fan Kuan",
     mood: "Monumental ink art, guzheng ambience",
     musicNote: "Unhurried guzheng resonance and distant mountain wind mirroring Song-dynasty peaks veiled in cloud.",
+    image: "./images/fankuan-mountains.jpg",
     youtubeUrl: "https://www.youtube.com/watch?v=SnzRSu3rroo",
     note: "Towering Song dynasty mountain ink art accompanied by calm guzheng soundscapes.",
     story:
@@ -169,6 +184,7 @@ const HOMAGE_ITEMS = [
     artist: "Caravaggio",
     mood: "Dramatic tenebrism, midnight solitude",
     musicNote: "Deep baroque string tones and shadowed minor pads illuminated by sparse, warm solo notes.",
+    image: "./images/caravaggio-shadow.jpg",
     youtubeUrl: "https://www.youtube.com/watch?v=rDci3t8JNSg&pp=0gcJCccIAYcqIYzv",
     note: "High-contrast chiaroscuro and deep baroque shadows with slow ambient music.",
     story:
@@ -197,6 +213,7 @@ const HOMAGE_ITEMS = [
     artist: "Camille Corot",
     mood: "Lyrical forest, serene river",
     musicNote: "Delicate solo piano arpeggios and soft woodland air tailored for quiet early-morning calm.",
+    image: "./images/corot-mist.jpg",
     youtubeUrl: "https://www.youtube.com/watch?v=sTBbs_Zo4kk",
     note: "Misty morning landscapes and gentle piano harmonies inspired by Camille Corot.",
     story:
@@ -225,6 +242,7 @@ const HOMAGE_ITEMS = [
     artist: "Gustav Klimt",
     mood: "Golden mosaic, luminous dream",
     musicNote: "Shimmering ethereal vocals, warm harp overtones, and gilded ambient textures for restorative dreaming.",
+    image: "./images/klimt-golden-mosaic.jpg",
     youtubeUrl: "https://www.youtube.com/watch?v=rxL6OkD1kag",
     note: "Gilded ornamental glow and cinematic vocal ambience inspired by Gustav Klimt.",
     story:
@@ -253,6 +271,7 @@ const HOMAGE_ITEMS = [
     artist: "Claude Monet",
     mood: "Luminous symphony, dreamlike lotus pond",
     musicNote: "Impressionistic piano ripples and translucent orchestral pads reflecting still Giverny water.",
+    image: "./images/monet-moonlit-reflection.jpg",
     youtubeUrl: "https://www.youtube.com/watch?v=Jz_a0i4_e2Q",
     note: "Shimmering water reflections and serene lotus pond ambience inspired by Claude Monet.",
     story:
@@ -281,6 +300,7 @@ const HOMAGE_ITEMS = [
     artist: "Leonardo da Vinci",
     mood: "Golden proportions, sfumato twilight",
     musicNote: "Subtle chamber strings and warm lute-like plucks balanced in tranquil Renaissance proportion.",
+    image: "./images/davinci-studio.jpg",
     youtubeUrl: "https://www.youtube.com/watch?v=tS9UdwnTbqQ",
     note: "Soft sfumato shadows and quiet Renaissance mystery inspired by Leonardo da Vinci.",
     story:
@@ -309,6 +329,7 @@ const HOMAGE_ITEMS = [
     artist: "Michelangelo",
     mood: "Divine light, sculpted grandeur",
     musicNote: "Cathedral-reverb choral pads and slow resonant organ warmth echoing a hushed vaulted sanctuary.",
+    image: "./images/michelangelo-sistine.jpg",
     youtubeUrl: "https://www.youtube.com/watch?v=9DBvGLFqYwM&pp=0gcJCccIAYcqIYzv",
     note: "Sculptural grandeur and luminous sanctuary ambience inspired by Michelangelo.",
     story:
@@ -337,6 +358,7 @@ const HOMAGE_ITEMS = [
     artist: "Peter Paul Rubens",
     mood: "Golden radiance, epic splendor",
     musicNote: "Warm golden string swells and rich low brass undertones celebrating calm Baroque abundance.",
+    image: "./images/rubens-baroque.jpg",
     youtubeUrl: "https://www.youtube.com/watch?v=hlRkAi3vsso&pp=0gcJCccIAYcqIYzv",
     note: "Warm baroque radiance and expansive visual harmony inspired by Peter Paul Rubens.",
     story:
@@ -365,6 +387,7 @@ const HOMAGE_ITEMS = [
     artist: "Paul Cézanne",
     mood: "Warm sun, structured nature",
     musicNote: "Steady, sunlit acoustic piano chords and soft Provençal warmth shaped for grounded focus.",
+    image: "./images/cezanne-landscape.jpg",
     youtubeUrl: "https://www.youtube.com/watch?v=2XlPMcgcDU8&pp=0gcJCccIAYcqIYzv",
     note: "Sunlit provincial planes and calm structural balance inspired by Paul Cézanne.",
     story:
@@ -393,6 +416,7 @@ const HOMAGE_ITEMS = [
     artist: "Edvard Munch",
     mood: "Radiant dawn, prismatic light",
     musicNote: "Bright morning ambient chords and rising orchestral warmth capturing first sunlight over Nordic cliffs.",
+    image: "./images/munch-golden-sun.jpg",
     youtubeUrl: "https://www.youtube.com/watch?v=qNMn58LLhQc&pp=0gcJCccIAYcqIYzv",
     note: "Radiant Nordic dawn and prismatic light inspired by Edvard Munch.",
     story:
@@ -421,6 +445,7 @@ const HOMAGE_ITEMS = [
     artist: "Edvard Munch",
     mood: "Ethereal starlit shore, midnight serenade",
     musicNote: "Slow nocturnal piano and gentle fjord-tide pads designed for late-night stillness.",
+    image: "./images/munch-moonlight-shore.jpg",
     youtubeUrl: "https://www.youtube.com/watch?v=cYCj64UZI7Q",
     note: "Ethereal starlit shore and quiet midnight serenade inspired by Edvard Munch.",
     story:
@@ -449,6 +474,7 @@ const HOMAGE_ITEMS = [
     artist: "Pablo Picasso",
     mood: "Soft twilight, emotional ambience",
     musicNote: "Intimate nylon-string guitar notes and tender twilight harmonies moving gently from indigo to rose.",
+    image: "./images/picasso-blue-rose.jpg",
     youtubeUrl: "https://www.youtube.com/watch?v=5EKjGVVAzbk",
     note: "Poetic twilight tones and gentle introspection inspired by Pablo Picasso.",
     story:
@@ -477,6 +503,7 @@ const HOMAGE_ITEMS = [
     artist: "Henri Rousseau",
     mood: "Emerald canopy, midnight serenade",
     musicNote: "Soft nocturnal flute phrases and lush emerald pads evoking an enchanted moonlit conservatory.",
+    image: "./images/rousseau-moonlit-jungle.jpg",
     youtubeUrl: "https://www.youtube.com/watch?v=6EXZzvYceKc",
     note: "Lush moonlit foliage and serene nocturnal ambience inspired by Henri Rousseau.",
     story:
@@ -505,6 +532,7 @@ const HOMAGE_ITEMS = [
     artist: "Salvador Dalí",
     mood: "Melting time, sapphire horizon",
     musicNote: "Weightless slow-evolving synth horizons and distant chimes where ordinary tempo softly dissolves.",
+    image: "./images/dali-surreal-desert.jpg",
     youtubeUrl: "https://www.youtube.com/watch?v=_WJ73R4thlU",
     note: "Dreamlike desert horizons and surreal stillness inspired by Salvador Dalí.",
     story:
@@ -533,6 +561,7 @@ const HOMAGE_ITEMS = [
     artist: "Henri Matisse",
     mood: "Fauvist oasis, crimson sunset",
     musicNote: "Warm Mediterranean chords and sunlit acoustic tones crafted for effortless, joyful relaxation.",
+    image: "./images/matisse-wild-garden.jpg",
     youtubeUrl: "https://www.youtube.com/watch?v=65yqM-COPKQ",
     note: "Vibrant color harmony and warm sunset calm inspired by Henri Matisse.",
     story:
@@ -561,6 +590,7 @@ const HOMAGE_ITEMS = [
     artist: "Rembrandt",
     mood: "Sacred light, deep shadows",
     musicNote: "Rich, candlelit cello and warm low-register piano layers glowing gently through quiet Dutch shadow.",
+    image: "./images/rembrandt-chiaroscuro.jpg",
     youtubeUrl: "https://www.youtube.com/watch?v=FL-1HNcVcaA",
     note: "Warm golden light emerging from deep shadows inspired by Rembrandt.",
     story:
@@ -589,6 +619,7 @@ const HOMAGE_ITEMS = [
     artist: "Johannes Vermeer",
     mood: "Silent light, ultramarine calm",
     musicNote: "Crystalline felt piano and sparse chamber strings mirroring cool northern daylight through leaded glass.",
+    image: "./images/vermeer-window.jpg",
     youtubeUrl: "https://www.youtube.com/watch?v=MnXLH2UogZ0&pp=0gcJCccIAYcqIYzv",
     note: "Quiet window light and serene blue tones inspired by Johannes Vermeer.",
     story:
@@ -617,6 +648,7 @@ const HOMAGE_ITEMS = [
     artist: "Shin Yun-bok",
     mood: "Joseon night romance, haegeum ambience",
     musicNote: "Soulful solo haegeum and soft nocturnal bamboo breezes echoing a whispered moonlit rendezvous.",
+    image: "./images/shinyunbok-moon.jpg",
     youtubeUrl: "https://www.youtube.com/watch?v=1gmxfY1CCB8",
     note: "Moonlit Joseon night scene paired with soulful haegeum ambience.",
     story:
@@ -645,6 +677,7 @@ const HOMAGE_ITEMS = [
     artist: "Joseon Royal Court",
     mood: "Five sacred peaks, royal ambience",
     musicNote: "Stately Korean court-inspired strings, resonant chimes, and serene ceremonial drones.",
+    image: "./images/irworobongdo-throne.jpg",
     youtubeUrl: "https://www.youtube.com/watch?v=8IaDObjZD4s&pp=0gcJCccIAYcqIYzv",
     note: "Sun, moon, and five peaks motif paired with stately royal court ambience.",
     story:
@@ -673,6 +706,7 @@ const HOMAGE_ITEMS = [
     artist: "Jeong Seon",
     mood: "Rain-washed granite, geomungo ambience",
     musicNote: "Deep, resonant geomungo plucks and soft post-rain valley mist for grounded evening contemplation.",
+    image: "./images/jeongseon-inwang.jpg",
     youtubeUrl: "https://www.youtube.com/watch?v=XaspU1pYalg",
     note: "Misty post-rain ridges of Inwangsan paired with deep geomungo resonance.",
     story:
@@ -701,6 +735,7 @@ const HOMAGE_ITEMS = [
     artist: "An Gyeon",
     mood: "Dreamy valley, fine art ambience",
     musicNote: "Airy daegeum-like flute swells and soft pentatonic pads floating through a misty spring valley.",
+    image: "./images/angyeon-peach-blossom.jpg",
     youtubeUrl: "https://www.youtube.com/watch?v=SSAYkfRGa7s",
     note: "Poetic ideal landscape inspired by An Gyeon's Mongyu Dowondo.",
     story:
@@ -729,6 +764,7 @@ const HOMAGE_ITEMS = [
     artist: "Vincent van Gogh",
     mood: "Impasto skies, starlit rivers",
     musicNote: "Swirling warm piano arpeggios and luminous night-sky strings echoing starlight over the Rhône.",
+    image: "./images/vangogh-starry-nocturne.jpg",
     youtubeUrl: "",
     note: "Swirling impasto night sky and tranquil river reflections inspired by Vincent van Gogh.",
     story:

@@ -358,8 +358,21 @@ body.modal-open {
 }
 
 .card-frame-wrap.has-youtube,
-.card-frame-wrap.has-youtube .canvas-mat {
+.card-frame-wrap.has-youtube .canvas-mat,
+.card-frame-link {
   cursor: pointer;
+}
+
+.card-frame-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.card-frame-link:focus-visible {
+  outline: 2px solid var(--spotlight-gold);
+  outline-offset: 4px;
 }
 
 .card-frame-wrap.has-youtube:focus-visible {
@@ -475,7 +488,8 @@ body.modal-open {
 }
 
 .card-frame-wrap.has-youtube:hover .frame-play-badge,
-.card-frame-wrap.has-youtube:focus-visible .frame-play-badge {
+.card-frame-wrap.has-youtube:focus-visible .frame-play-badge,
+.card-frame-link:focus-visible .frame-play-badge {
   opacity: 1;
   transform: translateY(0);
 }

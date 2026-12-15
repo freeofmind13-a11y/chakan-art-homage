@@ -952,7 +952,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (item && (item.school === "eastern" || item.school === "western")) {
       return item.school;
     }
-    const key = String(artistName || "").toLowerCase();
+    const raw = String(artistName || "").trim();
+    if (!raw || raw.toLowerCase() === "all") return null;
+
+    const key = raw.toLowerCase();
     const easternKeywords = [
       "kim hong",
       "shin yun",
@@ -966,13 +969,52 @@ document.addEventListener("DOMContentLoaded", () => {
       "qi baishi",
       "bada shanren"
     ];
-    return easternKeywords.some((kw) => key.includes(kw)) ? "eastern" : "western";
+    if (
+      easternKeywords.some((kw) => key.includes(kw)) ||
+      /정선|안견|김정희|신윤복|김홍도|이인상|심사정|범관|동양|조선/.test(raw)
+    ) {
+      return "eastern";
+    }
+    return "western";
+  }
+
+  /**
+   * Assign progressive tonal steps (--tone: 0 -> 0.85) per art school
+   * (capped at 0.85 so the lightest chip keeps crisp text contrast).
+   */
+  function applySchoolToneGradient(buttons, getSchool) {
+    const groups = {
+      western: [],
+      eastern: []
+    };
+
+    buttons.forEach((btn) => {
+      const school = getSchool(btn);
+      if (school === "western" || school === "eastern") {
+        btn.dataset.school = school;
+        groups[school].push(btn);
+      } else {
+        btn.removeAttribute("data-school");
+        btn.removeAttribute("data-school-order");
+        btn.style.removeProperty("--tone");
+      }
+    });
+
+    Object.entries(groups).forEach(([school, groupButtons]) => {
+      const total = groupButtons.length;
+      groupButtons.forEach((btn, idx) => {
+        const ratio = total <= 1 ? 0 : (idx / (total - 1)) * 0.85;
+        btn.style.setProperty("--tone", ratio.toFixed(3));
+        btn.dataset.schoolOrder = String(idx + 1);
+        btn.dataset.school = school;
+      });
+    });
   }
 
   // ------------------------------------------------------------------------
   // 4. SYNC ARTIST FILTER BUTTONS & UPDATE COUNTS FROM js/data.js
   // Groups Western (amber/gold gradient) and Eastern (celadon/jade gradient)
-  // artist buttons cleanly and assigns smooth --tone steps (0 -> 1) per school.
+  // artist buttons cleanly and applies --tone steps (0 -> 0.85) per school.
   // ------------------------------------------------------------------------
   function syncArtistFilters() {
     const existingArtists = new Set(
@@ -989,22 +1031,18 @@ document.addEventListener("DOMContentLoaded", () => {
       const school = getArtistSchool(item.artist, item);
       if (school === "eastern") {
         easternArtists.push(item.artist);
-      } else {
+      } else if (school === "western") {
         westernArtists.push(item.artist);
       }
     });
 
     function appendSchoolButtons(artistList, school) {
-      const total = artistList.length;
-      artistList.forEach((artistName, index) => {
-        const tone = total > 1 ? index / (total - 1) : 0;
-
+      artistList.forEach((artistName) => {
         const newButton = document.createElement("button");
         newButton.type = "button";
         newButton.className = "filter-btn";
         newButton.dataset.artist = artistName;
         newButton.dataset.school = school;
-        newButton.style.setProperty("--tone", tone.toFixed(3));
         newButton.setAttribute("aria-pressed", "false");
 
         const nameSpan = document.createElement("span");
@@ -1023,6 +1061,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     appendSchoolButtons(westernArtists, "western");
     appendSchoolButtons(easternArtists, "eastern");
+
+    applySchoolToneGradient(filterButtons, (btn) => {
+      const explicit = (btn.dataset.school || btn.dataset.category || "").toLowerCase();
+      if (explicit.includes("western") || explicit.includes("서양")) return "western";
+      if (explicit.includes("eastern") || explicit.includes("동양") || explicit.includes("조선")) {
+        return "eastern";
+      }
+      return getArtistSchool(btn.dataset.artist || "");
+    });
   }
 
   function updateFilterCounts() {

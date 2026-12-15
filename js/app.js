@@ -937,14 +937,14 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Handle clicks / keyboard activation specifically on a card's framed artwork:
-  // open valid youtubeUrl directly in a new tab; fall back to detail modal only when missing.
+  // Always stay inside the gallery site by opening the existing detail modal
+  // (auto-starting the in-frame YouTube player when available over http/https).
   function handleCardFrameActivate(item, triggerEl, fallbackCardEl) {
-    if (!isValidYouTubeUrl(item.youtubeUrl)) {
-      openModal(item, fallbackCardEl || triggerEl);
-      return;
-    }
-
-    openYouTubeInNewTab(item.youtubeUrl);
+    const videoId = extractYouTubeVideoId(item.youtubeUrl);
+    const shouldPlayInModal = Boolean(videoId && canUseYouTubeEmbed());
+    openModal(item, triggerEl || fallbackCardEl, {
+      autoplayVideo: shouldPlayInModal
+    });
   }
 
   // ------------------------------------------------------------------------
@@ -1048,24 +1048,20 @@ document.addEventListener("DOMContentLoaded", () => {
       card.className = "art-card";
 
       // Top framed canvas preview:
-      // - When youtubeUrl is valid, .card-frame-wrap itself is a native <a target="_blank">
-      //   so clicking anywhere on .card-frame-wrap / .canvas-mat / .card-artwork-stage / img
-      //   opens YouTube in a new tab with zero nested-button conflicts or popup blocking.
-      // - When youtubeUrl is missing/empty, .card-frame-wrap opens the detail modal safely.
+      // Always stays inside the site—clicking .card-frame-wrap opens the existing
+      // detail modal (starting in-frame video playback when a YouTube video ID is available).
       const hasValidYoutubeUrl = isValidYouTubeUrl(item.youtubeUrl);
       const youtubeWatchUrl = hasValidYoutubeUrl
         ? getYouTubeWatchUrl(item.youtubeUrl)
         : "";
 
-      const frameWrap =
-        hasValidYoutubeUrl && youtubeWatchUrl
-          ? document.createElement("a")
-          : document.createElement("div");
-
+      const frameWrap = document.createElement("div");
       frameWrap.className =
         hasValidYoutubeUrl && youtubeWatchUrl
           ? "card-frame-wrap has-youtube"
           : "card-frame-wrap";
+      frameWrap.tabIndex = 0;
+      frameWrap.setAttribute("role", "button");
 
       const canvasMat = document.createElement("div");
       canvasMat.className = "canvas-mat";
@@ -1079,14 +1075,11 @@ document.addEventListener("DOMContentLoaded", () => {
       artStage.appendChild(mediaSlot);
 
       if (hasValidYoutubeUrl && youtubeWatchUrl) {
-        frameWrap.href = youtubeWatchUrl;
-        frameWrap.target = "_blank";
-        frameWrap.rel = "noopener noreferrer";
         frameWrap.dataset.youtubeUrl = youtubeWatchUrl;
-        frameWrap.title = "Open homage video on YouTube (new tab)";
+        frameWrap.title = "Open study & play video in gallery modal";
         frameWrap.setAttribute(
           "aria-label",
-          `Watch ${item.title} homage session on YouTube (opens in a new tab)`
+          `Open ${item.title} study modal and play homage video`
         );
 
         const playBadge = document.createElement("span");
@@ -1096,44 +1089,28 @@ document.addEventListener("DOMContentLoaded", () => {
           <svg viewBox="0 0 24 24" focusable="false">
             <path fill="currentColor" d="M8.5 5.6v12.8L18.8 12 8.5 5.6Z" />
           </svg>
-          <span>Watch on YouTube</span>
+          <span>Play in Gallery</span>
         `;
         artStage.appendChild(playBadge);
-
-        // Stop propagation so parent handlers never intercept the frame link click
-        frameWrap.addEventListener("click", (event) => {
-          event.stopPropagation();
-          pauseGalleryBgmIfPlaying();
-          console.info(`[Gallery Card] Opening YouTube in new tab: ${youtubeWatchUrl}`);
-        });
-
-        // Support Spacebar in addition to native Enter on focused anchor elements
-        frameWrap.addEventListener("keydown", (event) => {
-          if (event.key === " ") {
-            event.preventDefault();
-            event.stopPropagation();
-            openYouTubeInNewTab(item.youtubeUrl);
-          }
-        });
       } else {
-        frameWrap.tabIndex = 0;
-        frameWrap.setAttribute("role", "button");
+        frameWrap.title = "Inspect study details";
         frameWrap.setAttribute(
           "aria-label",
           `Inspect ${item.title} by ${item.artist}`
         );
-        frameWrap.addEventListener("click", (event) => {
-          event.stopPropagation();
-          openModal(item, frameWrap);
-        });
-        frameWrap.addEventListener("keydown", (event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            event.stopPropagation();
-            openModal(item, frameWrap);
-          }
-        });
       }
+
+      frameWrap.addEventListener("click", (event) => {
+        event.stopPropagation();
+        handleCardFrameActivate(item, frameWrap, card);
+      });
+      frameWrap.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          event.stopPropagation();
+          handleCardFrameActivate(item, frameWrap, card);
+        }
+      });
 
       canvasMat.appendChild(artStage);
       frameWrap.appendChild(canvasMat);
@@ -1213,10 +1190,10 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     const youtubeFrameCount = galleryGrid.querySelectorAll(
-      "a.card-frame-wrap.has-youtube"
+      ".card-frame-wrap.has-youtube"
     ).length;
     console.info(
-      `[Gallery] Rendered ${visibleItems.length} cards (${youtubeFrameCount} with direct YouTube frame links).`
+      `[Gallery] Rendered ${visibleItems.length} cards (${youtubeFrameCount} with in-modal YouTube playback).`
     );
   }
 

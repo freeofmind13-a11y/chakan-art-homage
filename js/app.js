@@ -947,38 +947,82 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Classify each artist as "eastern" (East Asian / Joseon ink & court) or "western"
+  function getArtistSchool(artistName, item) {
+    if (item && (item.school === "eastern" || item.school === "western")) {
+      return item.school;
+    }
+    const key = String(artistName || "").toLowerCase();
+    const easternKeywords = [
+      "kim hong",
+      "shin yun",
+      "jeong seon",
+      "an gyeon",
+      "joseon",
+      "fan kuan",
+      "guo xi",
+      "hokusai",
+      "hiroshige",
+      "qi baishi",
+      "bada shanren"
+    ];
+    return easternKeywords.some((kw) => key.includes(kw)) ? "eastern" : "western";
+  }
+
   // ------------------------------------------------------------------------
   // 4. SYNC ARTIST FILTER BUTTONS & UPDATE COUNTS FROM js/data.js
-  // Automatically adds a button if js/data.js introduces a brand-new artist,
-  // and updates every button's count badge from HOMAGE_ITEMS.
+  // Groups Western (amber/gold gradient) and Eastern (celadon/jade gradient)
+  // artist buttons cleanly and assigns smooth --tone steps (0 -> 1) per school.
   // ------------------------------------------------------------------------
   function syncArtistFilters() {
     const existingArtists = new Set(
       filterButtons.map((button) => button.dataset.artist)
     );
 
+    const westernArtists = [];
+    const easternArtists = [];
+
     archiveItems.forEach((item) => {
       if (!item.artist || existingArtists.has(item.artist)) return;
-
-      const newButton = document.createElement("button");
-      newButton.type = "button";
-      newButton.className = "filter-btn";
-      newButton.dataset.artist = item.artist;
-      newButton.setAttribute("aria-pressed", "false");
-
-      const nameSpan = document.createElement("span");
-      nameSpan.textContent = item.artist;
-
-      const countSpan = document.createElement("span");
-      countSpan.className = "filter-count";
-      countSpan.dataset.countFor = item.artist;
-      countSpan.textContent = "0";
-
-      newButton.append(nameSpan, countSpan);
-      filterBar.appendChild(newButton);
-      filterButtons.push(newButton);
       existingArtists.add(item.artist);
+
+      const school = getArtistSchool(item.artist, item);
+      if (school === "eastern") {
+        easternArtists.push(item.artist);
+      } else {
+        westernArtists.push(item.artist);
+      }
     });
+
+    function appendSchoolButtons(artistList, school) {
+      const total = artistList.length;
+      artistList.forEach((artistName, index) => {
+        const tone = total > 1 ? index / (total - 1) : 0;
+
+        const newButton = document.createElement("button");
+        newButton.type = "button";
+        newButton.className = "filter-btn";
+        newButton.dataset.artist = artistName;
+        newButton.dataset.school = school;
+        newButton.style.setProperty("--tone", tone.toFixed(3));
+        newButton.setAttribute("aria-pressed", "false");
+
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = artistName;
+
+        const countSpan = document.createElement("span");
+        countSpan.className = "filter-count";
+        countSpan.dataset.countFor = artistName;
+        countSpan.textContent = "0";
+
+        newButton.append(nameSpan, countSpan);
+        filterBar.appendChild(newButton);
+        filterButtons.push(newButton);
+      });
+    }
+
+    appendSchoolButtons(westernArtists, "western");
+    appendSchoolButtons(easternArtists, "eastern");
   }
 
   function updateFilterCounts() {

@@ -1049,8 +1049,15 @@ document.addEventListener("DOMContentLoaded", () => {
       card.setAttribute("role", "button");
       card.setAttribute("aria-label", `Inspect ${item.title} by ${item.artist}`);
 
-      // Top framed canvas preview (clickable to play / open YouTube when available)
+      // Top framed canvas preview:
+      // Wrap .canvas-mat -> .card-artwork-stage in a native <a target="_blank"> link
+      // using the same youtubeUrl validation/URL logic as the detail modal, so clicking
+      // .card-frame-wrap / .canvas-mat / .card-artwork-stage reliably opens YouTube in a new tab.
       const hasValidYoutubeUrl = isValidYouTubeUrl(item.youtubeUrl);
+      const youtubeWatchUrl = hasValidYoutubeUrl
+        ? getYouTubeWatchUrl(item.youtubeUrl)
+        : "";
+
       const frameWrap = document.createElement("div");
       frameWrap.className = hasValidYoutubeUrl
         ? "card-frame-wrap has-youtube"
@@ -1067,15 +1074,9 @@ document.addEventListener("DOMContentLoaded", () => {
       renderArtworkIntoStage(mediaSlot, item, "card");
       artStage.appendChild(mediaSlot);
 
-      if (hasValidYoutubeUrl) {
-        frameWrap.tabIndex = 0;
-        frameWrap.setAttribute("role", "button");
-        frameWrap.setAttribute(
-          "aria-label",
-          `Open ${item.title} on YouTube in a new tab`
-        );
-        frameWrap.title = "Open homage video on YouTube (new tab)";
+      canvasMat.appendChild(artStage);
 
+      if (hasValidYoutubeUrl && youtubeWatchUrl) {
         const playBadge = document.createElement("span");
         playBadge.className = "frame-play-badge";
         playBadge.setAttribute("aria-hidden", "true");
@@ -1087,21 +1088,48 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
         artStage.appendChild(playBadge);
 
-        frameWrap.addEventListener("click", (event) => {
+        const frameLink = document.createElement("a");
+        frameLink.className = "card-frame-link";
+        frameLink.href = youtubeWatchUrl;
+        frameLink.target = "_blank";
+        frameLink.rel = "noopener noreferrer";
+        frameLink.title = "Open homage video on YouTube (new tab)";
+        frameLink.setAttribute(
+          "aria-label",
+          `Watch ${item.title} homage session on YouTube (opens in a new tab)`
+        );
+        frameLink.appendChild(canvasMat);
+
+        // Stop propagation so clicking the framed artwork opens YouTube directly
+        // without also triggering the card's detail modal.
+        frameLink.addEventListener("click", (event) => {
           event.stopPropagation();
-          handleCardFrameActivate(item, frameWrap, card);
+          pauseGalleryBgmIfPlaying();
         });
-        frameWrap.addEventListener("keydown", (event) => {
+        frameLink.addEventListener("keydown", (event) => {
           if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
             event.stopPropagation();
-            handleCardFrameActivate(item, frameWrap, card);
+            if (event.key === " ") {
+              event.preventDefault();
+              openYouTubeInNewTab(item.youtubeUrl);
+            } else {
+              pauseGalleryBgmIfPlaying();
+            }
           }
         });
-      }
 
-      canvasMat.appendChild(artStage);
-      frameWrap.appendChild(canvasMat);
+        // Clicking the padding area of .card-frame-wrap around the mat also opens YouTube
+        frameWrap.addEventListener("click", (event) => {
+          event.stopPropagation();
+          if (event.target === frameWrap) {
+            openYouTubeInNewTab(item.youtubeUrl);
+          }
+        });
+
+        frameWrap.appendChild(frameLink);
+      } else {
+        frameWrap.appendChild(canvasMat);
+      }
 
       // Bottom museum placard with artist, title, mood, and note preview
       const placard = document.createElement("div");
@@ -1156,9 +1184,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
       card.append(frameWrap, placard);
 
-      // Open the detail modal when clicked or activated via keyboard
-      card.addEventListener("click", () => openModal(item, card));
+      // Open the detail modal when clicking the placard or a card without a YouTube link
+      card.addEventListener("click", (event) => {
+        if (event.target.closest(".card-frame-link")) return;
+        openModal(item, card);
+      });
       card.addEventListener("keydown", (event) => {
+        if (event.target.closest(".card-frame-link")) return;
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
           openModal(item, card);

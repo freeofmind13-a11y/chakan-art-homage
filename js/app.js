@@ -1231,7 +1231,7 @@ document.addEventListener("DOMContentLoaded", () => {
       artistRow.append(artistEl, idEl);
 
       const titleEl = document.createElement("h2");
-      titleEl.className = "card-title";
+      titleEl.className = "card-title title-3d";
       titleEl.textContent = item.title;
 
       const moodEl = document.createElement("p");
@@ -1257,7 +1257,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const trimmedNote = typeof item.note === "string" ? item.note.trim() : "";
       if (trimmedNote) {
         const noteEl = document.createElement("p");
-        noteEl.className = "card-note-preview";
+        noteEl.className = "card-note-preview text-3d-soft";
         noteEl.textContent = trimmedNote;
         placard.append(artistRow, titleEl, moodEl, noteEl, footerCue);
       } else {
@@ -1448,7 +1448,7 @@ document.addEventListener("DOMContentLoaded", () => {
             typeof work.description === "string" ? work.description.trim() : "";
           if (trimmedDesc) {
             const descEl = document.createElement("p");
-            descEl.className = "modal-work-desc";
+            descEl.className = "modal-work-desc text-3d-soft";
             descEl.textContent = trimmedDesc;
             listItem.appendChild(descEl);
           }

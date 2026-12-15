@@ -24,7 +24,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalDialog = detailModal ? detailModal.querySelector(".modal-dialog") : null;
   const modalCloseBtn = document.getElementById("modalCloseBtn");
   const modalDoneBtn = document.getElementById("modalDoneBtn");
+  const modalFrame = document.getElementById("modalFrame");
   const modalArtwork = document.getElementById("modalArtwork");
+  const modalPlayerBar = document.getElementById("modalPlayerBar");
+  const modalPlayerToggle = document.getElementById("modalPlayerToggle");
+  const modalPlayerFallback = document.getElementById("modalPlayerFallback");
   const modalPalette = document.getElementById("modalPalette");
   const modalArtist = document.getElementById("modalArtist");
   const modalTitle = document.getElementById("modalTitle");
@@ -185,6 +189,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // Keep track of which artist filter is selected and which card opened the modal.
   let activeArtist = "All";
   let lastFocusedElement = null;
+  let activeModalItem = null;
+  let isModalVideoActive = false;
 
   // Fallback palette used if an item does not match a predefined painter theme.
   const DEFAULT_PALETTE = ["#20232b", "#4e4138", "#b38756", "#e4cca0"];
@@ -858,6 +864,93 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Extract the 11-character YouTube video ID from watch?v=, youtu.be/, shorts/, embed/, or live/ URLs
+  function extractYouTubeVideoId(url) {
+    if (!isValidYouTubeUrl(url)) return "";
+    const trimmed = url.trim();
+
+    try {
+      const parsed = new URL(trimmed);
+      const host = parsed.hostname.replace(/^www\./i, "").toLowerCase();
+      let candidate = "";
+
+      if (host === "youtu.be") {
+        candidate = parsed.pathname.split("/").filter(Boolean)[0] || "";
+      } else if (
+        host === "youtube.com" ||
+        host === "m.youtube.com" ||
+        host === "music.youtube.com" ||
+        host === "youtube-nocookie.com"
+      ) {
+        if (parsed.pathname === "/watch") {
+          candidate = parsed.searchParams.get("v") || "";
+        } else {
+          const segments = parsed.pathname.split("/").filter(Boolean);
+          const prefix = (segments[0] || "").toLowerCase();
+          if (["embed", "shorts", "live", "v"].includes(prefix) && segments[1]) {
+            candidate = segments[1];
+          }
+        }
+      }
+
+      return /^[a-zA-Z0-9_-]{11}$/.test(candidate) ? candidate : "";
+    } catch {
+      return "";
+    }
+  }
+
+  // Build a clean watch URL for opening YouTube directly in a new tab
+  function getYouTubeWatchUrl(url) {
+    const videoId = extractYouTubeVideoId(url);
+    if (videoId) {
+      return `https://www.youtube.com/watch?v=${videoId}`;
+    }
+    return isValidYouTubeUrl(url) ? url.trim() : "";
+  }
+
+  // Build a privacy-enhanced embed URL for in-modal playback
+  function getYouTubeEmbedUrl(videoId) {
+    if (!videoId) return "";
+    return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0&modestbranding=1`;
+  }
+
+  // YouTube iframes require an http(s) origin; over file:/// they fail with Error 153
+  function canUseYouTubeEmbed() {
+    return window.location.protocol === "http:" || window.location.protocol === "https:";
+  }
+
+  // Pause background gallery BGM cleanly when a YouTube session starts
+  function pauseGalleryBgmIfPlaying() {
+    if (galleryAudio && !galleryAudio.paused) {
+      galleryAudio.pause();
+    }
+  }
+
+  // Open a YouTube watch URL safely in a new tab
+  function openYouTubeInNewTab(url) {
+    const watchUrl = getYouTubeWatchUrl(url);
+    if (!watchUrl) return false;
+    pauseGalleryBgmIfPlaying();
+    window.open(watchUrl, "_blank", "noopener,noreferrer");
+    return true;
+  }
+
+  // Handle clicks / keyboard activation specifically on a card's framed artwork
+  function handleCardFrameActivate(item, triggerEl, fallbackCardEl) {
+    if (!isValidYouTubeUrl(item.youtubeUrl)) {
+      openModal(item, fallbackCardEl || triggerEl);
+      return;
+    }
+
+    const videoId = extractYouTubeVideoId(item.youtubeUrl);
+    if (videoId && canUseYouTubeEmbed()) {
+      openModal(item, triggerEl, { autoplayVideo: true });
+      return;
+    }
+
+    openYouTubeInNewTab(item.youtubeUrl);
+  }
+
   // ------------------------------------------------------------------------
   // 4. SYNC ARTIST FILTER BUTTONS & UPDATE COUNTS FROM js/data.js
   // Automatically adds a button if js/data.js introduces a brand-new artist,
@@ -961,16 +1054,56 @@ document.addEventListener("DOMContentLoaded", () => {
       card.setAttribute("role", "button");
       card.setAttribute("aria-label", `Inspect ${item.title} by ${item.artist}`);
 
-      // Top framed canvas preview
+      // Top framed canvas preview (clickable to play / open YouTube when available)
+      const hasValidYoutubeUrl = isValidYouTubeUrl(item.youtubeUrl);
       const frameWrap = document.createElement("div");
-      frameWrap.className = "card-frame-wrap";
+      frameWrap.className = hasValidYoutubeUrl
+        ? "card-frame-wrap has-youtube"
+        : "card-frame-wrap";
 
       const canvasMat = document.createElement("div");
       canvasMat.className = "canvas-mat";
 
       const artStage = document.createElement("div");
       artStage.className = "card-artwork-stage";
-      renderArtworkIntoStage(artStage, item, "card");
+
+      const mediaSlot = document.createElement("div");
+      mediaSlot.className = "artwork-media-slot";
+      renderArtworkIntoStage(mediaSlot, item, "card");
+      artStage.appendChild(mediaSlot);
+
+      if (hasValidYoutubeUrl) {
+        frameWrap.tabIndex = 0;
+        frameWrap.setAttribute("role", "button");
+        frameWrap.setAttribute(
+          "aria-label",
+          `Play ${item.title} on YouTube`
+        );
+        frameWrap.title = "Play homage video on YouTube";
+
+        const playBadge = document.createElement("span");
+        playBadge.className = "frame-play-badge";
+        playBadge.setAttribute("aria-hidden", "true");
+        playBadge.innerHTML = `
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path fill="currentColor" d="M8.5 5.6v12.8L18.8 12 8.5 5.6Z" />
+          </svg>
+          <span>Play Video</span>
+        `;
+        artStage.appendChild(playBadge);
+
+        frameWrap.addEventListener("click", (event) => {
+          event.stopPropagation();
+          handleCardFrameActivate(item, frameWrap, card);
+        });
+        frameWrap.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            event.stopPropagation();
+            handleCardFrameActivate(item, frameWrap, card);
+          }
+        });
+      }
 
       canvasMat.appendChild(artStage);
       frameWrap.appendChild(canvasMat);
@@ -1003,7 +1136,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const footerCue = document.createElement("div");
       footerCue.className = "card-footer-cue";
 
-      const hasValidYoutubeUrl = isValidYouTubeUrl(item.youtubeUrl);
       const cueText = document.createElement("span");
       cueText.textContent = hasValidYoutubeUrl
         ? "Inspect Study & YouTube Link"
@@ -1066,14 +1198,69 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // ------------------------------------------------------------------------
-  // 7. OPEN & CLOSE THE DETAIL MODAL
+  // 7. OPEN & CLOSE THE DETAIL MODAL (with in-frame YouTube playback support)
   // ------------------------------------------------------------------------
-  function openModal(item, triggerElement) {
+  function setModalMediaMode(item, showVideo) {
+    if (!item || !modalArtwork) return;
+
+    const videoId = extractYouTubeVideoId(item.youtubeUrl);
+    const watchUrl = getYouTubeWatchUrl(item.youtubeUrl);
+    const canEmbed = Boolean(videoId && canUseYouTubeEmbed());
+    const shouldPlayVideo = Boolean(showVideo && canEmbed);
+
+    isModalVideoActive = shouldPlayVideo;
+    modalArtwork.classList.toggle("is-video-mode", shouldPlayVideo);
+
+    if (shouldPlayVideo) {
+      pauseGalleryBgmIfPlaying();
+      const iframe = document.createElement("iframe");
+      iframe.className = "modal-youtube-iframe";
+      iframe.src = getYouTubeEmbedUrl(videoId);
+      iframe.title = `${item.title} — YouTube video player`;
+      iframe.allow =
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.allowFullscreen = true;
+
+      modalArtwork.innerHTML = "";
+      modalArtwork.appendChild(iframe);
+    } else {
+      renderArtworkIntoStage(modalArtwork, item, "modal");
+    }
+
+    if (modalFrame) {
+      modalFrame.classList.toggle("is-clickable-video", Boolean(watchUrl && !shouldPlayVideo));
+      if (watchUrl && !shouldPlayVideo) {
+        modalFrame.title = canEmbed
+          ? "Click to play homage video in frame"
+          : "Click to open homage video on YouTube";
+      } else {
+        modalFrame.removeAttribute("title");
+      }
+    }
+
+    if (modalPlayerBar && modalPlayerToggle && modalPlayerFallback) {
+      if (canEmbed) {
+        modalPlayerBar.hidden = false;
+        modalPlayerToggle.textContent = shouldPlayVideo
+          ? "View Framed Artwork"
+          : "▶ Play Video in Frame";
+        modalPlayerFallback.href = watchUrl;
+        modalPlayerFallback.hidden = !shouldPlayVideo;
+      } else {
+        modalPlayerBar.hidden = true;
+        modalPlayerFallback.hidden = true;
+      }
+    }
+  }
+
+  function openModal(item, triggerElement, options = {}) {
     // Remember which card was focused so we can restore focus on close
     lastFocusedElement = triggerElement || document.activeElement;
+    activeModalItem = item;
 
     // Populate modal fields from the clicked homage item
-    renderArtworkIntoStage(modalArtwork, item, "modal");
+    setModalMediaMode(item, Boolean(options.autoplayVideo));
     modalArtist.textContent = `${item.artist} · Archive ID: ${item.id}`;
     modalTitle.textContent = item.title;
     modalMood.textContent = item.mood;
@@ -1163,7 +1350,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Configure the YouTube button safely using isValidYouTubeUrl():
     // enable target="_blank" for valid http(s) URLs, or disable broken navigation otherwise.
     if (isValidYouTubeUrl(item.youtubeUrl)) {
-      modalYoutubeLink.href = item.youtubeUrl.trim();
+      modalYoutubeLink.href = getYouTubeWatchUrl(item.youtubeUrl);
       modalYoutubeLink.target = "_blank";
       modalYoutubeLink.rel = "noopener noreferrer";
       modalYoutubeLink.classList.remove("is-disabled");
@@ -1239,6 +1426,17 @@ document.addEventListener("DOMContentLoaded", () => {
   function closeModal() {
     if (!detailModal.classList.contains("is-open")) return;
 
+    // Stop any embedded YouTube playback immediately on close
+    if (isModalVideoActive && modalArtwork) {
+      modalArtwork.innerHTML = "";
+      modalArtwork.classList.remove("is-video-mode");
+    }
+    isModalVideoActive = false;
+    activeModalItem = null;
+    if (modalPlayerBar) {
+      modalPlayerBar.hidden = true;
+    }
+
     detailModal.classList.remove("is-open");
     detailModal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("modal-open");
@@ -1249,7 +1447,40 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  // Prevent broken navigation if a visitor clicks a disabled/placeholder YouTube button
+  // Allow switching between framed artwork and embedded YouTube player inside the modal
+  if (modalPlayerToggle) {
+    modalPlayerToggle.addEventListener("click", () => {
+      if (!activeModalItem) return;
+      setModalMediaMode(activeModalItem, !isModalVideoActive);
+    });
+  }
+
+  // When opening the video directly on YouTube, stop the in-modal player so audio never doubles
+  if (modalPlayerFallback) {
+    modalPlayerFallback.addEventListener("click", () => {
+      pauseGalleryBgmIfPlaying();
+      if (activeModalItem && isModalVideoActive) {
+        setModalMediaMode(activeModalItem, false);
+      }
+    });
+  }
+
+  // Clicking the framed artwork inside the modal also plays or opens the YouTube video
+  if (modalFrame) {
+    modalFrame.addEventListener("click", () => {
+      if (!activeModalItem || isModalVideoActive) return;
+      if (!isValidYouTubeUrl(activeModalItem.youtubeUrl)) return;
+
+      const videoId = extractYouTubeVideoId(activeModalItem.youtubeUrl);
+      if (videoId && canUseYouTubeEmbed()) {
+        setModalMediaMode(activeModalItem, true);
+      } else {
+        openYouTubeInNewTab(activeModalItem.youtubeUrl);
+      }
+    });
+  }
+
+  // Pause gallery BGM if user clicks external YouTube link from the modal
   modalYoutubeLink.addEventListener("click", (event) => {
     const isDisabled = modalYoutubeLink.getAttribute("aria-disabled") === "true";
     const currentHref = modalYoutubeLink.getAttribute("href") || "";
@@ -1260,6 +1491,11 @@ document.addEventListener("DOMContentLoaded", () => {
           "YouTube link coming soon. Add a valid https:// YouTube URL in js/data.js to enable playback.";
         modalLinkNotice.hidden = false;
       }
+      return;
+    }
+    pauseGalleryBgmIfPlaying();
+    if (activeModalItem && isModalVideoActive) {
+      setModalMediaMode(activeModalItem, false);
     }
   });
 

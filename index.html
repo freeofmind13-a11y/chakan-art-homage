@@ -154,12 +154,28 @@
       </button>
 
       <div class="modal-body">
-        <!-- Left column: Large framed artwork preview -->
+        <!-- Left column: Large framed artwork preview / embedded YouTube player -->
         <div class="modal-artwork-column">
-          <div class="modal-frame">
+          <div class="modal-frame" id="modalFrame">
             <div class="canvas-mat">
               <div class="modal-artwork-stage" id="modalArtwork"></div>
             </div>
+          </div>
+          <!-- Player mode bar: switch between framed artwork & embedded YouTube playback -->
+          <div class="modal-player-bar" id="modalPlayerBar" hidden>
+            <button type="button" class="modal-player-toggle" id="modalPlayerToggle">
+              Play Video in Frame
+            </button>
+            <a
+              href="#"
+              class="modal-player-fallback"
+              id="modalPlayerFallback"
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden
+            >
+              Open on YouTube ↗
+            </a>
           </div>
           <!-- Color swatches pulled from the artwork palette -->
           <div class="modal-palette" id="modalPalette" aria-label="Study color palette"></div>

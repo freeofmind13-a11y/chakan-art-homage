@@ -335,7 +335,7 @@ body.modal-open {
 
 .art-card:hover,
 .art-card:focus-visible {
-  transform: translateY(-6px);
+  transform: translateY(-4px);
   background: var(--bg-card-hover);
   border-color: var(--brass-border-strong);
   box-shadow:
@@ -356,6 +356,9 @@ body.modal-open {
   text-decoration: none;
   padding: 24px 22px 16px;
   cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
   background: radial-gradient(
     ellipse at 50% 0%,
     rgba(235, 206, 160, 0.08),
@@ -368,6 +371,7 @@ body.modal-open {
 .card-frame-wrap img,
 .card-frame-wrap svg {
   cursor: pointer;
+  -webkit-user-drag: none;
 }
 
 .card-frame-wrap:focus-visible {
@@ -400,7 +404,7 @@ body.modal-open {
 
 .art-card:hover .canvas-mat,
 .art-card:focus-visible .canvas-mat {
-  transform: translateY(-4px);
+  transform: translateY(-2px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
     inset 0 -2px 3px rgba(96, 78, 54, 0.34),

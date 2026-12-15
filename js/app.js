@@ -935,16 +935,11 @@ document.addEventListener("DOMContentLoaded", () => {
     return true;
   }
 
-  // Handle clicks / keyboard activation specifically on a card's framed artwork
+  // Handle clicks / keyboard activation specifically on a card's framed artwork:
+  // open valid youtubeUrl directly in a new tab; fall back to detail modal only when missing.
   function handleCardFrameActivate(item, triggerEl, fallbackCardEl) {
     if (!isValidYouTubeUrl(item.youtubeUrl)) {
       openModal(item, fallbackCardEl || triggerEl);
-      return;
-    }
-
-    const videoId = extractYouTubeVideoId(item.youtubeUrl);
-    if (videoId && canUseYouTubeEmbed()) {
-      openModal(item, triggerEl, { autoplayVideo: true });
       return;
     }
 
@@ -1077,9 +1072,9 @@ document.addEventListener("DOMContentLoaded", () => {
         frameWrap.setAttribute("role", "button");
         frameWrap.setAttribute(
           "aria-label",
-          `Play ${item.title} on YouTube`
+          `Open ${item.title} on YouTube in a new tab`
         );
-        frameWrap.title = "Play homage video on YouTube";
+        frameWrap.title = "Open homage video on YouTube (new tab)";
 
         const playBadge = document.createElement("span");
         playBadge.className = "frame-play-badge";
@@ -1088,7 +1083,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <svg viewBox="0 0 24 24" focusable="false">
             <path fill="currentColor" d="M8.5 5.6v12.8L18.8 12 8.5 5.6Z" />
           </svg>
-          <span>Play Video</span>
+          <span>Watch on YouTube</span>
         `;
         artStage.appendChild(playBadge);
 

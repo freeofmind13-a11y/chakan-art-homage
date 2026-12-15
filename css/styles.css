@@ -281,6 +281,108 @@ body.modal-open {
   color: var(--accent-text);
 }
 
+/* 서양화 / 동양화 계열 필터 버튼 기본 톤 변수 */
+.filter-btn[data-school="western"] {
+  --tone: 0; /* 0 = 가장 진함, 1 = 가장 연함 */
+  --base-accent: #d9822b; /* 호박·금빛 계열 기준색 */
+  --deep-bg: #3b2109;
+  --light-bg: #8c5a2b;
+  --ink-strong: #fff6e8;
+  --ink-soft: #fffaf0;
+
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--light-bg) calc(var(--tone) * 72%), var(--deep-bg)),
+    color-mix(in srgb, var(--base-accent) calc(var(--tone) * 35%), #261404)
+  );
+  border-color: color-mix(
+    in srgb,
+    #f3c68f calc(var(--tone) * 55%),
+    var(--base-accent)
+  );
+  color: color-mix(in srgb, var(--ink-soft) calc(var(--tone) * 40%), var(--ink-strong));
+}
+
+.filter-btn[data-school="eastern"] {
+  --tone: 0; /* 0 = 가장 진함, 1 = 가장 연함 */
+  --base-accent: #3b7a8c; /* 청람·옥빛 계열 기준색 */
+  --deep-bg: #0f252e;
+  --light-bg: #366b7a;
+  --ink-strong: #eaf8fc;
+  --ink-soft: #f5fcfe;
+
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--light-bg) calc(var(--tone) * 72%), var(--deep-bg)),
+    color-mix(in srgb, var(--base-accent) calc(var(--tone) * 35%), #09161c)
+  );
+  border-color: color-mix(
+    in srgb,
+    #9fd4e0 calc(var(--tone) * 55%),
+    var(--base-accent)
+  );
+  color: color-mix(in srgb, var(--ink-soft) calc(var(--tone) * 40%), var(--ink-strong));
+}
+
+/* 연한 단계 버튼에서 글자 가독성을 높이기 위한 미세 섀도 */
+.filter-btn[data-school="western"],
+.filter-btn[data-school="eastern"] {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease,
+    filter 0.18s ease;
+}
+
+.filter-btn[data-school="western"] .filter-count,
+.filter-btn[data-school="eastern"] .filter-count {
+  background: rgba(0, 0, 0, 0.28);
+  color: rgba(255, 252, 245, 0.9);
+  text-shadow: none;
+}
+
+.filter-btn[data-school="western"]:hover,
+.filter-btn[data-school="eastern"]:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+/* 현재 선택된(active) 버튼 강조 */
+.filter-btn[data-school="western"].is-active,
+.filter-btn[data-school="western"][aria-pressed="true"],
+.filter-btn[data-school="western"].is-active:hover {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--light-bg) calc(var(--tone) * 72%), var(--deep-bg)),
+    color-mix(in srgb, var(--base-accent) calc(var(--tone) * 35%), #261404)
+  );
+  border-color: #ffd599;
+  color: #fffaf0;
+  box-shadow: 0 0 0 2px rgba(245, 176, 86, 0.35), 0 6px 16px rgba(0, 0, 0, 0.45);
+  filter: brightness(1.12);
+}
+
+.filter-btn[data-school="eastern"].is-active,
+.filter-btn[data-school="eastern"][aria-pressed="true"],
+.filter-btn[data-school="eastern"].is-active:hover {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--light-bg) calc(var(--tone) * 72%), var(--deep-bg)),
+    color-mix(in srgb, var(--base-accent) calc(var(--tone) * 35%), #09161c)
+  );
+  border-color: #bcecf7;
+  color: #f5fcfe;
+  box-shadow: 0 0 0 2px rgba(110, 200, 222, 0.35), 0 6px 16px rgba(0, 0, 0, 0.45);
+  filter: brightness(1.12);
+}
+
+.filter-btn[data-school="western"].is-active .filter-count,
+.filter-btn[data-school="eastern"].is-active .filter-count {
+  background: rgba(0, 0, 0, 0.32);
+  color: #ffffff;
+}
+
 .gallery-status {
   margin: 0;
   font-size: 0.88rem;

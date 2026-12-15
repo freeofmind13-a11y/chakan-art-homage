@@ -349,7 +349,11 @@ body.modal-open {
 
 /* Outer frame wall recess behind each framed artwork inside the card */
 .card-frame-wrap {
+  display: block;
+  color: inherit;
+  text-decoration: none;
   padding: 24px 22px 16px;
+  cursor: pointer;
   background: radial-gradient(
     ellipse at 50% 0%,
     rgba(235, 206, 160, 0.08),
@@ -357,25 +361,14 @@ body.modal-open {
   );
 }
 
-.card-frame-wrap.has-youtube,
-.card-frame-wrap.has-youtube .canvas-mat,
-.card-frame-link {
+.card-frame-wrap .canvas-mat,
+.card-frame-wrap .card-artwork-stage,
+.card-frame-wrap img,
+.card-frame-wrap svg {
   cursor: pointer;
 }
 
-.card-frame-link {
-  display: block;
-  color: inherit;
-  text-decoration: none;
-  border-radius: var(--radius-sm);
-}
-
-.card-frame-link:focus-visible {
-  outline: 2px solid var(--spotlight-gold);
-  outline-offset: 4px;
-}
-
-.card-frame-wrap.has-youtube:focus-visible {
+.card-frame-wrap:focus-visible {
   outline: 2px solid var(--spotlight-gold);
   outline-offset: -4px;
   border-radius: var(--radius-sm);
@@ -520,6 +513,13 @@ body.modal-open {
   flex-direction: column;
   flex: 1;
   padding: 16px 22px 22px;
+  cursor: pointer;
+}
+
+.card-placard:focus-visible {
+  outline: 2px solid var(--spotlight-gold);
+  outline-offset: -4px;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
 }
 
 .card-artist-row {

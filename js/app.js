@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let modalWorksList = document.getElementById("modalWorksList");
   const legacyGrowthBlock = document.getElementById("modalGrowthBlock");
   const modalYoutubeLink = document.getElementById("modalYoutubeLink");
-  const modalYoutubeLabel = modalYoutubeLink.querySelector("span");
+  const modalYoutubeLabel = modalYoutubeLink ? modalYoutubeLink.querySelector("span") : null;
   const modalLinkNotice = document.getElementById("modalLinkNotice");
 
   // Ambient background music control elements
@@ -1082,6 +1082,7 @@ document.addEventListener("DOMContentLoaded", () => {
         frameWrap.href = youtubeWatchUrl;
         frameWrap.target = "_blank";
         frameWrap.rel = "noopener noreferrer";
+        frameWrap.dataset.youtubeUrl = youtubeWatchUrl;
         frameWrap.title = "Open homage video on YouTube (new tab)";
         frameWrap.setAttribute(
           "aria-label",
@@ -1104,6 +1105,15 @@ document.addEventListener("DOMContentLoaded", () => {
           event.stopPropagation();
           pauseGalleryBgmIfPlaying();
           console.info(`[Gallery Card] Opening YouTube in new tab: ${youtubeWatchUrl}`);
+        });
+
+        // Support Spacebar in addition to native Enter on focused anchor elements
+        frameWrap.addEventListener("keydown", (event) => {
+          if (event.key === " ") {
+            event.preventDefault();
+            event.stopPropagation();
+            openYouTubeInNewTab(item.youtubeUrl);
+          }
         });
       } else {
         frameWrap.tabIndex = 0;

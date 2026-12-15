@@ -1211,6 +1211,13 @@ document.addEventListener("DOMContentLoaded", () => {
       card.append(frameWrap, placard);
       galleryGrid.appendChild(card);
     });
+
+    const youtubeFrameCount = galleryGrid.querySelectorAll(
+      "a.card-frame-wrap.has-youtube"
+    ).length;
+    console.info(
+      `[Gallery] Rendered ${visibleItems.length} cards (${youtubeFrameCount} with direct YouTube frame links).`
+    );
   }
 
   // ------------------------------------------------------------------------

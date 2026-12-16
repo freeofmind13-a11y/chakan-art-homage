@@ -1896,35 +1896,36 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ------------------------------------------------------------------------
-  // 10. CLICK LIGHT-WAVE EFFECT ON BUTTONS
-  // Spawns a warm golden ripple centered on the click point (or button center
-  // for keyboard activation) and removes it cleanly once the animation ends.
+  // 10. CLICK LIGHT-WAVE EFFECT ON BUTTONS (Instant pointerdown burst)
+  // Spawns a warm golden ripple immediately on pointerdown (plus Enter/Space
+  // for keyboard users) and cleans up cleanly once the animation finishes.
   // ------------------------------------------------------------------------
   function setupButtonLightWave() {
     const TARGET_SELECTOR =
       "button, .btn-3d, .btn-youtube, .filter-btn, .bg-mode-btn, .bg-tone-btn";
 
-    document.addEventListener("click", (event) => {
-      const targetBtn = event.target.closest(TARGET_SELECTOR);
-      if (!targetBtn) return;
-      if (targetBtn.disabled || targetBtn.getAttribute("aria-disabled") === "true") {
+    function spawnLightBurst(targetBtn, event) {
+      if (!(targetBtn instanceof HTMLElement)) return;
+      if (
+        targetBtn.disabled ||
+        targetBtn.getAttribute("aria-disabled") === "true"
+      ) {
         return;
       }
 
       const rect = targetBtn.getBoundingClientRect();
-      const hasPointerCoords = event.clientX !== 0 || event.clientY !== 0;
-      const waveX = hasPointerCoords
-        ? `${event.clientX - rect.left}px`
-        : "50%";
-      const waveY = hasPointerCoords
-        ? `${event.clientY - rect.top}px`
-        : "50%";
+      const hasPointerCoords =
+        typeof event.clientX === "number" &&
+        typeof event.clientY === "number" &&
+        (event.clientX > 0 || event.clientY > 0);
+      const x = hasPointerCoords ? event.clientX - rect.left : rect.width / 2;
+      const y = hasPointerCoords ? event.clientY - rect.top : rect.height / 2;
 
       const wave = document.createElement("span");
       wave.className = "click-light-wave";
       wave.setAttribute("aria-hidden", "true");
-      wave.style.setProperty("--wave-x", waveX);
-      wave.style.setProperty("--wave-y", waveY);
+      wave.style.setProperty("--wave-x", `${x}px`);
+      wave.style.setProperty("--wave-y", `${y}px`);
 
       targetBtn.appendChild(wave);
 
@@ -1935,6 +1936,22 @@ document.addEventListener("DOMContentLoaded", () => {
       };
       wave.addEventListener("animationend", cleanup, { once: true });
       window.setTimeout(cleanup, 650);
+    }
+
+    // Fire immediately on pointerdown for snappy game-like feedback
+    // (delegation automatically covers dynamically rendered buttons too)
+    document.addEventListener("pointerdown", (event) => {
+      const targetBtn = event.target.closest(TARGET_SELECTOR);
+      if (!targetBtn) return;
+      spawnLightBurst(targetBtn, event);
+    });
+
+    // Also trigger centered burst when activating buttons via keyboard
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      const targetBtn = event.target.closest(TARGET_SELECTOR);
+      if (!targetBtn) return;
+      spawnLightBurst(targetBtn, event);
     });
   }
 

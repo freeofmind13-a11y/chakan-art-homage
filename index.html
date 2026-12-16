@@ -17,7 +17,7 @@
   />
 
   <!-- Main stylesheet for the calm dark gallery theme -->
-  <link rel="stylesheet" href="css/styles.css?v=20261216-9" />
+  <link rel="stylesheet" href="css/styles.css?v=20261216-10" />
 </head>
 <body>
   <!-- Subtle overhead spotlight wash behind the page header -->
@@ -149,7 +149,7 @@
     aria-labelledby="modalTitle"
     aria-hidden="true"
   >
-    <div class="modal-dialog" role="document">
+    <div class="modal-dialog surface-3d" role="document">
       <!-- Close button in the top-right corner -->
       <button
         type="button"
@@ -170,7 +170,7 @@
           </div>
           <!-- Player mode bar: switch between framed artwork & embedded YouTube playback -->
           <div class="modal-player-bar" id="modalPlayerBar" hidden>
-            <button type="button" class="modal-player-toggle" id="modalPlayerToggle">
+            <button type="button" class="modal-player-toggle btn-3d" id="modalPlayerToggle">
               Play Video in Frame
             </button>
             <a
@@ -191,7 +191,7 @@
         <!-- Right column: Placard details, mood notes, and YouTube link -->
         <div class="modal-details-column">
           <p class="modal-kicker" id="modalArtist"></p>
-          <h2 class="modal-title title-3d" id="modalTitle"></h2>
+          <h2 class="modal-title title-3d heading-3d" id="modalTitle"></h2>
 
           <div class="modal-meta-block">
             <span class="meta-label">Atmosphere &amp; Mood</span>
@@ -226,7 +226,7 @@
             <a
               href="#"
               id="modalYoutubeLink"
-              class="btn-youtube"
+              class="btn-youtube btn-3d"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -239,7 +239,7 @@
               <span>Watch Homage on YouTube</span>
             </a>
 
-            <button type="button" class="btn-secondary" id="modalDoneBtn">
+            <button type="button" class="btn-secondary btn-3d" id="modalDoneBtn">
               Close Study
             </button>
           </div>
@@ -261,7 +261,7 @@
   <!-- =========================================================
        SCRIPTS: Load data first, then main application logic
        ========================================================= -->
-  <script src="js/data.js?v=20261216-9"></script>
-  <script src="js/app.js?v=20261216-9"></script>
+  <script src="js/data.js?v=20261216-10"></script>
+  <script src="js/app.js?v=20261216-10"></script>
 </body>
 </html>

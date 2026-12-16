@@ -59,6 +59,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const audioVolumeSlider = document.getElementById("audioVolumeSlider");
   const audioStatusNote = document.getElementById("audioStatusNote");
 
+  // Backdrop brightness dimmer control elements (Dark / Balanced / Bright)
+  const bgBrightnessBar = document.getElementById("bgBrightnessBar");
+  const bgModeButtons = bgBrightnessBar
+    ? Array.from(bgBrightnessBar.querySelectorAll(".bg-mode-btn"))
+    : [];
+
   // Ensure the brief Music Note block exists right below Atmosphere & Mood
   function ensureModalMusicNoteBlock() {
     if (modalMusicNoteBlock && modalMusicNote) return;
@@ -1842,10 +1848,59 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ------------------------------------------------------------------------
-  // 9. INITIALIZE GALLERY ON PAGE LOAD
+  // 9. BACKDROP BRIGHTNESS CONTROL (Dark / Balanced / Bright)
+  // Lets visitors adjust the Van Gogh background artwork visibility cleanly.
+  // ------------------------------------------------------------------------
+  function setupBackdropBrightnessControl() {
+    const STORAGE_KEY = "chakan_gallery_bg_mode";
+    const ALLOWED_MODES = new Set(["dark", "balanced", "bright"]);
+
+    function applyBackdropMode(mode, shouldPersist) {
+      const safeMode = ALLOWED_MODES.has(mode) ? mode : "balanced";
+      document.body.dataset.bgMode = safeMode;
+
+      bgModeButtons.forEach((btn) => {
+        const isSelected = btn.dataset.bgMode === safeMode;
+        btn.classList.toggle("is-active", isSelected);
+        btn.setAttribute("aria-pressed", String(isSelected));
+      });
+
+      if (shouldPersist) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, safeMode);
+        } catch {
+          // Ignore storage errors in private browsing or restricted contexts
+        }
+      }
+    }
+
+    let initialMode = "balanced";
+    try {
+      const savedMode = window.localStorage.getItem(STORAGE_KEY);
+      if (savedMode && ALLOWED_MODES.has(savedMode)) {
+        initialMode = savedMode;
+      }
+    } catch {
+      initialMode = "balanced";
+    }
+
+    applyBackdropMode(initialMode, false);
+
+    if (bgBrightnessBar) {
+      bgBrightnessBar.addEventListener("click", (event) => {
+        const button = event.target.closest(".bg-mode-btn");
+        if (!button) return;
+        applyBackdropMode(button.dataset.bgMode, true);
+      });
+    }
+  }
+
+  // ------------------------------------------------------------------------
+  // 10. INITIALIZE GALLERY ON PAGE LOAD
   // ------------------------------------------------------------------------
   syncArtistFilters();
   updateFilterCounts();
   renderGallery(activeArtist);
   setupAmbientAudioControl();
+  setupBackdropBrightnessControl();
 });

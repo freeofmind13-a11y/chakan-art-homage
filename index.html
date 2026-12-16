@@ -17,7 +17,7 @@
   />
 
   <!-- Main stylesheet for the calm dark gallery theme -->
-  <link rel="stylesheet" href="css/styles.css?v=20261216-12" />
+  <link rel="stylesheet" href="css/styles.css?v=20261216-13" />
 </head>
 <body>
   <!-- Subtle overhead spotlight wash behind the page header -->
@@ -35,65 +35,104 @@
         paired with slow-listening sessions on YouTube.
       </p>
 
-      <!-- Visible header BGM ON/OFF toggle + subtle volume/mute control (starts paused/OFF) -->
-      <div class="ambient-audio-bar" id="ambientAudioBar" aria-label="Gallery background music control">
-        <div class="ambient-audio-pill" id="ambientAudioPill">
-          <button
-            type="button"
-            class="audio-toggle-btn"
-            id="audioToggleBtn"
-            aria-pressed="false"
-            aria-label="Turn gallery background music on"
-          >
-            <span class="audio-dot" aria-hidden="true"></span>
-            <svg class="audio-icon" id="audioIconPlay" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path fill="currentColor" d="M8 5.14v13.72L19 12 8 5.14Z" />
-            </svg>
-            <svg class="audio-icon" id="audioIconPause" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden>
-              <path fill="currentColor" d="M6.5 5h4v14h-4V5Zm7 0h4v14h-4V5Z" />
-            </svg>
-            <span class="audio-toggle-label" id="audioToggleLabel">BGM · Play</span>
-            <span class="audio-state-badge" id="audioStateBadge">OFF</span>
-          </button>
+      <!-- Header controls row: BGM ON/OFF + Van Gogh backdrop brightness dimmer -->
+      <div class="header-controls-row">
+        <div class="ambient-audio-bar" id="ambientAudioBar" aria-label="Gallery background music control">
+          <div class="ambient-audio-pill" id="ambientAudioPill">
+            <button
+              type="button"
+              class="audio-toggle-btn"
+              id="audioToggleBtn"
+              aria-pressed="false"
+              aria-label="Turn gallery background music on"
+            >
+              <span class="audio-dot" aria-hidden="true"></span>
+              <svg class="audio-icon" id="audioIconPlay" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M8 5.14v13.72L19 12 8 5.14Z" />
+              </svg>
+              <svg class="audio-icon" id="audioIconPause" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden>
+                <path fill="currentColor" d="M6.5 5h4v14h-4V5Zm7 0h4v14h-4V5Z" />
+              </svg>
+              <span class="audio-toggle-label" id="audioToggleLabel">BGM · Play</span>
+              <span class="audio-state-badge" id="audioStateBadge">OFF</span>
+            </button>
 
-          <span class="audio-divider" aria-hidden="true"></span>
+            <span class="audio-divider" aria-hidden="true"></span>
 
-          <button
-            type="button"
-            class="audio-mute-btn"
-            id="audioMuteBtn"
-            aria-pressed="false"
-            aria-label="Mute gallery background music"
-            title="Mute / Unmute"
-          >
-            <svg class="audio-icon" id="audioIconVolume" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path
-                fill="currentColor"
-                d="M11 5 6 9H3v6h3l5 4V5Zm4.5 3.1a5.5 5.5 0 0 1 0 7.8l-1.2-1.2a3.8 3.8 0 0 0 0-5.4l1.2-1.2Zm2.6-2.6a9.2 9.2 0 0 1 0 13l-1.2-1.2a7.5 7.5 0 0 0 0-10.6l1.2-1.2Z"
-              />
-            </svg>
-            <svg class="audio-icon" id="audioIconMuted" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden>
-              <path
-                fill="currentColor"
-                d="M11 5 6 9H3v6h3l5 4V5Zm4.3 4.3L17.6 11.6l2.3-2.3 1.2 1.2-2.3 2.3 2.3 2.3-1.2 1.2-2.3-2.3-2.3 2.3-1.2-1.2 2.3-2.3-2.3-2.3 1.2-1.2Z"
-              />
-            </svg>
-          </button>
+            <button
+              type="button"
+              class="audio-mute-btn"
+              id="audioMuteBtn"
+              aria-pressed="false"
+              aria-label="Mute gallery background music"
+              title="Mute / Unmute"
+            >
+              <svg class="audio-icon" id="audioIconVolume" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path
+                  fill="currentColor"
+                  d="M11 5 6 9H3v6h3l5 4V5Zm4.5 3.1a5.5 5.5 0 0 1 0 7.8l-1.2-1.2a3.8 3.8 0 0 0 0-5.4l1.2-1.2Zm2.6-2.6a9.2 9.2 0 0 1 0 13l-1.2-1.2a7.5 7.5 0 0 0 0-10.6l1.2-1.2Z"
+                />
+              </svg>
+              <svg class="audio-icon" id="audioIconMuted" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden>
+                <path
+                  fill="currentColor"
+                  d="M11 5 6 9H3v6h3l5 4V5Zm4.3 4.3L17.6 11.6l2.3-2.3 1.2 1.2-2.3 2.3 2.3 2.3-1.2 1.2-2.3-2.3-2.3 2.3-1.2-1.2 2.3-2.3-2.3-2.3 1.2-1.2Z"
+                />
+              </svg>
+            </button>
 
-          <input
-            type="range"
-            id="audioVolumeSlider"
-            class="audio-volume-slider"
-            min="0"
-            max="1"
-            step="0.05"
-            value="0.3"
-            aria-label="Background music volume"
-            title="Adjust volume"
-          />
+            <input
+              type="range"
+              id="audioVolumeSlider"
+              class="audio-volume-slider"
+              min="0"
+              max="1"
+              step="0.05"
+              value="0.3"
+              aria-label="Background music volume"
+              title="Adjust volume"
+            />
+          </div>
+
+          <span class="audio-status-note" id="audioStatusNote" role="status" aria-live="polite" hidden></span>
         </div>
 
-        <span class="audio-status-note" id="audioStatusNote" role="status" aria-live="polite" hidden></span>
+        <!-- Van Gogh backdrop brightness selector: Dark / Balanced / Bright -->
+        <div
+          class="bg-brightness-pill"
+          id="bgBrightnessBar"
+          role="group"
+          aria-label="Background artwork brightness"
+        >
+          <span class="bg-brightness-label" aria-hidden="true">Backdrop</span>
+          <button
+            type="button"
+            class="bg-mode-btn"
+            data-bg-mode="dark"
+            aria-pressed="false"
+            title="Dimmed gallery backdrop"
+          >
+            Dark
+          </button>
+          <button
+            type="button"
+            class="bg-mode-btn is-active"
+            data-bg-mode="balanced"
+            aria-pressed="true"
+            title="Balanced Van Gogh backdrop"
+          >
+            Balanced
+          </button>
+          <button
+            type="button"
+            class="bg-mode-btn"
+            data-bg-mode="bright"
+            aria-pressed="false"
+            title="Brighter Van Gogh brushwork"
+          >
+            Bright
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -261,7 +300,7 @@
   <!-- =========================================================
        SCRIPTS: Load data first, then main application logic
        ========================================================= -->
-  <script src="js/data.js?v=20261216-12"></script>
-  <script src="js/app.js?v=20261216-12"></script>
+  <script src="js/data.js?v=20261216-13"></script>
+  <script src="js/app.js?v=20261216-13"></script>
 </body>
 </html>

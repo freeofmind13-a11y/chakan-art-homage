@@ -1482,9 +1482,77 @@ body.modal-open {
 }
 
 /* --------------------------------------------------------------------------
-   8. 3D TYPOGRAPHY ACCENTS (Titles & Soft Readable Body Text)
+   8. 3D SPATIAL SURFACES, TACTILE BUTTONS & TYPOGRAPHY SYSTEM
    -------------------------------------------------------------------------- */
-/* 큰 제목(바깥 카드 제목, 모달 제목 등): 3D 옆면 깊이 + 아래 그림자 */
+/* 1. 사각형 카드 / 패널 / 모달 박스 - 공간 속 입체 구조물 */
+.surface-3d,
+.art-card,
+.modal-dialog,
+.empty-state {
+  border-radius: 14px;
+  border: 1px solid rgba(255, 240, 210, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 240, 0.14), /* 상단 엣지 하이라이트 */
+    0 10px 24px rgba(0, 0, 0, 0.65),          /* 가까운 그림자 */
+    0 24px 48px rgba(0, 0, 0, 0.45);          /* 깊은 공간 그림자 */
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.art-card:hover,
+.art-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(255, 240, 210, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 240, 0.22),
+    0 14px 30px rgba(0, 0, 0, 0.72),
+    0 28px 56px rgba(0, 0, 0, 0.52),
+    0 0 28px rgba(223, 190, 137, 0.12);
+}
+
+/* 2. 버튼 - 눌렀을 때 깊이감이 반응하는 입체 버튼 */
+.btn-3d,
+.btn-youtube,
+.btn-secondary,
+.modal-player-toggle {
+  border-radius: 10px;
+  border: 1px solid rgba(255, 236, 198, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 4px 0 rgba(20, 14, 8, 0.9),             /* 버튼 아래쪽 두께감 */
+    0 8px 16px rgba(0, 0, 0, 0.55);
+  transform: translateY(0);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.18s ease;
+}
+
+.btn-3d:hover,
+.btn-youtube:hover,
+.btn-secondary:hover,
+.modal-player-toggle:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+.btn-3d:active,
+.btn-youtube:active,
+.btn-secondary:active,
+.modal-player-toggle:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 1px 0 rgba(20, 14, 8, 0.9),
+    0 3px 8px rgba(0, 0, 0, 0.5);
+}
+
+.btn-youtube.is-disabled,
+.btn-youtube.is-disabled:hover,
+.btn-youtube.is-disabled:active {
+  transform: translateY(0);
+  filter: none;
+  box-shadow: none;
+}
+
+/* 3. 제목과 본문 글자 - 균형을 맞추는 입체 텍스트 */
+.heading-3d,
 .title-3d,
 .card-title,
 .modal-title {
@@ -1498,7 +1566,7 @@ body.modal-open {
     0 6px 12px rgba(0, 0, 0, 0.75);
 }
 
-/* 본문·설명 문장(바깥 카드 문구, 모달 안 문장): 읽힘을 해치지 않는 은은한 3D */
+.copy-3d,
 .text-3d-soft,
 .card-note-preview,
 .modal-note:not(.is-empty),

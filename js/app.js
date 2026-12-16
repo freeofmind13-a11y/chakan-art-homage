@@ -1896,11 +1896,55 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ------------------------------------------------------------------------
-  // 10. INITIALIZE GALLERY ON PAGE LOAD
+  // 10. CLICK LIGHT-WAVE EFFECT ON BUTTONS
+  // Spawns a warm golden ripple centered on the click point (or button center
+  // for keyboard activation) and removes it cleanly once the animation ends.
+  // ------------------------------------------------------------------------
+  function setupButtonLightWave() {
+    const TARGET_SELECTOR =
+      "button, .btn-3d, .btn-youtube, .filter-btn, .bg-mode-btn, .bg-tone-btn";
+
+    document.addEventListener("click", (event) => {
+      const targetBtn = event.target.closest(TARGET_SELECTOR);
+      if (!targetBtn) return;
+      if (targetBtn.disabled || targetBtn.getAttribute("aria-disabled") === "true") {
+        return;
+      }
+
+      const rect = targetBtn.getBoundingClientRect();
+      const hasPointerCoords = event.clientX !== 0 || event.clientY !== 0;
+      const waveX = hasPointerCoords
+        ? `${event.clientX - rect.left}px`
+        : "50%";
+      const waveY = hasPointerCoords
+        ? `${event.clientY - rect.top}px`
+        : "50%";
+
+      const wave = document.createElement("span");
+      wave.className = "click-light-wave";
+      wave.setAttribute("aria-hidden", "true");
+      wave.style.setProperty("--wave-x", waveX);
+      wave.style.setProperty("--wave-y", waveY);
+
+      targetBtn.appendChild(wave);
+
+      const cleanup = () => {
+        if (wave.parentNode) {
+          wave.remove();
+        }
+      };
+      wave.addEventListener("animationend", cleanup, { once: true });
+      window.setTimeout(cleanup, 650);
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // 11. INITIALIZE GALLERY ON PAGE LOAD
   // ------------------------------------------------------------------------
   syncArtistFilters();
   updateFilterCounts();
   renderGallery(activeArtist);
   setupAmbientAudioControl();
   setupBackdropBrightnessControl();
+  setupButtonLightWave();
 });

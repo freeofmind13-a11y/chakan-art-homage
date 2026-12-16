@@ -1136,7 +1136,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Build and append one framed gallery card for each matching item
     visibleItems.forEach((item) => {
       const card = document.createElement("article");
-      card.className = "art-card";
+      card.className = "art-card surface-3d";
 
       // Top framed canvas preview:
       // Always stays inside the site—clicking .card-frame-wrap opens the existing
@@ -1231,7 +1231,7 @@ document.addEventListener("DOMContentLoaded", () => {
       artistRow.append(artistEl, idEl);
 
       const titleEl = document.createElement("h2");
-      titleEl.className = "card-title title-3d";
+      titleEl.className = "card-title title-3d heading-3d";
       titleEl.textContent = item.title;
 
       const moodEl = document.createElement("p");

@@ -1662,7 +1662,6 @@ body.modal-open {
    -------------------------------------------------------------------------- */
 /* 1. 사각형 카드 / 패널 / 모달 박스 - 공간 속 입체 구조물 */
 .surface-3d,
-.art-card,
 .modal-dialog,
 .empty-state {
   border-radius: 14px;
@@ -1674,16 +1673,31 @@ body.modal-open {
   transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
+.art-card {
+  position: relative;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 242, 214, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 240, 0.14),
+    0 10px 24px rgba(0, 0, 0, 0.58),
+    0 0 0 rgba(255, 215, 130, 0);
+  transition:
+    transform 0.24s ease,
+    border-color 0.24s ease,
+    box-shadow 0.28s ease;
+}
+
+/* 카드에 마우스를 올리거나 포커스할 때 은은하게 빛남 */
 .art-card:hover,
-.art-card:focus-visible {
-  transform: translateY(-4px);
+.art-card:focus-within {
+  transform: translateY(-3px);
   background-color: rgba(34, 30, 26, 0.88);
-  border-color: rgba(255, 242, 214, 0.3);
+  border-color: rgba(255, 224, 158, 0.48);
   box-shadow:
     inset 0 1px 0 rgba(255, 250, 240, 0.22),
-    0 14px 30px rgba(0, 0, 0, 0.66),
-    0 26px 52px rgba(0, 0, 0, 0.48),
-    0 0 28px rgba(223, 190, 137, 0.14);
+    0 14px 30px rgba(0, 0, 0, 0.65),
+    0 0 18px rgba(245, 196, 110, 0.22),
+    0 0 36px rgba(245, 196, 110, 0.1);
 }
 
 /* 글자가 밝은 배경 위에서도 또렷하게 읽히도록 은은한 그림자만 유지 (큰 제목 3D 섀도 보존) */
